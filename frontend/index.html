@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#060607" />
     <title>非洲建材出海决策知识库</title>
     <meta
       name="description"
@@ -13,17 +14,12 @@
       (function () {
         try {
           var stored = window.localStorage.getItem("abm-theme");
-          var theme =
-            stored === "light" || stored === "dark"
-              ? stored
-              : window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
-                ? "dark"
-                : "light";
+          var theme = stored === "light" || stored === "dark" ? stored : "dark";
           document.documentElement.dataset.theme = theme;
           document.documentElement.style.colorScheme = theme;
         } catch (e) {
-          document.documentElement.dataset.theme = "light";
-          document.documentElement.style.colorScheme = "light";
+          document.documentElement.dataset.theme = "dark";
+          document.documentElement.style.colorScheme = "dark";
         }
       })();
     </script>

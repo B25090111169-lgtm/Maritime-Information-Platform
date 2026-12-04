@@ -1,5 +1,6 @@
 <script setup lang="ts">
 // 搜索框：提交后把关键词写入 /search/?q=，空关键词不发起检索。
+import AppIcon from "@/components/AppIcon.vue";
 import { ref, watch } from "vue";
 import { useRouter } from "vue-router";
 
@@ -42,7 +43,11 @@ function submit(event: Event): void {
         type="submit"
         :disabled="!query.trim()"
       >
-        搜索
+        <AppIcon
+          name="search"
+          :size="20"
+        />
+        <span>搜索</span>
       </button>
     </div>
   </form>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 // 回到顶部：滚动超过约一屏半后出现在右下角；尊重“减少动态效果”偏好。
+import AppIcon from "@/components/AppIcon.vue";
 import { onBeforeUnmount, onMounted, ref } from "vue";
 
 const visible = ref(false);
@@ -30,7 +31,7 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScroll));
       aria-label="回到页面顶部"
       @click="backToTop"
     >
-      <span aria-hidden="true">↑</span>
+      <AppIcon name="arrow-up" />
     </button>
   </Transition>
 </template>

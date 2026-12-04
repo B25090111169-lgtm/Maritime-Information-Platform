@@ -5,6 +5,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue"
 import { useRoute } from "vue-router";
 import { api } from "@/api/client";
 import AsyncState from "@/components/AsyncState.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import EntryBody from "@/components/EntryBody.vue";
 import RegisterTable from "@/components/RegisterTable.vue";
 import ReviewBadge from "@/components/ReviewBadge.vue";
@@ -213,7 +214,7 @@ function jumpTo(id: string) {
           <h2 id="entry-cost">
             费用与周期
           </h2>
-          <dl class="decision-facts">
+          <dl class="decision-facts decision-facts--entry">
             <div>
               <dt>费用</dt>
               <dd>{{ orUnspecified(data.cost) }}</dd>
@@ -245,7 +246,7 @@ function jumpTo(id: string) {
           <h2 id="entry-pitfalls">
             常见坑
           </h2>
-          <ul class="pitfall-list">
+          <ul class="pitfall-list glow glow--ember glow--top-left">
             <li
               v-for="pitfall in data.pitfalls"
               :key="pitfall"
@@ -271,6 +272,10 @@ function jumpTo(id: string) {
             class="button-link"
             :to="{ path: '/submit/', query: { type: 'correction', entry: data.slug } }"
           >
+            <AppIcon
+              name="pencil"
+              :size="20"
+            />
             发现错误？提交纠错
           </RouterLink>
         </footer>

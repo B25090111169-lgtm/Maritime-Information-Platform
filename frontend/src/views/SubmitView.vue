@@ -5,6 +5,7 @@
 import { computed, nextTick, onMounted, ref } from "vue";
 import { useRoute } from "vue-router";
 import { api } from "@/api/client";
+import AppIcon from "@/components/AppIcon.vue";
 import { isSafeHttpsUrl } from "@/composables/markdown";
 import { issueUrl } from "@/composables/issue";
 
@@ -302,7 +303,11 @@ function submit(event: Event): void {
             :disabled="submitDisabled"
             data-submit-button
           >
-            去 GitHub 提交 ↗
+            去 GitHub 提交
+            <AppIcon
+              name="external-link"
+              :size="16"
+            />
           </button>
           <button
             type="button"

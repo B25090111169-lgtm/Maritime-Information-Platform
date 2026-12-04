@@ -1,6 +1,7 @@
 <script setup lang="ts">
 // 公共页面的四种状态：加载中、请求失败可重试、站内 404、空列表。
 // 后端失败不会被伪装成“没有数据”。
+import AppIcon from "@/components/AppIcon.vue";
 import type { ApiError } from "@/api/client";
 import type { AsyncStatus } from "@/composables/useAsyncData";
 
@@ -43,7 +44,13 @@ const emit = defineEmits<{ retry: [] }>();
     data-async-error
     role="alert"
   >
-    <h2>内容读取失败</h2>
+    <h2>
+      <AppIcon
+        name="triangle-alert"
+        :size="20"
+      />
+      内容读取失败
+    </h2>
     <p>{{ props.error?.message ?? "接口暂时不可用。" }}这不代表站内没有相关内容。</p>
     <div class="async-state__actions">
       <button
@@ -77,9 +84,13 @@ const emit = defineEmits<{ retry: [] }>();
         返回首页
       </RouterLink>
       <RouterLink
-        class="button-link"
+        class="button-link button-link--quiet"
         to="/search/"
       >
+        <AppIcon
+          name="search"
+          :size="20"
+        />
         去搜索
       </RouterLink>
     </p>
@@ -90,7 +101,13 @@ const emit = defineEmits<{ retry: [] }>();
     class="empty-state"
     data-async-empty
   >
-    <h2>{{ props.emptyTitle ?? "没有找到匹配内容" }}</h2>
+    <h2>
+      <AppIcon
+        name="search"
+        :size="20"
+      />
+      {{ props.emptyTitle ?? "没有找到匹配内容" }}
+    </h2>
     <p>{{ props.emptyText ?? "可调整条件后重新查看。" }}</p>
     <slot name="empty-actions" />
   </section>

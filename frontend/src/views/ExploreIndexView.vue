@@ -47,6 +47,7 @@ const heading = computed(() =>
         <article
           v-for="country in data.countries"
           :key="country.code"
+          class="glow glow--cobalt"
         >
           <h2>
             <RouterLink :to="`/country/${country.code}/`">
@@ -54,7 +55,8 @@ const heading = computed(() =>
             </RouterLink>
           </h2>
           <p>
-            <span class="metadata">{{ country.code }}</span> · 准入 · 税务 · 物流 · 支付
+            <span class="explore-index__code metadata">{{ country.code }}</span>
+            准入、税务、物流与支付
           </p>
         </article>
       </div>
@@ -66,6 +68,7 @@ const heading = computed(() =>
         <article
           v-for="path in data.paths"
           :key="path.slug"
+          class="glow glow--plum"
         >
           <h2>
             <RouterLink :to="`/p/${path.slug}/`">

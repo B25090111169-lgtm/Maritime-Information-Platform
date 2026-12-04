@@ -1,96 +1,150 @@
-/* 设计令牌（Design Tokens）：现代专业资讯与决策平台风格，支持浅色 / 深色双主题。 */
+/* 设计令牌：近黑底 + 低透明玻璃面 + 局部内发光的深色视觉系统（默认），另保留同结构的浅色主题。
+ *
+ * 间距：8pt 网格，布局间距只用 --space-* （8 的倍数）。
+ * 色彩：页面纯色 #060607；常规表面 7% 白、强调表面与浮层 10% 白；只对背景填充设透明度。
+ * 光晕：钴蓝 = 条目与规则，梅紫 = 办理路径与流程，余烬 = 需要注意（常见坑、待复核）。
+ *        每张卡至多一处角落内发光，普通容器不发光。
+ * 字体：Geist（可变字重）+ 系统中文字库；点阵数字 Doto 只用于首页核心统计数字。
+ */
 
-:root {
-  color-scheme: light;
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
 
-  /* 表面与层级 */
-  --background: #f5f7fb;
-  --surface: #ffffff;
-  --surface-subtle: #eef2f8;
-  --surface-hover: #e8eef7;
-  --surface-input: #ffffff;
-  --hero-gradient: linear-gradient(135deg, #ffffff 0%, #eff5ff 62%, #f4f7fb 100%);
+  /* 8pt 间距 */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+  --space-7: 56px;
+  --space-8: 64px;
+  --page-gutter: var(--space-2);
+  --card-gap: var(--space-2);
 
-  /* 文字与强调色 */
-  --foreground: #0f172a;
-  --foreground-secondary: #334155;
-  --muted: #526074;
-  --accent: #1d4ed8;
-  --accent-hover: #1e40af;
-  --accent-soft: #e8f0fe;
-  --accent-on-solid: #ffffff;
-  --warning: #854d0e;
+  /* 表面 */
+  --background: #060607;
+  --surface: rgb(255 255 255 / 7%);
+  --surface-raised: rgb(255 255 255 / 10%);
+  --surface-hover: rgb(255 255 255 / 10%);
+  --surface-subtle: rgb(255 255 255 / 7%);
+  --surface-input: rgb(255 255 255 / 7%);
+  /* 关闭模糊或模糊不可用时的等效纯色 */
+  --surface-solid: #171718;
+  --surface-raised-solid: #1f1f20;
+  --overlay-blur: blur(16px);
 
-  /* 边框与阴影 */
-  --rule: #d8e0ec;
-  --border-strong: #94a3b8;
-  --shadow-sm: 0 1px 2px rgb(15 23 42 / 0.05), 0 1px 3px rgb(15 23 42 / 0.04);
-  --shadow-md: 0 4px 16px rgb(15 23 42 / 0.06), 0 1px 3px rgb(15 23 42 / 0.04);
+  /* 前景 */
+  --foreground: #f2f2f4;
+  --foreground-secondary: #b0b0b8;
+  --muted: #9a9aa4;
+  --accent: #8ea6ff;
+  --accent-hover: #b4c4ff;
+  --accent-soft: rgb(71 117 255 / 18%);
+  --accent-on-solid: #060607;
+  --solid-bg: #f2f2f4;
+  --solid-bg-hover: #ffffff;
+  --warning: #ff9a75;
 
-  /* 语义状态色（高对比度） */
-  --status-current: #14633a;
-  --status-current-bg: #e7f6ee;
-  --status-due: #8a4b08;
-  --status-due-bg: #fef4dc;
-  --status-expired: #a61c1c;
-  --status-expired-bg: #fdecec;
-  --mark-bg: #fde68a;
-  --mark-fg: #0f172a;
+  /* 边线：装饰分隔 12%；输入框与必要控件轮廓 ≥ 3:1 */
+  --rule: rgb(255 255 255 / 12%);
+  --border-strong: #6a6a72;
+  --focus-ring: #8ea6ff;
+  --shadow-sm: none;
+  --shadow-md: 0 8px 32px rgb(0 0 0 / 48%);
 
-  /* 骨架屏 */
-  --skeleton-base: #e2e8f0;
-  --skeleton-highlight: #f1f5f9;
+  /* 光晕 */
+  --glow-plum: 169 104 200;
+  --glow-cobalt: 71 117 255;
+  --glow-ember: 255 116 71;
+  --glow-alpha: 18%;
 
-  /* 圆角与字体 */
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
+  /* 状态（颜色之外另配图标与文字） */
+  --status-current: #6fd49a;
+  --status-current-bg: rgb(111 212 154 / 10%);
+  --status-due: #f2b35e;
+  --status-due-bg: rgb(242 179 94 / 10%);
+  --status-expired: #ff8a7a;
+  --status-expired-bg: rgb(255 138 122 / 10%);
+  --mark-bg: rgb(242 179 94 / 28%);
+  --mark-fg: #fff4e0;
+
+  --skeleton-base: rgb(255 255 255 / 7%);
+  --skeleton-highlight: rgb(255 255 255 / 12%);
+
+  /* 圆角：卡片 > 控件 > 标签，层级越高越圆 */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
   --radius-pill: 999px;
 
-  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
-    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC",
-    sans-serif;
+  /* 字体 */
+  --font-body: "Geist Variable", "Geist", -apple-system, BlinkMacSystemFont, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
   --font-heading: var(--font-body);
-  --font-meta: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --font-meta: var(--font-body);
+  --font-dot: "Doto Variable", "Doto", var(--font-body);
+
+  /* 字号层级：字号 / 字重 / 行高 */
+  --type-title: 500 30px / 40px var(--font-heading);
+  --type-section: 500 16px / 24px var(--font-heading);
+  --type-data: 300 36px / 48px var(--font-body);
+  --type-label: 400 14px / 24px var(--font-body);
 
   /* 登记簿列宽 */
   --register-columns: minmax(16rem, 2fr) minmax(5rem, 0.55fr) minmax(9rem, 0.9fr)
     minmax(9rem, 0.9fr) minmax(10rem, 0.85fr) minmax(8rem, 0.7fr);
 }
 
-:root[data-theme="dark"] {
-  color-scheme: dark;
+/* 浅色主题：同一套结构，玻璃面改为黑色低透明，光晕减弱 */
+:root[data-theme="light"] {
+  color-scheme: light;
 
-  --background: #0b1220;
-  --surface: #111a2e;
-  --surface-subtle: #17233a;
-  --surface-hover: #1e2d4a;
-  --surface-input: #0e1628;
-  --hero-gradient: linear-gradient(135deg, #111b30 0%, #152442 62%, #0f182a 100%);
+  --background: #f5f5f7;
+  --surface: rgb(0 0 0 / 4%);
+  --surface-raised: rgb(255 255 255 / 80%);
+  --surface-hover: rgb(0 0 0 / 7%);
+  --surface-subtle: rgb(0 0 0 / 4%);
+  --surface-input: #ffffff;
+  --surface-solid: #ececef;
+  --surface-raised-solid: #ffffff;
 
-  --foreground: #f1f5f9;
-  --foreground-secondary: #cbd5e1;
-  --muted: #94a3b8;
-  --accent: #60a5fa;
-  --accent-hover: #93c5fd;
-  --accent-soft: rgb(59 130 246 / 0.16);
+  --foreground: #0b0b0d;
+  --foreground-secondary: #4a4a52;
+  --muted: #5e5e66;
+  --accent: #2447c2;
+  --accent-hover: #1a3596;
+  --accent-soft: rgb(36 71 194 / 10%);
   --accent-on-solid: #ffffff;
-  --warning: #fbbf24;
+  --solid-bg: #0b0b0d;
+  --solid-bg-hover: #2a2a30;
+  --warning: #b5441c;
 
-  --rule: #253451;
-  --border-strong: #475569;
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.25), 0 1px 3px rgb(0 0 0 / 0.2);
-  --shadow-md: 0 6px 20px rgb(0 0 0 / 0.35), 0 2px 6px rgb(0 0 0 / 0.2);
+  --rule: rgb(0 0 0 / 12%);
+  --border-strong: #8a8a93;
+  --focus-ring: #2447c2;
+  --shadow-md: 0 8px 32px rgb(0 0 0 / 12%);
 
-  --status-current: #4ade80;
-  --status-current-bg: rgb(22 101 52 / 0.35);
-  --status-due: #fbbf24;
-  --status-due-bg: rgb(146 64 14 / 0.35);
-  --status-expired: #f87171;
-  --status-expired-bg: rgb(153 27 27 / 0.38);
-  --mark-bg: rgb(250 204 21 / 0.3);
-  --mark-fg: #fef9c3;
+  --glow-alpha: 14%;
 
-  --skeleton-base: #1b2842;
-  --skeleton-highlight: #26385a;
+  --status-current: #14633a;
+  --status-current-bg: rgb(20 99 58 / 8%);
+  --status-due: #8a4b08;
+  --status-due-bg: rgb(138 75 8 / 8%);
+  --status-expired: #a61c1c;
+  --status-expired-bg: rgb(166 28 28 / 8%);
+  --mark-bg: #fde68a;
+  --mark-fg: #0b0b0d;
+
+  --skeleton-base: rgb(0 0 0 / 6%);
+  --skeleton-highlight: rgb(0 0 0 / 10%);
+}
+
+@media (min-width: 40rem) {
+  :root,
+  :root[data-theme] {
+    --page-gutter: var(--space-4);
+    --card-gap: var(--space-3);
+  }
 }

@@ -1,4 +1,4 @@
-// 深浅色主题状态管理：默认跟随系统偏好（prefers-color-scheme），
+// 深浅色主题状态管理：视觉系统以深色为默认主题；浅色作为可选项保留，
 // 手动切换后持久化至 localStorage，与 index.html 首屏防闪烁脚本保持同一键名。
 
 import { readonly, ref } from "vue";
@@ -7,7 +7,9 @@ export type Theme = "light" | "dark";
 
 export const THEME_STORAGE_KEY = "abm-theme";
 
-const currentTheme = ref<Theme>("light");
+const DEFAULT_THEME: Theme = "dark";
+
+const currentTheme = ref<Theme>(DEFAULT_THEME);
 const hasExplicitPreference = ref(false);
 let initialized = false;
 let mediaCleanup: (() => void) | null = null;
@@ -34,13 +36,6 @@ function writeStoredTheme(theme: Theme | null): void {
   }
 }
 
-function getSystemTheme(): Theme {
-  if (typeof window !== "undefined" && typeof window.matchMedia === "function") {
-    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  }
-  return "light";
-}
-
 function applyThemeToDocument(theme: Theme): void {
   if (typeof document === "undefined") return;
   document.documentElement.dataset.theme = theme;
@@ -57,23 +52,9 @@ export function initTheme(): Theme {
     currentTheme.value = stored;
   } else {
     hasExplicitPreference.value = false;
-    currentTheme.value = getSystemTheme();
+    currentTheme.value = DEFAULT_THEME;
   }
   applyThemeToDocument(currentTheme.value);
-
-  if (typeof window !== "undefined" && typeof window.matchMedia === "function") {
-    const query = window.matchMedia("(prefers-color-scheme: dark)");
-    const onSystemChange = (event: MediaQueryListEvent): void => {
-      if (hasExplicitPreference.value) return;
-      currentTheme.value = event.matches ? "dark" : "light";
-      applyThemeToDocument(currentTheme.value);
-    };
-    if (typeof query.addEventListener === "function") {
-      query.addEventListener("change", onSystemChange);
-      mediaCleanup = () => query.removeEventListener("change", onSystemChange);
-    }
-  }
-
   return currentTheme.value;
 }
 
@@ -97,7 +78,7 @@ export function resetThemeForTests(): void {
   }
   initialized = false;
   hasExplicitPreference.value = false;
-  currentTheme.value = "light";
+  currentTheme.value = DEFAULT_THEME;
 }
 
 export function useTheme() {

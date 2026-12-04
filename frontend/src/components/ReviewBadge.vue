@@ -3,6 +3,7 @@
 // showDate 必须显式默认为 true：Vue 会把缺省的 Boolean prop 转成 false。
 import { computed } from "vue";
 import type { ReviewState } from "@/api/types";
+import AppIcon, { type IconName } from "@/components/AppIcon.vue";
 import { REVIEW_LABELS } from "@/composables/review";
 
 const props = withDefaults(
@@ -15,6 +16,10 @@ const props = withDefaults(
 );
 
 const label = computed(() => REVIEW_LABELS[props.state]);
+// 状态不只靠颜色：已核验用对勾，待复核 / 草稿用时钟，已失效用警示三角
+const icon = computed<IconName>(() =>
+  props.state === "current" ? "check" : props.state === "expired" ? "triangle-alert" : "clock",
+);
 </script>
 
 <template>
@@ -23,7 +28,13 @@ const label = computed(() => REVIEW_LABELS[props.state]);
     :class="`review-badge--${props.state}`"
     data-review-badge
   >
-    <span class="review-badge__status">{{ label }}</span>
+    <span class="review-badge__status">
+      <AppIcon
+        :name="icon"
+        :size="16"
+      />
+      {{ label }}
+    </span>
     <time
       v-if="props.showDate"
       class="review-badge__date"

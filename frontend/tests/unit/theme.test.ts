@@ -32,8 +32,8 @@ afterEach(() => {
 });
 
 describe("useTheme", () => {
-  it("无本地存储时跟随系统深浅色偏好", () => {
-    mockMatchMedia(true);
+  it("无本地存储时默认深色主题（不随系统浅色偏好切换）", () => {
+    mockMatchMedia(false);
     expect(initTheme()).toBe("dark");
     expect(document.documentElement.dataset.theme).toBe("dark");
     expect(document.documentElement.style.colorScheme).toBe("dark");
@@ -55,10 +55,10 @@ describe("useTheme", () => {
     expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBe("dark");
   });
 
-  it("遇到非法存储值时安全回退到系统主题", () => {
+  it("遇到非法存储值时安全回退到默认深色主题", () => {
     mockMatchMedia(false);
     window.localStorage.setItem(THEME_STORAGE_KEY, "invalid-value");
-    expect(initTheme()).toBe("light");
-    expect(document.documentElement.dataset.theme).toBe("light");
+    expect(initTheme()).toBe("dark");
+    expect(document.documentElement.dataset.theme).toBe("dark");
   });
 });

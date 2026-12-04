@@ -4,6 +4,7 @@ import { computed, nextTick, onMounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
 import { api } from "@/api/client";
 import type { CatalogData } from "@/api/types";
+import AppIcon from "@/components/AppIcon.vue";
 import { useTheme } from "@/composables/useTheme";
 
 const catalog = ref<CatalogData | null>(null);
@@ -56,8 +57,22 @@ onMounted(async () => {
         <span
           class="site-header__brand-mark"
           aria-hidden="true"
-        >ABM</span>
-        <span>非洲建材出海决策知识库</span>
+        >
+          <!-- 品牌标记：错缝砌块，线性 1.6px，与图标体系一致 -->
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 19h18M3 14h18M3 9h18M3 9v10M21 9v10M9 14v5M15 14v5M12 9v5M7 9V5h10v4" />
+          </svg>
+        </span>
+        <span class="site-header__brand-name">非洲建材出海决策知识库</span>
       </RouterLink>
       <button
         type="button"
@@ -67,10 +82,10 @@ onMounted(async () => {
         :aria-label="theme === 'dark' ? '切换为浅色主题' : '切换为深色主题'"
         @click="toggleTheme"
       >
-        <span
-          class="theme-toggle__icon"
-          aria-hidden="true"
-        >{{ theme === "dark" ? "☀" : "☾" }}</span>
+        <AppIcon
+          :name="theme === 'dark' ? 'sun' : 'moon'"
+          :size="20"
+        />
         <span class="theme-toggle__label">{{ theme === "dark" ? "浅色" : "深色" }}</span>
       </button>
       <nav
@@ -118,7 +133,10 @@ onMounted(async () => {
         <span
           class="country-nav__label"
           aria-hidden="true"
-        >国别</span>
+        ><AppIcon
+          name="globe"
+          :size="16"
+        />国别</span>
         <RouterLink
           v-for="country in catalog.countries"
           :key="country.code"
@@ -129,7 +147,10 @@ onMounted(async () => {
         <span
           class="country-nav__label country-nav__label--sep"
           aria-hidden="true"
-        >路径</span>
+        ><AppIcon
+          name="route"
+          :size="16"
+        />路径</span>
         <RouterLink
           v-for="path in catalog.paths"
           :key="path.slug"

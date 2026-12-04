@@ -59,7 +59,7 @@ const { data, status, error, reload } = useAsyncData((signal) => api.stats(signa
       >
         <dl
           v-if="data"
-          class="decision-facts trust-facts"
+          class="decision-facts trust-facts data-facts"
         >
           <div>
             <dt>公开条目</dt>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 // 来源清单：发布方、标题、HTTPS 原文地址、原文引用与发布日期；同链接不同引文分别显示。
+import AppIcon from "@/components/AppIcon.vue";
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from "vue";
 import type { SourceRecord, SourceRecordWithEntry } from "@/api/types";
 import { UNDATED } from "@/composables/review";
@@ -102,6 +103,11 @@ function entryTitle(source: SourceRecord | SourceRecordWithEntry): string | null
             rel="noopener noreferrer"
           >
             {{ source.title }}
+            <AppIcon
+              class="source-list__external"
+              name="external-link"
+              :size="16"
+            />
             <span class="visually-hidden">（在新标签页打开原文）</span>
           </a>
         </div>
@@ -124,7 +130,13 @@ function entryTitle(source: SourceRecord | SourceRecordWithEntry): string | null
         </RouterLink>
       </p>
       <blockquote>
-        <span class="source-list__quote-label">原文引用</span>
+        <span class="source-list__quote-label">
+          <AppIcon
+            name="quote"
+            :size="16"
+          />
+          原文引用
+        </span>
         <p
           :id="`quote-${source.id}`"
           :data-quote-id="source.id"
@@ -141,6 +153,12 @@ function entryTitle(source: SourceRecord | SourceRecordWithEntry): string | null
           @click="toggle(source.id)"
         >
           {{ expanded.has(source.id) ? "收起" : "展开原文" }}
+          <AppIcon
+            class="source-list__toggle-icon"
+            :class="{ 'is-open': expanded.has(source.id) }"
+            name="chevron-down"
+            :size="16"
+          />
         </button>
       </blockquote>
     </li>

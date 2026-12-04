@@ -4,6 +4,7 @@ import { computed } from "vue";
 import { useRoute } from "vue-router";
 import { api } from "@/api/client";
 import AsyncState from "@/components/AsyncState.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import ReviewBadge from "@/components/ReviewBadge.vue";
 import { orUnspecified } from "@/composables/review";
 import { useAsyncData } from "@/composables/useAsyncData";
@@ -84,6 +85,7 @@ const otherPaths = computed(
             <article
               v-for="path in otherPaths"
               :key="path.slug"
+              class="glow glow--plum"
             >
               <h3>
                 <RouterLink :to="`/p/${path.slug}/`">
@@ -98,6 +100,10 @@ const otherPaths = computed(
             to="/p/"
           >
             查看全部路径
+            <AppIcon
+              name="arrow-right"
+              :size="16"
+            />
           </RouterLink>
         </section>
       </template>

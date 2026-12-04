@@ -1,6 +1,7 @@
 <script setup lang="ts">
 // 五种筛选器：国别、行业、适用对象、费用类型、核验时间，多条件 AND。
 // 选择值写入 URL；清除筛选回到当前作用域（搜索页保留 q）。
+import AppIcon from "@/components/AppIcon.vue";
 import { computed } from "vue";
 import type { Facets } from "@/api/types";
 import { COST_OPTIONS, UPDATED_OPTIONS } from "@/composables/review";
@@ -49,12 +50,17 @@ function onChange(
   >
     <details :open="hasActive">
       <summary>
-        <span>筛选条目</span>
+        <span class="catalog-filters__title">筛选条目</span>
         <span
           v-if="activeCount > 0"
           class="filter-badge"
           data-filter-count
         >已选 {{ activeCount }} 项</span>
+        <AppIcon
+          class="catalog-filters__chevron"
+          name="chevron-down"
+          :size="20"
+        />
       </summary>
       <div class="filter-form">
         <label>
