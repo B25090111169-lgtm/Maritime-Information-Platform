@@ -1,0 +1,104 @@
+{
+  "slug": "uganda-pvoc-building-materials",
+  "title": "乌干达建材 PVoC 与进口检验衔接",
+  "categoryId": "product-certification",
+  "countries": ["UG"],
+  "industries": ["建材", "建筑与工程"],
+  "audience": ["出口商", "进口商", "制造商", "清关代理"],
+  "summary": "属于乌干达强制标准清单的进口建材须按 PVoC 证明符合适用技术法规和标准；出口商按路线完成核验并取得 CoC，进口商还需衔接 UNBS 进口检验、ePortal 和 ICC。",
+  "bodyMd": "## 强制标准清单决定适用范围\n\nSGS 的 UNBS 项目资料将 PVoC 对象界定为《Compulsory Uganda Standards》清单覆盖的产品，而不是所有名称上属于建材的商品。应先按产品和标准清单核定监管状态；豁免 PVoC 的货物仍可能需要目的地检验。\n\n## 路线、核验与证书\n\n项目设置 Route A（临时批次、未注册供应商或产品）、Route B（常规或频繁批次、注册供应商或产品）、Route C（已认证产品）和 Route D（拼箱或集运货物）。核验可包括文件审查、实物检验、实验室检测和工厂审核；结果满意并提交最终发票后签发 CoC。\n\n## CoC 之后仍有进口检验环节\n\nUNBS 2025 年公告说明，2022 年进口检验和清关条例对强制标准覆盖产品规定强制检验与清关，检验后签发 ICC，货物离开海关监管区域前需取得该证。自 2025-07-23 起启用的新 ePortal 与 ASYCUDA World 集成；公告仅称，在新 ePortal 部署后期间（post-deployment period），随附有效 CoC 和 CRW 的批次将“无条件且无任何延误放行”。该表述不应扩展为永久安排、CoC 单证放行规则或免除其他手续。\n\n## 来源核验限制（乌干达 UNBS）\n\n**核验提示：** 本条引用的 UNBS《Public Notice: Notice to All Importers — New E-Portal》PDF 直接访问返回 HTTP 403，未能直接下载复核；上述 ePortal、ICC、CoC 与 CRW 引文来自 UNBS 官方域名搜索索引提取的 PDF 文本。其他可直接访问的来源不因此视为未核验。采取实际进口或认证行动前，请通过 UNBS 官方渠道重新核对公告原文、适用期限和当前要求。",
+  "scope": "适用于拟进口乌干达且列入 UNBS 强制标准清单的建材及相关 PVoC 批次。具体适用性、豁免、路线和目的地检验要求须按当前清单及 UNBS 规定确认；本条不覆盖未被强制标准清单囊括的全部建材。",
+  "steps": [
+    {
+      "order": 1,
+      "title": "核定强制标准清单与监管状态",
+      "detail": "按具体产品核对《Compulsory Uganda Standards》及适用技术法规，确认是否须办理 PVoC，以及是否存在豁免或目的地检验安排。"
+    },
+    {
+      "order": 2,
+      "title": "选择授权机构并确认路线",
+      "detail": "联系 UNBS 授权 PVoC 机构，根据供应商或产品注册、认证状态、出货频率及是否拼箱，确认 Route A、B、C 或 D。"
+    },
+    {
+      "order": 3,
+      "title": "提交资料、完成核验并取得 CoC",
+      "detail": "按授权机构要求提交申请和合规资料，配合文件审查、实物检验、实验室检测或工厂审核；结果满意后提交最终发票并取得 CoC。"
+    },
+    {
+      "order": 4,
+      "title": "衔接 UNBS ePortal、检验与 ICC",
+      "detail": "进口商通过 UNBS 新 ePortal 及关联的 ASYCUDA World 流程办理进口检验和清关，按 UNBS 要求取得 ICC 后再安排货物离开海关监管区域。"
+    }
+  ],
+  "cost": "UNBS 官网费用表使用 Category 标签：Category A 为 FOB 的 0.500%，Category B 为 0.45%，Category C 为 0.25%；三者最低均为 235 美元、最高均为 3,000 美元。SGS 路线资料另使用 Route A/B/C/D；本条分别保留 UNBS Category 标签和 SGS Route 标签，不主张二者为官方等同对应。SGS 资料说明，其费用表所列费用覆盖文件核验和实物检验，不包括实验室检测、集装箱封识、注册和产品许可；检测按个案计费，必要时的复验可能另收费。Route D 费用未在所引 UNBS Category 表中列出，不能套用上述 Category A/B/C 费率，应向授权机构询价。",
+  "duration": null,
+  "pitfalls": [
+    "把 CoC 当作全部进口手续的替代品，会遗漏 UNBS 检验、ICC 及海关监管区域放行要求。",
+    "仅按 FOB 百分比预算可能低估总成本；检测、封识、注册、许可和复验可能另计。",
+    "Route D 适用于拼箱或集运货物，不能直接套用 UNBS 页面仅列示的一般货物 Category A、B、C 费率。",
+    "PVoC 豁免不等于免除合格评定；SGS 资料明确部分豁免货物仍须接受目的地检验。"
+  ],
+  "effectiveFrom": null,
+  "lastVerified": "2026-11-28",
+  "reviewCycleDays": 30,
+  "status": "published",
+  "sources": [
+    {
+      "entryId": "uganda-pvoc-building-materials",
+      "publisher": "Uganda National Bureau of Standards",
+      "title": "Public Notice: Notice to All Importers — New E-Portal",
+      "url": "https://www.unbs.go.ug/attachments/alerts/1/PUBLIC%20NOTICE%20E-PORTAL%20AUG%202025%20%281%29.pdf",
+      "publishedAt": "2025-08-01",
+      "quote": "In an effort to improve the imports inspection and clearance process, Uganda National Bureau of Standards (UNBS) informs all Importers and the general public that effective 23rd July 2025, UNBS switched to the advanced imports electronic portal (new e-Portal), a web-based system integrated with Asycuda World.\n\nThe UNBS Inspection and Clearance of imports regulation 2022, provides for MANDATORY Inspection and Clearance of all imported products covered by compulsory standards. After inspection, goods are issued with an Import Clearance Certificate (ICC) before exiting customs-controlled areas."
+    },
+    {
+      "entryId": "uganda-pvoc-building-materials",
+      "publisher": "Uganda National Bureau of Standards",
+      "title": "Public Notice: Notice to All Importers — New E-Portal",
+      "url": "https://www.unbs.go.ug/attachments/alerts/1/PUBLIC%20NOTICE%20E-PORTAL%20AUG%202025%20%281%29.pdf",
+      "publishedAt": "2025-08-01",
+      "quote": "Note that all consignments accompanied with valid Certificate of Conformity (COC) and Certificate of Road Worthiness (CRW) during the post deployment period of the new E-portal system will be released unconditionally without any delays."
+    },
+    {
+      "entryId": "uganda-pvoc-building-materials",
+      "publisher": "Uganda National Bureau of Standards",
+      "title": "Applicable PVoC inspection fees",
+      "url": "https://unbs.go.ug/content.php?src=applicable-pvoc-inspection-fees&content",
+      "publishedAt": null,
+      "quote": "| **Category A**<br>**(unregistered products)**| **Category B**<br>**(registered products & frequent shipments)**| **Category C**<br>**(certified products)**|\n| 0.500% FOB value| 0.45% FOB value| 0.25% FOB value|\n| Minimum fee:   **USD 235**| Minimum fee:  **USD 235**| Minimum fee:    **USD 235**|\n| Maximum fee:  **USD 3,000**| Maximum fee: **USD 3,000**| Maximum fee:    **USD 3,000**|"
+    },
+    {
+      "entryId": "uganda-pvoc-building-materials",
+      "publisher": "SGS",
+      "title": "Uganda Pre-Export Verification of Conformity (UG-PVoC)",
+      "url": "https://www.sgs.com/-/media/sgscorp/documents/corporate/brochures/sgs-cp-pca-uganda-datasheet-en.cdn.en.pdf",
+      "publishedAt": "2023-02-28",
+      "quote": "To obtain evidence that all the requirements in the applicable standards and technical requirements are met, goods must undergo one or a combination of the following verification activities:\n- Physical inspection\n- Laboratory testing\n- Factory audits\n- Documentary verification\nFour methods are proposed to the exporters to demonstrate the compliance of their products and to obtain a Certificate of Conformity:\n- Route A for unregistered suppliers/products with ad-hoc shipments to Uganda\n- Route B for Registered suppliers/products with regular goods or frequent shipments to Uganda\n- Route C for Certified Products\n- Route D for consolidated/groupage cargo\nAfter the verification process is completed and the results are satisfactory, the exporter will have to submit the final invoice for the issuance of the CoC."
+    },
+    {
+      "entryId": "uganda-pvoc-building-materials",
+      "publisher": "SGS",
+      "title": "Uganda Pre-Export Verification of Conformity (UG-PVoC)",
+      "url": "https://www.sgs.com/-/media/sgscorp/documents/corporate/brochures/sgs-cp-pca-uganda-datasheet-en.cdn.en.pdf",
+      "publishedAt": "2023-02-28",
+      "quote": "The above fees cover the documentary verification and the physical inspection of the goods.\nThe above fees do not include laboratory testing, sealing of containers, registration, and Licensing of Products hence testing, sealing of containers, registration, and licensing are to be charged additionally to the above-mentioned fees\nTesting fees are charged on a case-by-case basis.\nThe trade may be charged extra for re-inspection, should it prove necessary."
+    },
+    {
+      "entryId": "uganda-pvoc-building-materials",
+      "publisher": "SGS",
+      "title": "Uganda Pre-Export Verification of Conformity (UG-PVoC)",
+      "url": "https://www.sgs.com/-/media/sgscorp/documents/corporate/brochures/sgs-cp-pca-uganda-datasheet-en.cdn.en.pdf",
+      "publishedAt": "2023-02-28",
+      "quote": "Goods subject to the Uganda PVoC program are those covered under 'The UNBS Schedule of Compulsory Uganda Standards dated 31st December 2023'.\n\n6.GOODS EXEMPTED FROM PVoC\n\nThe following categories of goods are exempt from the PVoC requirements, however, they are subject to Destination inspection by UNBS."
+    },
+    {
+      "entryId": "uganda-pvoc-building-materials",
+      "publisher": "SGS",
+      "title": "Uganda Product Conformity Assessment (PCA)",
+      "url": "https://www.sgs.com/en-us/services/uganda-product-conformity-assessment-pca",
+      "publishedAt": null,
+      "quote": "Under the PVoC program UNBS requires that imported products whose standard specifications were declared compulsory under the UNBS Act 1983 must be inspected for conformity to the country’s technical regulations and standards, or their approved equivalent."
+    }
+  ],
+  "relatedIds": ["kenya-pvoc-building-materials", "tanzania-pvoc-building-materials"]
+}

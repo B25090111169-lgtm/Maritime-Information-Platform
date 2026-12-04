@@ -1,0 +1,11 @@
+node_modules/
+dist/
+frontend/public/data/
+frontend/test-results/
+frontend/playwright-report/
+.venv/
+__pycache__/
+*.egg-info/
+backend/var/
+*.sqlite3
+.env

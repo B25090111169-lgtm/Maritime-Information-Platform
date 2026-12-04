@@ -1,0 +1,35 @@
+[
+  {
+    "id": "sgs",
+    "name": "SGS",
+    "type": "合格评定、检验、检测与认证机构",
+    "countries": ["KE", "TZ", "UG"],
+    "services": ["PVoC 申请受理", "文件审查", "产品检测协调", "装运前检验", "CoC 签发"],
+    "pricingModel": "官网未公开，需询价",
+    "website": "https://www.sgs.com/en/services/product-conformity-assessment",
+    "verifiedAt": "2026-11-28",
+    "isSponsor": false
+  },
+  {
+    "id": "intertek",
+    "name": "Intertek",
+    "type": "合格评定、检验、检测与认证机构",
+    "countries": ["KE", "NG"],
+    "services": ["肯尼亚 PVoC", "尼日利亚 SONCAP", "文件审查", "产品检测", "装运前检验", "证书签发"],
+    "pricingModel": "官网未公开，需询价",
+    "website": "https://www.intertek.com/government/product-conformity/certificate-of-conformity-for-exports-to-kenya/",
+    "verifiedAt": "2026-11-28",
+    "isSponsor": false
+  },
+  {
+    "id": "cotecna",
+    "name": "Cotecna",
+    "type": "合格评定、检验、检测与认证机构",
+    "countries": ["KE", "NG"],
+    "services": ["肯尼亚 PVoC", "尼日利亚 SONCAP", "装运前检验", "产品检测", "CoC 签发"],
+    "pricingModel": "官网未公开，需询价",
+    "website": "https://www.cotecna.com/en/services/verification-of-conformity/kenya",
+    "verifiedAt": "2026-11-28",
+    "isSponsor": false
+  }
+]

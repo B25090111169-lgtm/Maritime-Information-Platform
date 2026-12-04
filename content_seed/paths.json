@@ -1,0 +1,53 @@
+[
+  {
+    "slug": "nigeria-building-materials-import",
+    "title": "尼日利亚建材进口",
+    "summary": "围绕 SON 监管建材的 SONCAP 证书、Form M、PAAR 与 2026 年国家单一窗口激活动作。",
+    "steps": [
+      {
+        "order": 1,
+        "entryId": "nigeria-soncap-building-materials",
+        "note": "先核定监管状态和 PC 路线，再依次衔接 Form M、SC、PAAR 与海关申报。"
+      }
+    ]
+  },
+  {
+    "slug": "kenya-building-materials-clearance",
+    "title": "肯尼亚建材清关",
+    "summary": "先按出口国和产品确定 KEBS 合格评定路径，再由持牌清关代理完成 KRA 进口申报、查验与放行。",
+    "steps": [
+      {
+        "order": 1,
+        "entryId": "kenya-pvoc-building-materials",
+        "note": "确认出口国是否属于 PVoC 覆盖范围；适用时在装运前取得 CoC。"
+      },
+      {
+        "order": 2,
+        "entryId": "kenya-customs-clearance",
+        "note": "准备 IDF、CoC 及商业和运输单证，完成申报、缴税、查验与放行。"
+      }
+    ]
+  },
+  {
+    "slug": "east-africa-conformity-assessment",
+    "title": "东非合格评定",
+    "summary": "分别核对肯尼亚、坦桑尼亚和乌干达的受管产品范围、授权机构与装运前证书要求。",
+    "steps": [
+      {
+        "order": 1,
+        "entryId": "kenya-pvoc-building-materials",
+        "note": "肯尼亚需同时考虑出口国责任区和目的地检验安排。"
+      },
+      {
+        "order": 2,
+        "entryId": "tanzania-pvoc-building-materials",
+        "note": "坦桑尼亚以 TBS 的 PVoC HS 编码清单和适用标准核定范围。"
+      },
+      {
+        "order": 3,
+        "entryId": "uganda-pvoc-building-materials",
+        "note": "乌干达还需衔接 UNBS 进口查验及 ICC，不能把 CoC 当作最终放行凭证。"
+      }
+    ]
+  }
+]

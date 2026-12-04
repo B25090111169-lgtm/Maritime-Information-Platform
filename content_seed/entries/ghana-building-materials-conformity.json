@@ -1,0 +1,113 @@
+{
+  "slug": "ghana-building-materials-conformity",
+  "title": "加纳建材高风险货物进口检验",
+  "categoryId": "quality-inspection",
+  "countries": ["GH"],
+  "industries": ["建材", "建筑与工程"],
+  "audience": ["进口商", "出口商", "制造商", "清关代理"],
+  "summary": "加纳 GSA 将建材列为 High Risk Goods（HRG）；进口商须注册和申报，进口 HRG 应随附引用适用标准的 CoA 或 CoC；缺证须检测合格后方可清关，货物经标签和质量核验、必要时抽样检测及 GSA 放行后衔接海关清关。",
+  "bodyMd": "## 建材属于高风险货物\n\nGSA 的进口检验页面明确将 Building Materials 列入 High Risk Goods。进口商应向 GSA 注册、购买适用加纳标准，并通过 GCNet 向 GSA 发送申报。进口 HRG 应随附由有能力实验室出具、引用适用标准规范的 CoA 或 CoC，优先在出口国取得。\n\n## 到港核验与放行\n\nGSA 可根据风险评估进行标签目视检查、质量属性评估和随机抽样。CoA 或 CoC 经认证、标签符合适用要求且其他单证充分，是放行条件；不符合适用标准、规范或标签要求的货物可按海关程序处置。\n\n## EasyPASS 不是新增的统一强制路径\n\nGSA 与 GUTA 于 2026-07-22 联合澄清，EasyPASS 已运行十年，并非新政策、征费或监管要求；企业可自主选择是否参加。未参加企业继续按既有合格评定安排经营且不产生新增费用，而强制加纳标准的合规义务不因是否参加 EasyPASS 而改变。本条因此以既有 HRG 进口检验为主线，不把 EasyPASS 描述为所有建材的新增强制程序。",
+  "scope": "适用于进口加纳、被 GSA 按 High Risk Goods 管理的建材。具体产品仍须确认适用加纳标准、标签规则及其他机构许可；EasyPASS 属企业可选择参加的既有合格评定方案，不作为本条预设的统一强制路径。",
+  "steps": [
+    {
+      "order": 1,
+      "title": "确认 HRG 属性与适用标准",
+      "detail": "确认建材的 High Risk Goods 属性，购买并核对适用加纳标准、标签要求及其他机构许可；如考虑 EasyPASS，先按 GSA 澄清确认其自愿参加属性。"
+    },
+    {
+      "order": 2,
+      "title": "注册、申报并准备 CoA 或 CoC",
+      "detail": "进口商向 GSA 注册并通过 GCNet 申报；取得由有能力实验室出具、引用适用标准规范的 CoA 或 CoC，优先安排在出口国完成。"
+    },
+    {
+      "order": 3,
+      "title": "配合到港检验与抽样",
+      "detail": "按风险评估配合产品标签目视检查、质量属性评估及可能的随机抽样；缺少 CoA 或 CoC 时，须等待样品按适用标准检测并证明符合要求。"
+    },
+    {
+      "order": 4,
+      "title": "取得 GSA 放行并衔接海关清关",
+      "detail": "确保 CoA 或 CoC 经认证、标签合规且其他单证充分，取得 GSA 检验员的电子或其他放行后，由加纳税务局海关部门办理清关。"
+    }
+  ],
+  "cost": null,
+  "duration": null,
+  "pitfalls": [
+    "缺少 CoA 或 CoC 时，货物不能在样品按适用标准检测合格前清关。",
+    "非英文标签信息须翻译成英文；不合规可能导致货物被扣留。",
+    "暂定放行须正式申请并承诺在 GSA 最终放行前不分销或销售，不能将其理解为已可上市销售。",
+    "不要把 EasyPASS 误述为 2026 年新增、适用于所有企业的强制要求；GSA 已明确其为自愿参加的既有方案。",
+    "不符合适用标准、规范或标签要求的货物可能按海关既定程序处置。"
+  ],
+  "effectiveFrom": null,
+  "lastVerified": "2026-11-28",
+  "reviewCycleDays": 30,
+  "status": "published",
+  "sources": [
+    {
+      "entryId": "ghana-building-materials-conformity",
+      "publisher": "Ghana Standards Authority",
+      "title": "Import Inspection",
+      "url": "https://gsa.gov.gh/import-inspection/",
+      "publishedAt": "2018-04-29",
+      "quote": "High Risk Goods are goods that have serious health, safety and environmental implications on the consuming public.\n\nThe broad groupings of High Risk Goods include:\n\n01. Food Products\n02. Pharmaceuticals, Cosmetics, Medical Devises\n03. Alcoholic and nonalcoholic products\n04. Chemicals and Allied Products\n05. Petroleum Products\n06. Electrical Appliances\n07. Electrical products: e.g. bulbs, switches, sockets, Cables, etc\n08. Electrical cables\n09. Electronic products\n10. Building Materials"
+    },
+    {
+      "entryId": "ghana-building-materials-conformity",
+      "publisher": "Ghana Standards Authority",
+      "title": "Import Inspection",
+      "url": "https://gsa.gov.gh/import-inspection/",
+      "publishedAt": "2018-04-29",
+      "quote": "1. All importers of HRGs shall register with the Ghana Standards Authority\n2. Importers shall purchase the applicable Ghana Standard(s)\n3. Importers shall send declaration to the Ghana Standards Authority through GCNet\n4. All imported HRGs should be accompanied with a Certificate of Analysis (CoA) or\n\nCertificate of Conformance (CoC), with reference to the applicable standard specifications issued by a competent laboratory preferably in the exporting country.\n\n1. Failure to provide a CoA/CoC would mean that the consignment could not be cleared until samples of product have been tested to the applicable Standard and found to have satisfied the requirements.\n2. The importer shall pay a processing and testing fee to be determined from time to time."
+    },
+    {
+      "entryId": "ghana-building-materials-conformity",
+      "publisher": "Ghana Standards Authority",
+      "title": "Import Inspection",
+      "url": "https://gsa.gov.gh/import-inspection/",
+      "publishedAt": "2018-04-29",
+      "quote": "Upon arrival, and depending on the risk assessment rating, the goods shall be subjected to the following:\n\n1. Visual inspection of product label and assessment of relevant quality attributes at the point of entry\n2. The inspector may take random samples for verification and review of the rating of brand, exporter and importer.\n\nThe goods will be released if the following conditions are satisfied:\n\n1. The CoA/CoC is authenticated\n2. The product label conforms to relevant requirements of the standard\n\n- Other documents on the consignment are found to be adequate e.g. permits from other agencies\n\n1. Customs Division of the Ghana Revenue Authority shall clear the consignment after satisfactory inspection and electronic release (or otherwise) by an Inspector of Ghana Standards Authority."
+    },
+    {
+      "entryId": "ghana-building-materials-conformity",
+      "publisher": "Ghana Standards Authority",
+      "title": "Import Inspection",
+      "url": "https://gsa.gov.gh/import-inspection/",
+      "publishedAt": "2018-04-29",
+      "quote": "All information on the label in a foreign language other than English shall be translated into English. Failure to comply may lead to impoundment of such goods/products"
+    },
+    {
+      "entryId": "ghana-building-materials-conformity",
+      "publisher": "Ghana Standards Authority",
+      "title": "Import Inspection",
+      "url": "https://gsa.gov.gh/import-inspection/",
+      "publishedAt": "2018-04-29",
+      "quote": "Where GSA is unable to complete Conformity Assessment on HRGs (Import Inspection) detained for quality checks within 24 Hours, the consignment maybe considered for provisional release on the understanding that goods will not be disposed of until the outcome of Conformity Assessment has been determined.\n\nIn such circumstances, the importer or his/her agent shall apply formally to the Ghana Standards Authority (GSA) for provisional release of goods to an identified warehouse.\n\nThe application should have the following details:\n\n- The Bill of Lading No., Packing list, Declaration (CCVR) No, and TIN\n- Name, address and Telephone number(s) of the importer and/or Authorized Clearing Agent.\n- The location address of the importer’s warehouse.\n- An undertaking duly signed by the importer or his agent assuring GSA that the product released provisionally/conditionally will not be distributed or sold until GSA issues a final release letter to the importer."
+    },
+    {
+      "entryId": "ghana-building-materials-conformity",
+      "publisher": "Ghana Standards Authority",
+      "title": "Import Inspection",
+      "url": "https://gsa.gov.gh/import-inspection/",
+      "publishedAt": "2018-04-29",
+      "quote": "Goods found to be non-conforming to the applicable standard(s), specifications and labelling requirements shall be disposed of in accordance with established Customs procedures."
+    },
+    {
+      "entryId": "ghana-building-materials-conformity",
+      "publisher": "Ghana Standards Authority",
+      "title": "GSA, GUTA Clarify New EasyPASS Directive",
+      "url": "https://gsa.gov.gh/2026/07/gsa-guta-clarify-new-easypass-directive/",
+      "publishedAt": "2026-07-22",
+      "quote": "The Ghana EasyPass Programme is not a new policy or programme. It has been in continuous operation for the past ten (10) years as an established conformity assessment scheme of the Ghana Standards Authority. The document which occasioned the recent public concern was a set of operational guidelines issued by the GSA to existing and potential users of the Programme, and does not constitute the introduction of any new policy, levy or regulatory requirement."
+    },
+    {
+      "entryId": "ghana-building-materials-conformity",
+      "publisher": "Ghana Standards Authority",
+      "title": "GSA, GUTA Clarify New EasyPASS Directive",
+      "url": "https://gsa.gov.gh/2026/07/gsa-guta-clarify-new-easypass-directive/",
+      "publishedAt": "2026-07-22",
+      "quote": "Compliance with mandatory Ghana Standards is a universal statutory requirement applicable to all products placed on the Ghanaian market, irrespective of participation in the EasyPass Programme. The EasyPass Programme is a graduation of this baseline compliance regime: it is available to businesses that elect to use comprehensive demonstrated standards compliance as a source of competitive advantage and enhanced consumer trust in the marketplace.\n\nEasypass Programme imposes no new obligation, cost or burden on the general Ghanaian business community, contrary to the impression created in earlier public commentary. Businesses that do not opt into the Programme continue to trade under the existing conformity assessment arrangements without any additional cost."
+    }
+  ],
+  "relatedIds": []
+}

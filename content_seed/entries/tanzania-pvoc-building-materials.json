@@ -1,0 +1,88 @@
+{
+  "slug": "tanzania-pvoc-building-materials",
+  "title": "坦桑尼亚建材 PVoC 合格评定",
+  "categoryId": "product-certification",
+  "countries": ["TZ"],
+  "industries": ["建材", "建筑与工程"],
+  "audience": ["出口商", "进口商", "制造商", "清关代理"],
+  "summary": "坦桑尼亚 PVoC 在出口国核验受管进口产品是否符合适用国家标准；受 PVoC 约束的建材批次须在装运前取得 CoC，并由授权第三方按适用路线完成文件、检测、检验或工厂审核。",
+  "bodyMd": "## 以 HS 编码和监管清单界定范围\n\nTBS 将 PVoC 定义为针对特定进口产品的装运前合格评定。建材是否受管，应逐项对照 TBS 当期 PVoC HS 编码清单和适用标准，不能仅凭“建材”这一行业名称判断。\n\n## 认证路线与核验\n\nSGS 的 TBS 项目资料显示，申请通常从 RFC、形式发票和质量合规文件开始，由服务机构确定适用路线和标准，再按路线协调抽样、检测及实物检验。Route A 可用于任何货物和贸易商，Route B 建议用于频繁出口同质产品的出口商，Route C 仅限制造商。\n\n## 装运前证书\n\nTBS 2026 年手册明确要求受 PVoC 约束的批次在装运前取得强制清关文件和 CoC；核验可组合实物检验、实验室检测、文件审查及必要时的工厂审核。最终文件满足要求后签发 CoC。\n\n## 来源核验限制（坦桑尼亚 TBS）\n\n**核验提示：** 本条《TBS Handbook 2026》PDF 直接请求虽返回 HTTP 200 响应头，但多次在完整下载前超时，因此未声称完成该 PDF 的直接核验。手册中有关 PVoC 定义、装运前 CoC 及核验活动的对应文字，已在可直接访问的 TBS 官方 PVoC HTML 页面（https://www.tbs.go.tz/pages/pre-shipment-verification-of-conformity-pvoc）复核，仅 PVoC 大小写存在差异；这不代表手册全文或 HS 清单 PDF 均已直接验证。采取实际进口或认证行动前，请通过 TBS 官方渠道重新核对手册、当期 HS 清单和当前要求。",
+  "scope": "适用于拟进口坦桑尼亚且列入 TBS 当期 PVoC 监管 HS 编码清单的建材。具体产品须按 HS 编码、适用国家标准及 TBS 最新规定确认；未列入受管范围的产品不能直接套用本条。",
+  "steps": [
+    {
+      "order": 1,
+      "title": "核定 HS 编码、监管状态与标准",
+      "detail": "对照 TBS 当期 PVoC HS 编码清单确认产品是否受管，并由授权机构确定适用国家或国际标准。"
+    },
+    {
+      "order": 2,
+      "title": "选择授权机构并确定认证路线",
+      "detail": "向覆盖出口国的授权 PVoC 机构申请，由其结合产品和贸易情况确定 Route A、B 或 C；Route C 仅限制造商。"
+    },
+    {
+      "order": 3,
+      "title": "提交 RFC 并完成适用核验",
+      "detail": "提交 RFC、形式发票、测试报告、技术资料和质量体系等适用文件，配合文件审查、抽样检测、实物检验及必要时的工厂审核。"
+    },
+    {
+      "order": 4,
+      "title": "提交最终文件并取得 CoC",
+      "detail": "核验满足要求后提交最终发票等最终文件，在装运前取得该批货物的 CoC，并随附其他强制清关文件。"
+    }
+  ],
+  "cost": null,
+  "duration": null,
+  "pitfalls": [
+    "受 PVoC 约束的批次缺少 CoC，货物到达坦桑尼亚港口后可能被拒收或罚款。",
+    "不要仅凭“建材”名称推定监管状态；同一行业内不同 HS 编码可能适用不同要求。",
+    "Route C 仅限制造商，贸易商不能把高频出货作为选择该路线的唯一依据。",
+    "本条未采用缺乏明确官方依据的固定费用或出证周期，应在申请时向授权机构确认。"
+  ],
+  "effectiveFrom": null,
+  "lastVerified": "2026-11-28",
+  "reviewCycleDays": 90,
+  "status": "published",
+  "sources": [
+    {
+      "entryId": "tanzania-pvoc-building-materials",
+      "publisher": "Tanzania Bureau of Standards",
+      "title": "TBS Handbook 2026",
+      "url": "https://www.tbs.go.tz/uploads/documents/sw-1793257807-TBS_Handbook_A5_2026.pdf",
+      "publishedAt": null,
+      "quote": "Pre-shipment Verification of Conformity (PVOC) is a conformity assessment procedure used to verify that products to be imported into Tanzania are in conformity with applicable national standards before shipment. It is conformity assessment and verification procedure to specific goods at exporting countries. It is provided for by section 4(1) (s) of the Standards Act No. 2 of 2009."
+    },
+    {
+      "entryId": "tanzania-pvoc-building-materials",
+      "publisher": "Tanzania Bureau of Standards",
+      "title": "TBS Handbook 2026",
+      "url": "https://www.tbs.go.tz/uploads/documents/sw-1793257807-TBS_Handbook_A5_2026.pdf",
+      "publishedAt": null,
+      "quote": "Before shipping to Tanzania all consignments subject to PVOC must obtain the mandatory custom clearance documents and certificate of conformity (CoC) without which the commodities arriving at Tanzanian Ports will be rejected or fined. The PVOC is carried out by authorized third-party agencies, consisting of physical inspection with combination of laboratory testing, documentary review and factory audits, where necessary."
+    },
+    {
+      "entryId": "tanzania-pvoc-building-materials",
+      "publisher": "Tanzania Bureau of Standards",
+      "title": "List of HS Codes Regulated by TBS under PVoC Scheme",
+      "url": "https://www.tbs.go.tz/uploads/text-editor/files/PVoC%20HS%20Codes%2029%20March%202025_1785233045.pdf",
+      "publishedAt": null,
+      "quote": "List of HS Codes Regulated by TBS under PVoC Scheme\n\nMarch,2025"
+    },
+    {
+      "entryId": "tanzania-pvoc-building-materials",
+      "publisher": "SGS",
+      "title": "Tanzania Product Conformity Assessment",
+      "url": "https://www.sgs.com/-/media/sgscorp/documents/corporate/brochures/sgs-tfs-tanzania-product-conformity-assessment-en.cdn.en.pdf",
+      "publishedAt": null,
+      "quote": "1.Sellers need to submit a request for certification (RFC) to us, along with a proforma invoice, quality and compliance documents such as test reports, product technical data sheet, specifications, quality management system certificates and other relevant documents 2.We analyze the provided documents and determine the applicable certification route (route flowchart), as well as the applicable national or international standard for the product 3.We coordinate product sampling and testing in an accredited or approved laboratory and will perform physical inspection (depending on the certification route) once all mentioned requirements are met and payment has been made 4.Exporter submits final documents and the certificate is issued"
+    },
+    {
+      "entryId": "tanzania-pvoc-building-materials",
+      "publisher": "SGS",
+      "title": "Tanzania Product Conformity Assessment",
+      "url": "https://www.sgs.com/-/media/sgscorp/documents/corporate/brochures/sgs-tfs-tanzania-product-conformity-assessment-en.cdn.en.pdf",
+      "publishedAt": null,
+      "quote": "TBS has approved the following routes for certification under the PVoC program:\nRoute A: Applicable to any goods and any trader Route B: Recommended for frequent exporters with homogeneous products Route C: Limited to manufacturers"
+    }
+  ],
+  "relatedIds": ["kenya-pvoc-building-materials", "uganda-pvoc-building-materials"]
+}

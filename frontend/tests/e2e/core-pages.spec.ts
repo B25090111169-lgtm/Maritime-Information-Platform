@@ -1,0 +1,163 @@
+import { expect, test } from "@playwright/test";
+
+test("首页展示分类、精选路径、近 7 天变更与最新核验条目", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1, name: "非洲建材出海决策知识库" })).toBeVisible();
+  await expect(page.locator(".category-index li")).toHaveCount(12);
+  await expect(page.locator("[data-home-paths] article")).toHaveCount(3);
+  await expect(page.locator("[data-home-changes]")).toContainText("不是对政策的实时监测");
+  await expect(page.locator("[data-home-latest] [data-entry-card]")).toHaveCount(5);
+});
+
+test("分类页筛选写入 URL，刷新与后退都能还原", async ({ page }) => {
+  await page.goto("/c/product-certification/");
+  await expect(page.locator("[data-entry-card]")).toHaveCount(4);
+
+  // 无筛选时面板默认折叠（沿用原型），先展开再选择。
+  await page.locator(".catalog-filters summary").click();
+  await page.selectOption('select[name="country"]', "KE");
+  await expect(page).toHaveURL(/country=KE/);
+  await expect(page.locator("[data-entry-card]")).toHaveCount(1);
+  await expect(page.locator("[data-entry-card]")).toContainText("肯尼亚建材 PVoC 合格评定");
+
+  await page.reload();
+  // 已有生效筛选时面板自动展开，选中值可直接读取。
+  await expect(page.locator('select[name="country"]')).toHaveValue("KE");
+  await expect(page.locator("[data-entry-card]")).toHaveCount(1);
+
+  await page.goBack();
+  await expect(page).toHaveURL(/\/c\/product-certification\/$/);
+  await expect(page.locator("[data-entry-card]")).toHaveCount(4);
+});
+
+test("空分类返回正常页面与空状态，而不是 404", async ({ page }) => {
+  await page.goto("/c/warehousing/");
+  await expect(page.locator("[data-category-empty]")).toContainText("该分类暂无公开条目");
+  await expect(page.locator("[data-async-notfound]")).toHaveCount(0);
+});
+
+test("条目页按固定顺序展示结论、流程、来源与关联条目", async ({ page }) => {
+  await page.goto("/e/kenya-pvoc-building-materials/");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("肯尼亚建材 PVoC 合格评定");
+  for (const section of ["summary", "scope", "steps", "cost-duration", "sources", "pitfalls", "related"]) {
+    await expect(page.locator(`[data-entry-section="${section}"]`)).toBeVisible();
+  }
+  await expect(page.locator('[data-entry-section="cost-duration"]')).toContainText(
+    "官方来源未说明",
+  );
+  await expect(page.locator('[data-entry-section="sources"] [data-source-record]')).toHaveCount(11);
+  await expect(page.locator('[data-entry-section="related"] [data-entry-card]')).toHaveCount(3);
+  await expect(page.locator("[data-entry-body] table")).toHaveCount(0);
+
+  const firstSource = page.locator("[data-source-record] a").first();
+  await expect(firstSource).toHaveAttribute("rel", "noopener noreferrer");
+  await expect(firstSource).toHaveAttribute("href", /^https:\/\//);
+});
+
+test("条目页可跳转到分类、国别与关联条目", async ({ page }) => {
+  await page.goto("/e/kenya-pvoc-building-materials/");
+  await page.locator(".entry-tags a", { hasText: "产品认证" }).click();
+  await expect(page).toHaveURL(/\/c\/product-certification\/$/);
+
+  await page.goto("/e/kenya-pvoc-building-materials/");
+  await page.locator('.entry-tags a:text-is("KE")').click();
+  await expect(page).toHaveURL(/\/country\/KE\/$/);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("肯尼亚");
+});
+
+test("国别页固定四组，空组单独提示；未知国别走站内 404", async ({ page }) => {
+  await page.goto("/country/KE/");
+  const keys = ["access", "tax", "logistics", "payment"];
+  for (const key of keys) {
+    await expect(page.locator(`[data-country-section="${key}"]`)).toBeVisible();
+  }
+  await expect(page.locator('[data-country-section="logistics"]')).toContainText(
+    "该主题暂无公开条目",
+  );
+  await expect(page.locator('[data-country-section="access"] [data-entry-card]')).toHaveCount(1);
+
+  await page.goto("/country/zz/");
+  await expect(page.locator("[data-async-notfound]")).toContainText("页面未找到");
+});
+
+test("国别代码小写可兼容", async ({ page }) => {
+  await page.goto("/country/ke/");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("肯尼亚");
+});
+
+test("路径页按顺序展示步骤与核验状态", async ({ page }) => {
+  await page.goto("/p/east-africa-conformity-assessment/");
+  await expect(page.locator("[data-path-step]")).toHaveCount(3);
+  await expect(page.locator("[data-path-step]").first()).toContainText("第 1 步");
+  await expect(page.locator("[data-path-step] [data-review-badge]").first()).toBeVisible();
+  await page.locator("[data-path-step] h2 a").first().click();
+  await expect(page).toHaveURL(/\/e\/kenya-pvoc-building-materials\/$/);
+});
+
+test("来源页列出全部 45 条引文并可分页", async ({ page }) => {
+  await page.goto("/sources/");
+  await expect(page.locator(".trust-section", { hasText: "当前来源记录" })).toContainText("45 条");
+  await expect(page.locator("[data-source-record]")).toHaveCount(20);
+  await page.getByRole("button", { name: "下一页" }).click();
+  await expect(page).toHaveURL(/page=2/);
+  await expect(page.locator("[data-source-record]")).toHaveCount(20);
+});
+
+test("更新日志按日期倒序并标注首次发布", async ({ page }) => {
+  await page.goto("/changelog/");
+  await expect(page.locator("[data-changelog-entry]")).toHaveCount(6);
+  await expect(page.locator("[data-changelog-entry]").first()).toContainText("无（首次发布）");
+});
+
+test("关于页统计数来自 API", async ({ page }) => {
+  await page.goto("/about/");
+  await expect(page.locator("[data-about-entry-count]")).toHaveText("6");
+  await expect(page.locator("[data-about-source-count]")).toHaveText("45");
+  await expect(page.locator("[data-about-changelog-count]")).toHaveText("6");
+  await expect(page.locator("body")).toContainText("不构成法律、税务或清关意见");
+});
+
+test("服务商页支持双条件筛选与最多三家比对", async ({ page }) => {
+  await page.goto("/providers/");
+  await expect(page.locator("[data-provider-card]")).toHaveCount(3);
+
+  await page.selectOption('select[name="country"]', "NG");
+  await expect(page.locator("[data-provider-card]")).toHaveCount(2);
+  await page.selectOption('select[name="service"]', "肯尼亚 PVoC");
+  await expect(page.locator("[data-provider-card]")).toHaveCount(2);
+
+  await page.locator('[data-provider-card] input[type="checkbox"]').first().check();
+  await page.selectOption('select[name="country"]', "");
+  await expect(page.locator("[data-compare-provider]")).toHaveCount(1);
+
+  await page.selectOption('select[name="service"]', "");
+  await expect(page.locator("[data-provider-card]")).toHaveCount(3);
+  // check() 幂等：对已勾选的那家不会取消，最终三家全部进入比对。
+  const boxes = page.locator('[data-provider-card] input[type="checkbox"]');
+  for (let index = 0; index < 3; index += 1) {
+    await boxes.nth(index).check();
+  }
+  await expect(page.locator("[data-compare-provider]")).toHaveCount(3);
+  await expect(page.locator(".provider-selection-status")).toContainText("已选择 3 家");
+
+  await page.locator("[data-compare-provider] button").first().click();
+  await expect(page.locator("[data-compare-provider]")).toHaveCount(2);
+});
+
+test("未知路径走自定义 404 并可返回首页", async ({ page }) => {
+  await page.goto("/no-such-page/");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("页面未找到");
+  await page.getByRole("link", { name: "返回首页" }).click();
+  await expect(page).toHaveURL(/\/$/);
+});
+
+test("无尾斜杠地址可访问并规范化为旧格式", async ({ page }) => {
+  await page.goto("/c/product-certification?country=KE");
+  await expect(page).toHaveURL(/\/c\/product-certification\/\?country=KE$/);
+  await expect(page.locator("[data-entry-card]")).toHaveCount(1);
+});
+
+test("不存在的条目走站内 404", async ({ page }) => {
+  await page.goto("/e/not-a-real-entry/");
+  await expect(page.getByRole("heading", { name: "页面未找到" })).toBeVisible();
+});

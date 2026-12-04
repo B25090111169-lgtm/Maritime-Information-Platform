@@ -1,0 +1,54 @@
+"""ASGI application factory.
+
+Route order matters: ``/api/v1`` is mounted before any SPA fallback; unknown
+``/api`` paths get a JSON 404 instead of the SPA shell.
+"""
+
+from __future__ import annotations
+
+import logging
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from .api.errors import ApiError, install_error_handlers
+from .api.middleware import BodySizeLimitMiddleware, SecurityHeadersMiddleware
+from .api.routes import router
+from .core.config import get_settings
+from .services.submissions import RateLimiter
+
+logging.basicConfig(level=logging.INFO)
+
+
+def create_app() -> FastAPI:
+    settings = get_settings()
+    app = FastAPI(
+        title="非洲建材出海决策知识库 API",
+        version="1.0.0",
+        docs_url="/docs",
+        redoc_url=None,
+    )
+    app.state.rate_limiter = RateLimiter(
+        settings.submission_rate_limit, settings.submission_rate_window_seconds
+    )
+    app.state.settings = settings
+    app.add_middleware(BodySizeLimitMiddleware, max_bytes=settings.submission_max_bytes)
+    app.add_middleware(SecurityHeadersMiddleware)
+    if settings.cors_origins:
+        app.add_middleware(
+            CORSMiddleware,
+            allow_origins=list(settings.cors_origins),
+            allow_methods=["GET", "POST"],
+            allow_headers=["content-type"],
+        )
+    install_error_handlers(app)
+    app.include_router(router)
+
+    @app.api_route("/api/{rest:path}", methods=["GET", "POST", "PUT", "PATCH", "DELETE"])
+    async def _api_fallback(rest: str):  # type: ignore[unused-argument]
+        raise ApiError(404, "NOT_FOUND", "接口不存在")
+
+    return app
+
+
+app = create_app()

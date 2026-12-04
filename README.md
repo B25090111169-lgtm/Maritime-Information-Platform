@@ -1,0 +1,206 @@
+# 非洲建材出海决策知识库
+
+以官方来源为依据的非洲建材准入、清关与合规决策参考。本站是**非官方**知识库：每条结论都保留原文引用、适用范围、核验日期与复核状态，不构成法律、税务或清关意见。
+
+本仓库由原 Next.js 静态原型重构为前后端分离应用：
+
+- `frontend/` — Vue 3（Composition API + `<script setup lang="ts">`）+ TypeScript + Vite + Vue Router 4
+- `backend/` — Python 3.12 + FastAPI + Pydantic v2 + SQLAlchemy 2（同步）+ Alembic + Uvicorn
+- `content_seed/` — 从原型 `content/` 原样复制的导入原料，**不随前端打包**，不是运行时数据源
+
+本地开发时动态内容可经 `/api/v1` 读 SQLite；**公开站点部署在 GitHub Pages，是纯静态站**（见第 0 节）。
+
+---
+
+## 0. 公开站点（GitHub Pages）
+
+- 地址：`https://<GitHub 用户名>.github.io/<仓库名>/`
+- 推送到 `main` 后由 `.github/workflows/pages.yml` 自动构建发布，每天北京时间 00:10 也会自动重建一次（刷新“待复核”状态与“近 7 天变更”）。
+- 首次需要在仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。
+
+构建流程：
+
+1. `backend/app/export_static.py` 用 `content_seed/` 建临时 SQLite，在进程内调用真实 FastAPI 路由，把结果写成 `frontend/public/data/*.json`（不提交到仓库）。
+2. 前端 `src/api/client.ts` 读这些 JSON；列表筛选、分页与全文搜索在浏览器内按后端同样的规则计算。
+3. Vite 以 `VITE_BASE=/<仓库名>/` 构建，构建结束把 `index.html` 复制为 `404.html`，深链接（如 `/e/xxx/`）由前端路由接管。
+4. 投稿页不再写数据库：校验后打开预填好的 GitHub Issue（仓库由 `VITE_GITHUB_REPO` 指定），维护者在 Issue 中处理。Issue 公开可见，因此表单不再收集联系方式。
+
+本地预览静态站：
+
+```bash
+cd frontend
+PYTHON=../backend/.venv/bin/python npm run export-data
+npm run build && npm run preview
+```
+
+---
+
+## 1. 环境要求
+
+| 组件 | 版本 | 说明 |
+| --- | --- | --- |
+| Python | 3.12.x | 已用 3.12.6 实测 |
+| Node.js | 22.x | 已用 v24.15 验证构建；`package.json` 声明 `>=22 <23` |
+| SQLite | 3.35+ | 通过 Python 标准库 `sqlite3` 使用，无需单独安装 |
+
+---
+
+## 2. 目录结构
+
+```text
+frontend/
+  src/{router,views,components,api,composables,styles}/
+  tests/unit/          # Vitest
+  tests/e2e/           # Playwright（含独立临时库启动脚本）
+  vite.config.ts       # 开发代理 + 预览代理
+  vitest.config.ts
+backend/
+  app/{api,core,db,models,repositories,schemas,services}/
+  app/main.py          # FastAPI 应用工厂
+  app/cli.py           # 维护 CLI：导入内容、查看/处理投稿
+  alembic/             # 显式建表、外键与索引迁移
+  tests/               # pytest（每例独立临时 SQLite，真实跑迁移）
+  pyproject.toml
+  requirements-dev.lock
+content_seed/          # 12 分类 / 6 条目 / 5 国 / 3 路径 / 3 服务商 / 6 变更记录 / 45 条引文
+.env.example
+```
+
+---
+
+## 3. 启动（本地）
+
+### 3.1 后端
+
+```bash
+cd backend
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-dev.lock
+python -m pip install --no-deps -e '.[dev]'
+mkdir -p var
+export DATABASE_URL=sqlite:///./var/dev.sqlite3
+python -m alembic upgrade head
+python -m app.cli import-content --source ../content_seed --dry-run
+python -m app.cli import-content --source ../content_seed
+python -m pytest -q
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
+```
+
+- API 文档：<http://127.0.0.1:8000/docs>
+- 健康检查：`GET http://127.0.0.1:8000/api/v1/health`
+- `DATABASE_URL` 的相对路径以 `backend/` 为根；`var/` 目录需先创建（应用不在 import 时建表）。
+- Alembic 与运行时读同一份 `app/core/config.py` 配置。
+
+### 3.2 前端（另开终端）
+
+```bash
+cd frontend
+npm ci
+npm run typecheck
+npm run lint
+npm run test
+npm run build
+npm run dev -- --host 127.0.0.1 --port 5173
+```
+
+- 页面：<http://127.0.0.1:5173/>
+- 浏览器只用相对路径 `/api/v1`；Vite 开发代理把 `/api` 转发到 `http://127.0.0.1:8000`。
+
+### 3.3 浏览器回归
+
+```bash
+cd frontend
+npx playwright install chromium
+npm run test:e2e
+```
+
+`test:e2e` 自动完成：新建临时目录下的独立 SQLite → `alembic upgrade head` → 导入 `content_seed` → 起后端（8001）→ 前端构建并预览（4173）→ 跑用例。**不会接入开发库**。
+
+---
+
+## 4. 维护流程（改内容）
+
+1. 修改 `content_seed/` 下的 JSON（`entries/*.json` 或 `categories.json`、`paths.json`、`providers.json`、`changelogs.json`）。
+2. 在 `changelogs.json` 追加一条说明本次改动的记录（`changeType` 取 `created/updated/verified/expired`；`before` 可为 `null`）。
+3. 只有**实际核对过一手资料**才更新该条目的 `lastVerified`；`reviewCycleDays` 决定何时进入“待复核”。
+4. 先 dry-run 核对数量与错误：
+
+   ```bash
+   python -m app.cli import-content --source ../content_seed --dry-run
+   ```
+
+5. 正式导入，CLI 会打印每项 JSON 差量：
+
+   ```bash
+   python -m app.cli import-content --source ../content_seed
+   ```
+
+导入语义：
+
+- 先整体严格校验（字段、真实日期、HTTPS、状态、正复核周期、slug、分类层级、外键、步骤编号连续、关联条目不可是草稿），**全部通过才在单个事务里写入**；失败整批回滚并输出 `文件:字段路径:原因`。
+- 同一份输入重复导入，条目、引文与日志行数不变（自然键 upsert；引文按“条目 + 原数组序号”更新，不按 URL 去重）。
+- 未出现在本次输入里的条目与历史日志默认保留；投稿完全不受影响。
+
+### 投稿处理
+
+投稿只入库待人工处理，公开端没有列表或详情接口。
+
+```bash
+python -m app.cli submissions list --status pending
+python -m app.cli submissions show <id>
+python -m app.cli submissions mark <id> --status accepted   # 或 rejected
+```
+
+`mark` 只改处理状态，**不会发布或修改条目**。
+
+---
+
+## 5. 业务规则要点
+
+- **公开边界**：公开切片为 `status IN ('published','expired')`；`draft` 不出现在详情、卡片、搜索、来源、路径、国别、关联、日志、统计或筛选选项中。该过滤在计数与分页之前执行。
+- **复核状态**：`review_due_date = last_verified + review_cycle_days`；`expired → 已失效` 优先；`published` 且 `today >= review_due_date` 为 `due`（待复核），否则 `current`（已核验）。待复核不是失效，也不回写 `status`。日期统一由后端可注入业务时钟按 `Asia/Shanghai` 当地日历日计算。
+- **缺失值**：`cost` / `duration` 为 `null` 显示“官方来源未说明”；`published_at` 为 `null` 显示“发布日期未注明”。`cost_kind` 独立管理，仅来源明确免费才是 `free`；本批 6 条中尼日利亚与乌干达为 `paid`，其余为 `unknown`。
+- **搜索**：Unicode NFKC + casefold 归一化后建立可检索文本，SQLAlchemy 参数绑定的 `LIKE`（`autoescape=True`），`%` 与 `_` 按字面匹配。查询词归一化后最长 120 字符、最多 12 个 token，每个 token 至少命中某字段；排序按标题命中数、摘要命中数、`last_verified` 降序、`slug` 升序。摘要以结构化片段返回（`matched` 标记），前端用 `<mark>` 渲染，不返回 HTML。
+- **投稿**：`description` 1–4000 字；`suggestion` ≤4000、`contact` ≤200、`source_url` ≤2048；`correction` 必须关联已公开条目；来源链接只接受 HTTPS、有主机名、无内嵌凭据。请求体上限 32 KiB，单进程按客户端 IP 每分钟 5 次限频（返回 429），不盲信 `X-Forwarded-For`。请求、报错与访问日志都不记录联系方式与表单内容。
+- **Markdown**：禁用原始 HTML，渲染结果再经 DOMPurify 净化，链接协议限定 `https/http/mailto`；外链统一带 `rel="noopener noreferrer"`。
+
+---
+
+## 6. 测试
+
+```bash
+# 后端：真实临时 SQLite + 真实迁移
+cd backend && python -m pytest -q
+
+# 前端单测 / 类型 / 风格 / 构建
+cd frontend && npm run test && npm run typecheck && npm run lint && npm run build
+
+# 浏览器回归
+cd frontend && npm run test:e2e
+```
+
+覆盖要点：空库迁移；重复导入计数不变；无效日期 / 重复 slug / 错误外键 / 草稿引用 / 步骤乱序 / 非 HTTPS 的受控失败且不部分改写；`--dry-run` 不写库；草稿不泄露、失效标记、到期当天为待复核；`q=PVoC`、连续中文短语、大小写、`%`/`_` 字面值、高亮安全、筛选 AND、分页总数；纠错预填、HTTPS 校验、非公开条目不可关联、过大请求 413、限频 429、重启后仍可由 CLI 查到；390×844 与 1440×1000 视口、键盘可达与错误定位。
+
+---
+
+## 7. 故障排查
+
+| 现象 | 处理 |
+| --- | --- |
+| 页面显示“内容读取失败” | 后端未启动或端口不符；确认 `uvicorn` 在 8000 运行，`curl http://127.0.0.1:8000/api/v1/health` |
+| `/api/v1/*` 返回 503 | 数据库文件缺失或不可写；检查 `DATABASE_URL` 与 `backend/var/` 权限，然后重跑 `alembic upgrade head` |
+| `alembic upgrade head` 报 `no such table` | 未先迁移就导入；按 3.1 顺序执行 |
+| 导入报 `文件:字段:原因` | 按提示修 JSON；整批未写入，库仍是导入前状态 |
+| `npm ci` 失败 | Node 版本不匹配（需 22.x）；`node -v` 确认 |
+| e2e 起不来 | 8001/4173 端口被占用；用 `E2E_API_PORT` / `E2E_WEB_PORT` 换端口 |
+| 中文搜索结果为空 | 查询词超过 120 字符或 12 个 token 会返回 422；缩短后重试 |
+
+---
+
+## 8. 已知边界
+
+- 只本地运行：不创建云资源、不发布外网、不调用第三方服务补功能。
+- 生产数据库未定；SQLite 上的迁移与测试通过**不代表** PostgreSQL 兼容，切换需另跑迁移与测试。
+- 单进程内存限频是首版限制；多进程公开部署前需另做共享限流与隐私留存策略。
+- 源数据中的核验日期是导入记录，不是本次重新核验的日期；本仓库未访问或改写任何外部来源。

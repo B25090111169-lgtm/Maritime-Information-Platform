@@ -1,0 +1,22 @@
+<script setup lang="ts">
+// 页脚：保留来源规则、更新日志、提交入口与非官方提示。
+</script>
+
+<template>
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p>非官方决策参考；关键结论请对照原始来源核验。</p>
+      <nav aria-label="信任与参与">
+        <RouterLink to="/sources/">
+          来源规则
+        </RouterLink>
+        <RouterLink to="/changelog/">
+          更新日志
+        </RouterLink>
+        <RouterLink to="/submit/">
+          提交
+        </RouterLink>
+      </nav>
+    </div>
+  </footer>
+</template>

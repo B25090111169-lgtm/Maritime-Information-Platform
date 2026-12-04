@@ -1,0 +1,128 @@
+{
+  "slug": "nigeria-soncap-building-materials",
+  "title": "尼日利亚建材 SONCAP 合格评定",
+  "categoryId": "product-certification",
+  "countries": ["NG"],
+  "industries": ["建材", "建筑与工程"],
+  "audience": ["出口商", "进口商", "制造商", "清关代理"],
+  "summary": "属于 SON 监管范围的进口建材须按 SONCAP 在出口国完成装运前合格评定；进口商需衔接 Product Certificate（PC）、Form M、按批次 SONCAP Certificate（SC）与 PAAR。",
+  "bodyMd": "## 适用判断\n\nSONCAP 覆盖的是 SON 监管产品，而不是仅凭“建材”名称判断的全部商品。应先按 HS 编码、产品标准和用途向 SON 或其 Independent Accredited Firm（IAF）确认监管状态。\n\n## 证书与申报关系\n\nPC 用于办理 CBN Form M；SC 用于办理尼日利亚海关 PAAR。SON 的 FAQ 将 PC1、PC2、PC3 分别对应未注册、注册和许可状态，并将 SC 列为按批次办理的证书。\n\n## 2026 年平台变化\n\n自 2026-03-27 起，SON 公告要求相关进口许可和 SONCAP Default 申请通过国家单一窗口发起和处理；IAF 仍在 SON Portal 生成 PC 与 SC，但用于 Form M、PAAR 和货物清关的证书激活须在 NSW 完成。",
+  "scope": "适用于拟进口尼日利亚且经核定属于 SON 监管范围的建材。非受管产品、依法豁免或获 SONCAP Import Permit 的货物不能直接套用本条；豁免境外认证也不等于免除 SON 监管。",
+  "steps": [
+    {
+      "order": 1,
+      "title": "核定产品监管状态与 PC 路线",
+      "detail": "按 HS 编码、适用标准和用途确认是否属于 SONCAP，并与 IAF 确定 PC1、PC2 或 PC3；不要仅凭产品通用名称作出结论。"
+    },
+    {
+      "order": 2,
+      "title": "办理 PC 并申请 Form M",
+      "detail": "通过 IAF 完成产品合格评定并取得 PC；进口商申请 CBN Form M 时附上 PC。"
+    },
+    {
+      "order": 3,
+      "title": "完成装运前核验并办理 SC",
+      "detail": "按适用要求配合文件核查、抽样、检测、生产审核或装运前实物检验，通过所选 IAF 申请该批次的 SC。"
+    },
+    {
+      "order": 4,
+      "title": "在 NSW 激活并衔接 PAAR 与海关手续",
+      "detail": "按 2026-03-27 起的安排在 NSW 完成证书激活，以 SC 办理 NCS PAAR，随后办理 SGD 并联系 SON 港口和边境业务处理货物出港。"
+    }
+  ],
+  "cost": "SON FAQ 当前列示：PC1 为 500 美元、PC2 为 1,000 美元、PC3 为 2,000 美元，SC 每证 350 美元；新增产品 350 美元、证书修改 100 美元、NCR 350 美元。检测、审核或其他服务是否另计，应向所选 IAF 核实。",
+  "duration": "SON FAQ 列明 PC 和 SC 均在考虑时区后 96 小时内生成；及时提交全部合格文件和测试报告且产品符合适用标准时，可缩短至 24 小时。该时限不等于整批进口清关总时长。",
+  "pitfalls": [
+    "受管产品无 SC 到港，可能被扣留、检测，甚至由进口商承担费用销毁。",
+    "SC 具有批次专属性，只能用于一个 PAAR 批次并签发给一个主体，不能跨批次重复使用。",
+    "PAAR 激活可能因申报与 PC 的 HS 编码或项目数量不同、申报数量或货值超过 PC 批准范围，或所需文件缺失、格式未获批准而被拒。",
+    "2026-03-27 后仍只走旧独立渠道而未完成 NSW 激活，可能无法衔接 Form M、PAAR 和清关。"
+  ],
+  "effectiveFrom": null,
+  "lastVerified": "2026-11-28",
+  "reviewCycleDays": 30,
+  "status": "published",
+  "sources": [
+    {
+      "entryId": "nigeria-soncap-building-materials",
+      "publisher": "Standards Organisation of Nigeria",
+      "title": "SONCAP FAQ",
+      "url": "https://son.gov.ng/soncap-faq/",
+      "publishedAt": "2022-08-22",
+      "quote": "Under this program, importers of regulated products must obtain two certificates to process the importation and clearance of the goods.\n\n- Product Certificate (PC), either unregistered, registered, or licensed\n- SONCAP Certificate (SC)\n\nThe Product Certificate and the SONCAP Certificate are mandatory for the processing of Form M and Nigerian Customs’ clearance of SON-regulated goods respectively under the import requirements of the Federal Government of Nigeria."
+    },
+    {
+      "entryId": "nigeria-soncap-building-materials",
+      "publisher": "Standards Organisation of Nigeria",
+      "title": "SONCAP FAQ",
+      "url": "https://son.gov.ng/soncap-faq/",
+      "publishedAt": "2022-08-22",
+      "quote": "Under the SONCAP regime, imports are required to undergo verification and testing at the country of supply (Exporting country) of any of the approved Independent Accredited Firms (IAFs), and a SONCAP Certificate (SC) is issued to demonstrate that the products have met the applicable standards and regulations, or a Non-Conformity Report (NCR) is issued where the goods do not comply.\n\nThe conformity assessment elements undertaken in SONCAP include, but are not limited, to physical inspection prior to shipment, sampling, testing, and analysis in accredited laboratories, audit of production processes and systems, and documentary check of conformity with regulations and overall assessment of conformity to standards."
+    },
+    {
+      "entryId": "nigeria-soncap-building-materials",
+      "publisher": "Standards Organisation of Nigeria",
+      "title": "SONCAP FAQ",
+      "url": "https://son.gov.ng/soncap-faq/",
+      "publishedAt": "2022-08-22",
+      "quote": "- Product Certificate 1 (Unregistered Status) = $500\n- Product Certificate 2 (Registered Status) = $1000\n- Product Certificate 3 (Licensed Status) = $2,000\n- New Product = $350\n- Certificate amendment fee = $100\n- Non-conformity Report = $350.00"
+    },
+    {
+      "entryId": "nigeria-soncap-building-materials",
+      "publisher": "Standards Organisation of Nigeria",
+      "title": "SONCAP FAQ",
+      "url": "https://son.gov.ng/soncap-faq/",
+      "publishedAt": "2022-08-22",
+      "quote": "PCs are generated within 96 Hours considering all time zones.\n\nHowever, PCs can be generated within 24 Hours subject to the following fulfillments:\n\n- All Qualifying documents and Test Reports are submitted within a reasonable time frame.\n\nAll products comply with applicable standard requirements.\n\n- $350.00 per certificate\n\n- SCs are generated within 96 Hours considering all time zones.\n\nHowever, SCs can be generated within 24 Hours subject to the following fulfillments:\n\n- All Qualifying documents and Test Reports are submitted within a reasonable time frame.\n\nAll products comply with applicable standard requirements."
+    },
+    {
+      "entryId": "nigeria-soncap-building-materials",
+      "publisher": "Standards Organisation of Nigeria",
+      "title": "SONCAP FAQ",
+      "url": "https://son.gov.ng/soncap-faq/",
+      "publishedAt": "2022-08-22",
+      "quote": "- Register and activate FIRS TIN on the national trade portal trade.gov.ng\n- Process the PC through any of the IAF\n- Apply for CBN FormM and attach the PC\n- Process the SC through the chosen IAF\n- Apply for NCS PAAR and attach the SC\n- Process NCS SGD\n- Inform the SON Port and Border Operations to process the clearance of the consignment out of the ports.\n\n- Yes, as the SONCAP certificate is consignment specific"
+    },
+    {
+      "entryId": "nigeria-soncap-building-materials",
+      "publisher": "Standards Organisation of Nigeria",
+      "title": "SONCAP FAQ",
+      "url": "https://son.gov.ng/soncap-faq/",
+      "publishedAt": "2022-08-22",
+      "quote": "SONCAP Certificate is only limited to processing a single PAAR consignment and issued to only one entity"
+    },
+    {
+      "entryId": "nigeria-soncap-building-materials",
+      "publisher": "Standards Organisation of Nigeria",
+      "title": "SONCAP FAQ",
+      "url": "https://son.gov.ng/soncap-faq/",
+      "publishedAt": "2022-08-22",
+      "quote": "PAAR activation can be rejected for a combination of reasons, namely:\n\n- HS code and number of items approved for the PC differ from that now being declared during PAAR activation\n- The number of items declared during PAAR activation is more than the number approved on the PC\n- The value of the articles declared during PAAR activation is more than the value declared and approved on the PC\n- The required document(s) were not attached, or not in the approved format.\n  - FormM\n  - Final Invoice\n  - Bill Lading\n  - NSA EUC\n\nOther approvals."
+    },
+    {
+      "entryId": "nigeria-soncap-building-materials",
+      "publisher": "Standards Organisation of Nigeria",
+      "title": "SONCAP FAQ",
+      "url": "https://son.gov.ng/soncap-faq/",
+      "publishedAt": "2022-08-22",
+      "quote": "Any regulated products that find their way to Nigeria without the SONCAP certificate are in violation of extant regulations and shall be subject to detention, testing, and possible destruction at the expense of the importer."
+    },
+    {
+      "entryId": "nigeria-soncap-building-materials",
+      "publisher": "Standards Organisation of Nigeria",
+      "title": "Mandatory Migration of Soncap and Import Permit Processes to the National Single Window (NSW) Platform",
+      "url": "https://son.gov.ng/2026/03/31/mandatory-migration-of-soncap-and-import-permit-processes-to-the-national-single-window-nsw-platform/",
+      "publishedAt": "2026-03-31",
+      "quote": "Effective March 27, 2026, all applications for the following documents must be initiated and processed exclusively on the National Single Window website:\n\n- Import Permits (Product and Shipment Certificates)\n- SONCAP Defaults Users are directed to use the official link for all submissions:\n\nFor clients utilizing our Internationally Accredited Firms (IAFs) for offshore inspections:\n\n- Issuance: The generation of SONCAP Product and Shipment Certificates by our accredited partners shall continue to be performed on the SON Portal.\n- Activation: Crucially, the activation of these certificates for the purpose of Form M, PAAR, and cargo clearance must be completed on the National Single Window (NSW) platform."
+    },
+    {
+      "entryId": "nigeria-soncap-building-materials",
+      "publisher": "Standards Organisation of Nigeria",
+      "title": "SONCAP",
+      "url": "https://son.gov.ng/soncapservice/",
+      "publishedAt": null,
+      "quote": "The SON shall issue SONCAP import permit to exempt certain categories of imports of regulated products from certification. This shall be done after examination of the import documents by the SONCAP unit and approved by the Director General of SON. Imports covered by permits will be subjected to conformity assessment in Nigeria."
+    }
+  ],
+  "relatedIds": []
+}

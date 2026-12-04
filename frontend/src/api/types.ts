@@ -1,0 +1,202 @@
+// 与 /api/v1 的 OpenAPI 契约对齐；字段均为 snake_case，不在前端另造命名。
+
+export type ReviewState = "current" | "due" | "expired" | "draft";
+export type EntryStatus = "draft" | "published" | "expired";
+export type CostKind = "free" | "paid" | "unknown";
+export type ChangeType = "created" | "updated" | "verified" | "expired";
+export type UpdatedWindow = "30" | "90" | "all";
+
+export interface CategoryRef {
+  id: string;
+  slug: string;
+  name: string;
+}
+
+export interface Category extends CategoryRef {
+  parent_id: string | null;
+  order: number;
+}
+
+export interface Country {
+  code: string;
+  name: string;
+}
+
+export interface PathSummary {
+  slug: string;
+  title: string;
+  summary: string;
+}
+
+export interface EntryCard {
+  slug: string;
+  title: string;
+  category: CategoryRef;
+  countries: string[];
+  industries: string[];
+  audience: string[];
+  summary: string;
+  cost: string | null;
+  cost_kind: CostKind;
+  duration: string | null;
+  last_verified: string;
+  review_due_date: string;
+  status: EntryStatus;
+  review_state: ReviewState;
+}
+
+export interface EntryStep {
+  order: number;
+  title: string;
+  detail: string;
+}
+
+export interface SourceRecord {
+  id: number;
+  entry_slug: string;
+  publisher: string;
+  title: string;
+  url: string;
+  published_at: string | null;
+  quote: string;
+}
+
+export interface SourceRecordWithEntry extends SourceRecord {
+  entry_title: string;
+}
+
+export interface EntryDetail extends EntryCard {
+  scope: string;
+  body_md: string;
+  steps: EntryStep[];
+  pitfalls: string[];
+  effective_from: string | null;
+  review_cycle_days: number;
+  sources: SourceRecord[];
+  related_entries: EntryCard[];
+}
+
+export interface ChangeRecord {
+  id: number;
+  entry_slug: string;
+  entry_title: string;
+  date: string;
+  change_type: ChangeType;
+  before: string | null;
+  after: string;
+  editor: string;
+}
+
+export interface Facets {
+  countries: string[];
+  industries: string[];
+  audiences: string[];
+}
+
+export interface Page<T> {
+  items: T[];
+  total: number;
+  page: number;
+  page_size: number;
+}
+
+export interface EntryListData extends Page<EntryCard> {
+  facets: Facets;
+}
+
+export interface ExcerptSegment {
+  text: string;
+  matched: boolean;
+}
+
+export interface SearchHit {
+  entry: EntryCard;
+  excerpt: ExcerptSegment[];
+}
+
+export interface SearchData extends Page<SearchHit> {
+  facets: Facets;
+  q: string;
+}
+
+export interface CountrySection {
+  key: "access" | "tax" | "logistics" | "payment";
+  title: string;
+  entries: EntryCard[];
+}
+
+export interface CountryData {
+  code: string;
+  name: string;
+  sections: CountrySection[];
+}
+
+export interface PathStepData {
+  order: number;
+  note: string;
+  entry: EntryCard;
+}
+
+export interface PathData {
+  slug: string;
+  title: string;
+  summary: string;
+  steps: PathStepData[];
+}
+
+export interface Provider {
+  id: string;
+  name: string;
+  type: string;
+  countries: string[];
+  services: string[];
+  pricing_model: string;
+  website: string;
+  verified_at: string;
+  is_sponsor: boolean;
+}
+
+export interface ProviderData {
+  items: Provider[];
+  facets: { countries: string[]; services: string[] };
+}
+
+export interface HomeData {
+  categories: Category[];
+  featured_paths: PathSummary[];
+  recent_changes: ChangeRecord[];
+  latest_entries: EntryCard[];
+}
+
+export interface CatalogData {
+  categories: Category[];
+  countries: Country[];
+  paths: PathSummary[];
+}
+
+export interface StatsData {
+  public_entry_count: number;
+  source_count: number;
+  changelog_count: number;
+}
+
+export interface SubmissionCreated {
+  id: string;
+  status: "pending" | "accepted" | "rejected";
+  created_at: string;
+}
+
+export interface SubmissionInput {
+  type: "correction" | "entry";
+  entry_slug?: string | null;
+  description: string;
+  suggestion?: string | null;
+  source_url?: string | null;
+  contact?: string | null;
+}
+
+export interface ApiErrorBody {
+  code: string;
+  message: string;
+  fields: Record<string, string>;
+}

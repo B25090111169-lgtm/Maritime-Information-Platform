@@ -1,0 +1,50 @@
+[
+  {
+    "date": "2026-11-28",
+    "entryId": "nigeria-soncap-building-materials",
+    "changeType": "created",
+    "before": null,
+    "after": "依据 SON 的 SONCAP FAQ、国际产品认证说明及 2026 年国家单一窗口迁移公告创建并发布。",
+    "editor": "Kimi"
+  },
+  {
+    "date": "2026-11-28",
+    "entryId": "kenya-customs-clearance",
+    "changeType": "created",
+    "before": null,
+    "after": "依据 KRA 进出口页面的进口申报期限、单证、税费缴纳、查验和放行流程创建并发布。",
+    "editor": "Kimi"
+  },
+  {
+    "date": "2026-11-28",
+    "entryId": "kenya-pvoc-building-materials",
+    "changeType": "created",
+    "before": null,
+    "after": "依据 KEBS PVoC 官方说明及 Intertek 2026 年授权与操作材料创建并发布。",
+    "editor": "Kimi"
+  },
+  {
+    "date": "2026-11-28",
+    "entryId": "tanzania-pvoc-building-materials",
+    "changeType": "created",
+    "before": null,
+    "after": "依据 TBS 2026 手册、2025 年 PVoC HS 编码清单及 SGS 官方项目流程创建并发布。",
+    "editor": "Kimi"
+  },
+  {
+    "date": "2026-11-28",
+    "entryId": "uganda-pvoc-building-materials",
+    "changeType": "created",
+    "before": null,
+    "after": "依据 UNBS 进口电子门户公告和官方费率页，以及 SGS 2025 年修订的 Uganda PVoC 数据表创建并发布。",
+    "editor": "Kimi"
+  },
+  {
+    "date": "2026-11-28",
+    "entryId": "ghana-building-materials-conformity",
+    "changeType": "created",
+    "before": null,
+    "after": "依据 GSA 高风险进口货物检验说明、2026 年 EASYPASS 指南及 2026-07-22 官方澄清创建并发布。",
+    "editor": "Kimi"
+  }
+]

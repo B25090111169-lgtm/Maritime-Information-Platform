@@ -1,0 +1,14 @@
+[
+  { "id": "import-market-access", "slug": "import-market-access", "name": "进口准入", "parentId": null, "order": 1 },
+  { "id": "product-certification", "slug": "product-certification", "name": "产品认证", "parentId": null, "order": 2 },
+  { "id": "customs-clearance", "slug": "customs-clearance", "name": "清关申报", "parentId": null, "order": 3 },
+  { "id": "duties-and-taxes", "slug": "duties-and-taxes", "name": "关税税费", "parentId": null, "order": 4 },
+  { "id": "value-added-tax", "slug": "value-added-tax", "name": "增值税", "parentId": null, "order": 5 },
+  { "id": "rules-of-origin", "slug": "rules-of-origin", "name": "原产地", "parentId": null, "order": 6 },
+  { "id": "labelling-and-packaging", "slug": "labelling-and-packaging", "name": "标签包装", "parentId": null, "order": 7 },
+  { "id": "quality-inspection", "slug": "quality-inspection", "name": "质量检验", "parentId": null, "order": 8 },
+  { "id": "logistics-and-transport", "slug": "logistics-and-transport", "name": "物流运输", "parentId": null, "order": 9 },
+  { "id": "warehousing", "slug": "warehousing", "name": "仓储", "parentId": null, "order": 10 },
+  { "id": "payment-settlement", "slug": "payment-settlement", "name": "支付结算", "parentId": null, "order": 11 },
+  { "id": "foreign-exchange-repatriation", "slug": "foreign-exchange-repatriation", "name": "外汇回流", "parentId": null, "order": 12 }
+]

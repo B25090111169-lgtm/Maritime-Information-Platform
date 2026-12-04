@@ -1,0 +1,80 @@
+{
+  "slug": "kenya-customs-clearance",
+  "title": "肯尼亚进口清关申报流程",
+  "categoryId": "customs-clearance",
+  "countries": ["KE"],
+  "industries": ["建材", "一般货物进口"],
+  "audience": ["进口商", "清关代理", "出口商"],
+  "summary": "KRA 公布的进口流程要求进口商委托持牌清关代理，依次完成 IDF、海关申报、税费缴纳、查验与放行；受管产品的 PVoC CoC 属于进口清关支持文件。",
+  "bodyMd": "## 申报主体与时限\n\n进口商需要聘请持牌海关清关代理处理进口文件。KRA 援引 EACCMA 2004 第 34 条说明，进口货物应在卸货开始后 21 日内申报；车辆则在到达时申报。\n\n## 单证与流程\n\n常见支持文件包括受管产品的 CoC、商业发票、形式发票、提单或空运单、原产地证、装箱单和 PIN 等；限制类货物还需许可。KRA 页面列出的顺序为 IDF  lodged and processing、entry declaration and tax payment、verification、clearance and release。\n\n本条不把 KRA 页面中可能随财政法案调整的税率写成固定报价；具体税费应按货物、申报价值和当期适用税率核算。",
+  "scope": "适用于从境外进口至肯尼亚的一般商业货物，包括建材。具体商品仍可能涉及 KEBS 合格评定、限制进口许可或其他监管机构要求。",
+  "steps": [
+    {
+      "order": 1,
+      "title": "委托持牌代理并办理 IDF",
+      "detail": "取得形式发票后聘请持牌清关代理提交 Import Declaration Form，并将 IDF 发给供应商用于装运前检验。"
+    },
+    {
+      "order": 2,
+      "title": "归集进口支持文件",
+      "detail": "按货物情况准备商业发票、形式发票、提单或空运单、装箱单、原产地证、PIN，以及受管产品的 PVoC CoC、适用时的 ISM 和限制货物许可。"
+    },
+    {
+      "order": 3,
+      "title": "申报并缴纳税费",
+      "detail": "清关代理在海关系统制作进口申报并提供缴款单；进口商向银行付款后，将正式银行回单交给代理，海关处理合规申报。"
+    },
+    {
+      "order": 4,
+      "title": "接受查验并办理放行",
+      "detail": "代理向货物所在地的海关站点提交纸质档案并接受实物查验；经查验合规的申报获得清关和放行。"
+    }
+  ],
+  "cost": null,
+  "duration": null,
+  "pitfalls": [
+    "不要忽略法定申报窗口：KRA 页面对一般进口货物列明卸货开始后 21 日内申报。",
+    "受管产品缺少 PVoC CoC，或适用的 ISM、许可、商业和运输单证不齐全，会影响申报处理。",
+    "KRA 仅明确合规申报在查验后清关放行；不能把提交申报或缴税等同于已经放行。",
+    "税费随商品、价值和适用法规变化，本条不提供固定税率或清关总费用。"
+  ],
+  "effectiveFrom": null,
+  "lastVerified": "2026-11-28",
+  "reviewCycleDays": 90,
+  "status": "published",
+  "sources": [
+    {
+      "entryId": "kenya-customs-clearance",
+      "publisher": "Kenya Revenue Authority",
+      "title": "Importing and Exporting, at a glance",
+      "url": "https://www.kra.go.ke/business/companies-partnerships/companies-partnerships-pin-taxes/company-partnership-imports-exemptions",
+      "publishedAt": null,
+      "quote": "In accordance with the provisions of Sec.34 of the EACCMA 2004, goods for importation shall be entered (declared) within twenty-one days after the commencement of discharge or in the case of vehicles, on arrival.\n\nThe importer or Clearing agent shall capture all the mandatory details required when declaring an import in the customs System."
+    },
+    {
+      "entryId": "kenya-customs-clearance",
+      "publisher": "Kenya Revenue Authority",
+      "title": "Importing and Exporting, at a glance",
+      "url": "https://www.kra.go.ke/business/companies-partnerships/companies-partnerships-pin-taxes/company-partnership-imports-exemptions",
+      "publishedAt": null,
+      "quote": "The Importer will need to acquire the services of a licensed customs clearing agent. A clearing agent is mandated to process the importation documents in the customs system and assist in clearing goods on your behalf."
+    },
+    {
+      "entryId": "kenya-customs-clearance",
+      "publisher": "Kenya Revenue Authority",
+      "title": "Importing and Exporting, at a glance",
+      "url": "https://www.kra.go.ke/business/companies-partnerships/companies-partnerships-pin-taxes/company-partnership-imports-exemptions",
+      "publishedAt": null,
+      "quote": "- A Certificate of Conformity (CoC) from the PVoC agent for regulated products;\n- an import standards mark (ISM) when applicable;\n- Valid Commercial Invoice from the exporting firm\n- valid pro forma invoices from the exporting firm.\n- Bill of Lading (sea cargo)/Airway Bill (air cargo)\n- Certificate of origin\n- Freight invoice for sea cargo\n- Logbook and its translation if it is not in English (motor vehicle)\n- Permit/License for restricted goods\n- Personal or Taxpayer Identification Number (PIN certificate)\n- Exemption letter (in case goods are exempted)\n- Purchase Orders/Contracts\n- Certificate of Roadworthiness for Motor Vehicles\n- Packing List\n- Letter of Credit (if available)"
+    },
+    {
+      "entryId": "kenya-customs-clearance",
+      "publisher": "Kenya Revenue Authority",
+      "title": "Importing and Exporting, at a glance",
+      "url": "https://www.kra.go.ke/business/companies-partnerships/companies-partnerships-pin-taxes/company-partnership-imports-exemptions",
+      "publishedAt": null,
+      "quote": "1. **_IDF Lodgement & Processing_**\n\nThe importer on obtaining the pro-forma invoice shall engage a licensed clearing agent to lodge an import declaration form. The importer should then send the IDF to the Supplier for Pre-shipment inspection.\n\n2. **_Entry Declaration, Payment of Taxes and Processing_**\n\nThe appointed clearing agent should make a customs declaration and provide the importer with a payment slip. The importer makes the payment to the bank and issues the agent with the official bank slips. Customs Shall Process all compliant declarations.\n\n3. **_Verification and Other Enforcement Measures_**\n\nThe agent should present the physical file at the customs station where the goods are domiciled where physical verification is conducted.\n\n4. **_Clearance and Release_**\n\nUpon verification, all compliant declarations are cleared and released."
+    }
+  ],
+  "relatedIds": ["kenya-pvoc-building-materials"]
+}
