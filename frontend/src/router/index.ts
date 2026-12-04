@@ -13,7 +13,9 @@ export const ROUTE_NAMES = {
   home: "home",
   category: "category",
   entry: "entry",
+  countries: "countries",
   country: "country",
+  paths: "paths",
   path: "path",
   providers: "providers",
   search: "search",
@@ -33,9 +35,21 @@ const routes: RouteRecordRaw[] = [
   },
   { path: "/e/:slug/", name: ROUTE_NAMES.entry, component: () => import("@/views/EntryView.vue") },
   {
+    path: "/country/",
+    name: ROUTE_NAMES.countries,
+    component: () => import("@/views/ExploreIndexView.vue"),
+    props: { kind: "country" },
+  },
+  {
     path: "/country/:code/",
     name: ROUTE_NAMES.country,
     component: () => import("@/views/CountryView.vue"),
+  },
+  {
+    path: "/p/",
+    name: ROUTE_NAMES.paths,
+    component: () => import("@/views/ExploreIndexView.vue"),
+    props: { kind: "path" },
   },
   { path: "/p/:slug/", name: ROUTE_NAMES.path, component: () => import("@/views/PathView.vue") },
   {

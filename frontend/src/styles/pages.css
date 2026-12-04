@@ -11,8 +11,8 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  margin-top: 1.5rem;
-  padding: 2rem 1.35rem;
+  margin-top: 1rem;
+  padding: 1.5rem 1.1rem;
   border: 1px solid var(--rule);
   border-radius: var(--radius-lg);
   background: var(--hero-gradient);
@@ -28,6 +28,11 @@
   font-size: clamp(1.85rem, 5.5vw, 3.25rem);
   font-weight: 800;
   letter-spacing: -0.03em;
+}
+
+/* 手机上站名一行放下，不让“库”字单独折到第二行 */
+.home-hero h1 {
+  font-size: clamp(1.55rem, 7vw, 3.25rem);
 }
 
 .home-hero__intro {
@@ -106,10 +111,24 @@
   list-style: none;
 }
 
-/* 分类卡片网格 */
+/* 分类卡片网格：手机上两列，12 个分类不再竖排占满两屏 */
 .category-index {
   display: grid;
-  gap: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.section-more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 0.75rem;
+  font-weight: 600;
+}
+
+.section-more::after {
+  content: " →";
+  white-space: pre;
 }
 
 .category-index li {
@@ -125,7 +144,7 @@
   min-height: 48px;
   align-items: center;
   justify-content: space-between;
-  padding: 0.85rem 1.1rem;
+  padding: 0.75rem 0.95rem;
   color: var(--foreground);
   font-weight: 600;
   text-decoration: none;
@@ -175,8 +194,27 @@
   margin: 0;
 }
 
-.path-index h3 {
+.path-index h3,
+.explore-index h2 {
+  margin: 0;
   font-size: 1.125rem;
+}
+
+.explore-index h2 a {
+  text-decoration: none;
+}
+
+.explore-index h2 a:hover {
+  text-decoration: underline;
+}
+
+.explore-index p {
+  margin: 0.5rem 0 0;
+}
+
+.explore-index {
+  margin-top: 1.5rem;
+  padding-bottom: 1rem;
 }
 
 .path-index h3 a {
@@ -265,6 +303,63 @@
 .entry-page article > section {
   padding-block: 2rem;
   border-top: 1px solid var(--rule);
+  scroll-margin-top: 3.75rem;
+}
+
+/* 条目页本页目录：吸顶横滑（桌面端吸在页头下方） */
+.entry-toc {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.4rem;
+  margin-inline: -1rem;
+  padding: 0.5rem 1.5rem 0.5rem 1rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-block: 1px solid var(--rule);
+  background: var(--background);
+}
+
+.entry-toc::-webkit-scrollbar {
+  display: none;
+}
+
+.entry-toc a {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 40px;
+  padding: 0 0.8rem;
+  border-radius: var(--radius-pill);
+  color: var(--foreground-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.entry-toc a:hover {
+  background: var(--surface-subtle);
+  color: var(--accent);
+}
+
+.entry-toc a[aria-current="location"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.entry-toc__count {
+  min-width: 1.4em;
+  padding: 0 0.35em;
+  border-radius: var(--radius-pill);
+  background: var(--surface-subtle);
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-align: center;
 }
 
 .entry-page article > section > h2 {
@@ -474,6 +569,11 @@
     padding-inline: 2rem;
   }
 
+  .entry-toc {
+    margin-inline: -2rem;
+    padding-inline: 2rem;
+  }
+
   .home-hero {
     padding: 2.75rem 2.5rem;
   }
@@ -484,6 +584,10 @@
 
   .path-index {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .explore-index[data-country-index] {
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
   }
 
   .change-list > li {
@@ -545,6 +649,49 @@
   .site-header {
     position: sticky;
     top: 0;
+  }
+
+  .entry-toc {
+    top: 4rem;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+
+  .entry-page article > section {
+    scroll-margin-top: 8.5rem;
+  }
+
+  .site-header__top {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "brand nav toggle";
+    gap: 0 1rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .site-header__nav {
+    justify-content: flex-end;
+    margin-inline: 0;
+    padding: 0;
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .theme-toggle {
+    padding: 0 0.85rem;
+  }
+
+  .theme-toggle__label {
+    display: inline;
+  }
+
+  .country-nav {
+    flex-wrap: wrap;
+    margin-inline: 0;
+    padding: 0.25rem 0;
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 
   .site-header__inner,

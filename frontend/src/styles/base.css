@@ -126,12 +126,29 @@ time {
   padding: 0.5rem 1rem;
 }
 
+/* 移动端：品牌 + 主题按钮一行，主导航单行横滑；桌面端（pages.css）三栏一行 */
 .site-header__top {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "brand toggle"
+    "nav nav";
   align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 1.25rem;
+  gap: 0 0.75rem;
+  padding-bottom: 0;
+}
+
+.site-header__top > .site-header__brand {
+  grid-area: brand;
+  min-width: 0;
+}
+
+.site-header__top > .theme-toggle {
+  grid-area: toggle;
+}
+
+.site-header__top > .site-header__nav {
+  grid-area: nav;
 }
 
 .site-header__brand {
@@ -167,18 +184,35 @@ time {
   flex: none;
 }
 
-.site-header__actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.25rem 0.75rem;
-}
-
-.site-header__nav,
 .site-footer nav {
   display: flex;
   flex-wrap: wrap;
   gap: 0.15rem 0.25rem;
+}
+
+/* 主导航：不折行，放不下时横向滑动（隐藏滚动条，右缘渐隐提示还有内容） */
+.site-header__nav {
+  position: relative;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.25rem;
+  margin-inline: -1rem;
+  padding: 0 1.5rem 0.25rem 1rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 1.5rem), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 1.5rem), transparent);
+}
+
+.site-header__nav::-webkit-scrollbar,
+.country-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.site-header__nav a {
+  flex: none;
+  white-space: nowrap;
 }
 
 .site-header__nav a,
@@ -200,7 +234,8 @@ time {
   text-decoration: none;
 }
 
-.site-header__nav a.router-link-exact-active {
+.site-header__nav a.router-link-exact-active,
+.site-header__nav a.is-section-active {
   background: var(--accent-soft);
   color: var(--accent);
   font-weight: 600;
@@ -234,6 +269,17 @@ time {
   line-height: 1;
 }
 
+/* 手机上只留图标，aria-label 仍完整描述按钮 */
+.theme-toggle {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.7rem;
+}
+
+.theme-toggle__label {
+  display: none;
+}
+
 /* 顶部国别与路径快捷导览条（随页面滚动，不占用吸顶高度） */
 .site-header__subbar {
   border-bottom: 1px solid var(--rule);
@@ -241,14 +287,38 @@ time {
 }
 
 .country-nav {
+  position: relative;
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  align-items: center;
   gap: 0.5rem;
-  margin: 0.25rem 0;
+  margin: 0 -1rem;
+  padding: 0.1rem 1.5rem 0.1rem 1rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 1.5rem), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 1.5rem), transparent);
+}
+
+.country-nav__label {
+  flex: none;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.country-nav__label--sep {
+  margin-left: 0.5rem;
+  padding-left: 0.85rem;
+  border-left: 1px solid var(--rule);
 }
 
 .country-nav a {
-  min-height: 48px;
+  flex: none;
+  white-space: nowrap;
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
   padding: 0 0.85rem;

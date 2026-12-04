@@ -5,9 +5,17 @@ import AsyncState from "@/components/AsyncState.vue";
 import RegisterTable from "@/components/RegisterTable.vue";
 import SearchBox from "@/components/SearchBox.vue";
 import { CHANGE_TYPE_LABELS } from "@/composables/review";
+import { computed } from "vue";
 import { useAsyncData } from "@/composables/useAsyncData";
 
 const { data, status, error, reload } = useAsyncData((signal) => api.home(signal));
+
+// 变更记录与“最新核验条目”多半是同一批条目，首页只放最近 3 条，其余去更新日志看
+const RECENT_LIMIT = 3;
+const recentChanges = computed(() => data.value?.recent_changes.slice(0, RECENT_LIMIT) ?? []);
+const moreChanges = computed(() =>
+  Math.max(0, (data.value?.recent_changes.length ?? 0) - RECENT_LIMIT),
+);
 </script>
 
 <template>
@@ -111,11 +119,11 @@ const { data, status, error, reload } = useAsyncData((signal) => api.home(signal
             此处只统计本站内容的变更记录，不是对政策的实时监测；请以主管机构发布为准。
           </p>
           <ol
-            v-if="data.recent_changes.length > 0"
+            v-if="recentChanges.length > 0"
             class="change-list"
           >
             <li
-              v-for="change in data.recent_changes"
+              v-for="change in recentChanges"
               :key="change.id"
             >
               <div class="change-list__meta">
@@ -135,6 +143,12 @@ const { data, status, error, reload } = useAsyncData((signal) => api.home(signal
           <p v-else>
             近 7 天没有已记录的内容变更。
           </p>
+          <RouterLink
+            class="section-more"
+            to="/changelog/"
+          >
+            {{ moreChanges > 0 ? `查看全部更新日志（另有 ${moreChanges} 条）` : "查看全部更新日志" }}
+          </RouterLink>
         </section>
 
         <section

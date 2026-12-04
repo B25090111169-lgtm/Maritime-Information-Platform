@@ -2,11 +2,20 @@ import { describe, expect, it } from "vitest";
 import { normalizeTrailingSlash, router } from "@/router";
 
 describe("路由与旧地址兼容", () => {
+  it("国别与路径总览页和具体国别、路径页分属不同路由", () => {
+    expect(router.resolve("/country/").name).toBe("countries");
+    expect(router.resolve("/country/NG/").name).toBe("country");
+    expect(router.resolve("/p/").name).toBe("paths");
+    expect(router.resolve("/p/kenya-building-materials-clearance/").name).toBe("path");
+  });
+
   it("带尾斜杠与不带尾斜杠都能解析到同一页面", () => {
     for (const [withSlash, withoutSlash] of [
       ["/c/product-certification/", "/c/product-certification"],
       ["/e/kenya-customs-clearance/", "/e/kenya-customs-clearance"],
+      ["/country/", "/country"],
       ["/country/NG/", "/country/NG"],
+      ["/p/", "/p"],
       ["/p/kenya-building-materials-clearance/", "/p/kenya-building-materials-clearance"],
       ["/providers/", "/providers"],
       ["/search/", "/search"],

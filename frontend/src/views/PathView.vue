@@ -15,6 +15,12 @@ const { data, status, error, reload } = useAsyncData(
   (signal) => api.path(slug.value, signal),
   { watch: () => slug.value },
 );
+
+// 页尾“其他办理路径”：路径步骤少时页面不至于空一大块，也方便横向切换
+const { data: catalog } = useAsyncData((signal) => api.catalog(signal));
+const otherPaths = computed(
+  () => catalog.value?.paths.filter((path) => path.slug !== slug.value) ?? [],
+);
 </script>
 
 <template>
@@ -64,6 +70,36 @@ const { data, status, error, reload } = useAsyncData(
             </article>
           </li>
         </ol>
+        <section
+          v-if="otherPaths.length > 0"
+          class="home-section path-others"
+          aria-labelledby="path-others-title"
+        >
+          <div class="section-heading">
+            <h2 id="path-others-title">
+              其他办理路径
+            </h2>
+          </div>
+          <div class="path-index">
+            <article
+              v-for="path in otherPaths"
+              :key="path.slug"
+            >
+              <h3>
+                <RouterLink :to="`/p/${path.slug}/`">
+                  {{ path.title }}
+                </RouterLink>
+              </h3>
+              <p>{{ path.summary }}</p>
+            </article>
+          </div>
+          <RouterLink
+            class="section-more"
+            to="/p/"
+          >
+            查看全部路径
+          </RouterLink>
+        </section>
       </template>
     </AsyncState>
   </main>

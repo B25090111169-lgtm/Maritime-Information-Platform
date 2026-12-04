@@ -1,5 +1,6 @@
 <script setup lang="ts">
-// 应用骨架：跳转正文链接、页头、路由出口、页脚。
+// 应用骨架：跳转正文链接、页头、路由出口、页脚、回到顶部。
+import BackToTop from "@/components/BackToTop.vue";
 import SiteFooter from "@/components/SiteFooter.vue";
 import SiteHeader from "@/components/SiteHeader.vue";
 </script>
@@ -18,4 +19,5 @@ import SiteHeader from "@/components/SiteHeader.vue";
     <RouterView />
   </div>
   <SiteFooter />
+  <BackToTop />
 </template>
