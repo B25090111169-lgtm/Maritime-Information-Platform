@@ -1,15 +1,14 @@
-/* 设计令牌：蓝白克制的企业资讯风格（默认浅色），另保留同结构的深色主题。
+/* 设计令牌：蓝白企业资讯风格，只有浅色一套主题（不提供深浅色切换）。
  *
  * 色彩：主色只有一个深蓝 #09318D；警示只用橙（待复核、需注意）与红（已失效、出错）。
  *        不用渐变背景、不用多彩标签；中性色带一点蓝，与主色同一色相。
- * 阴影：只有浮在别的内容之上的元素（首页管控卡、回到顶部）才用一层很浅的阴影，普通卡片只用描边。
+ * 阴影与光晕、毛玻璃、悬浮上移、渐入动画见 effects.css（同为深蓝一系，不用渐变）。
  * 间距：8pt 网格，布局间距只用 --space-*（8 的倍数）。正文行高 1.75，段落之间留白充足。
  * 圆角：卡片 12px > 输入框 10px > 标签 6px；导航、按钮与快捷入口是胶囊形。
- * 动效：只保留对操作的即时反馈（颜色变化、展开折叠），没有入场动画、悬浮位移或发光。
+ * 动效：见 effects.css；系统开启减少动态效果时关闭位移与渐入。
  */
 
-:root,
-:root[data-theme="light"] {
+:root {
   color-scheme: light;
 
   /* 8pt 间距 */
@@ -99,57 +98,8 @@
     minmax(9rem, 0.9fr) minmax(10rem, 0.85fr) minmax(8rem, 0.7fr);
 }
 
-/* 深色主题：深海军蓝底，主色提亮一档以保证对比；结构与浅色一致 */
-:root[data-theme="dark"] {
-  color-scheme: dark;
-
-  --brand: #09318d;
-  --brand-hover: #0b3aa6;
-  --brand-tint: #17295a;
-  --on-brand: #ffffff;
-  --on-brand-secondary: #c9d4ee;
-
-  --background: #0b1430;
-  --surface: #111c3f;
-  --surface-raised: #142249;
-  --surface-hover: #172756;
-  --surface-subtle: #0e1838;
-  --surface-input: #0e1838;
-  --surface-solid: #111c3f;
-  --surface-raised-solid: #142249;
-
-  --foreground: #e9edf7;
-  --foreground-secondary: #b6bfd6;
-  --muted: #8f9ab8;
-  --accent: #9db3ff;
-  --accent-hover: #c2d0ff;
-  --accent-soft: #17295a;
-  --solid-bg: #3e64d6;
-  --solid-bg-hover: #5274de;
-  --warning: #ff9a5c;
-
-  --rule: #24335f;
-  --border-strong: #5d6b93;
-  --focus-ring: #9db3ff;
-
-  --shadow-sm: 0 1px 3px rgb(0 0 0 / 30%);
-  --shadow-md: 0 2px 8px rgb(0 0 0 / 36%);
-
-  --status-current: #9db3ff;
-  --status-current-bg: #17295a;
-  --status-due: #ffb066;
-  --status-due-bg: rgb(255 176 102 / 10%);
-  --status-expired: #ff8a80;
-  --status-expired-bg: rgb(255 138 128 / 10%);
-  --mark-bg: rgb(255 176 102 / 30%);
-  --mark-fg: #fff3e4;
-
-  --skeleton-base: #1a2a58;
-}
-
 @media (min-width: 40rem) {
-  :root,
-  :root[data-theme] {
+  :root {
     --page-gutter: var(--space-4);
     --card-gap: var(--space-3);
     --type-display: 600 48px / 60px var(--font-heading);

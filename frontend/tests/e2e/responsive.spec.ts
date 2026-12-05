@@ -44,22 +44,12 @@ test("表单可用：标签关联、错误可定位、焦点可见", async ({ pa
   await expect(page.locator("#submit-entry")).toBeFocused();
 });
 
-test("深浅色主题切换生效并在刷新后保持", async ({ page }) => {
+test("只提供浅色主题：页头没有深浅色切换按钮", async ({ page }) => {
   await page.goto("/");
-  const toggle = page.locator("[data-theme-toggle]");
-  await expect(toggle).toBeVisible();
-
-  const initial = await page.evaluate(() => document.documentElement.dataset.theme);
-  const expectedNext = initial === "dark" ? "light" : "dark";
-  await toggle.click();
-  await expect
-    .poll(() => page.evaluate(() => document.documentElement.dataset.theme))
-    .toBe(expectedNext);
-
-  await page.reload();
-  await expect
-    .poll(() => page.evaluate(() => document.documentElement.dataset.theme))
-    .toBe(expectedNext);
+  await expect(page.locator(".site-header")).toBeVisible();
+  await expect(page.locator("[data-theme-toggle]")).toHaveCount(0);
+  const scheme = await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme);
+  expect(scheme).toBe("light");
 });
 
 test("页头吸顶策略：移动端不遮挡视口，桌面端精简吸顶且不遮挡筛选栏", async ({

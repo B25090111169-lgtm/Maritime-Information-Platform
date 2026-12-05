@@ -1,14 +1,12 @@
 <script setup lang="ts">
-// 页头：品牌、胶囊主导航（国别、港口、路径指向总览页）、提交线索与深浅色切换；下方是国别与路径快捷入口。
+// 页头：品牌、胶囊主导航（国别、港口、路径指向总览页）、提交线索；下方是国别与路径快捷入口。
 import { computed, nextTick, onMounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
 import { api } from "@/api/client";
 import type { CatalogData } from "@/api/types";
 import AppIcon from "@/components/AppIcon.vue";
-import { useTheme } from "@/composables/useTheme";
 
 const catalog = ref<CatalogData | null>(null);
-const { theme, toggleTheme } = useTheme();
 const route = useRoute();
 // 进入任一国别 / 路径页时，主导航对应的大类也保持高亮
 const inCountry = computed(() => route.path.startsWith("/country/"));
@@ -84,20 +82,6 @@ onMounted(async () => {
         >
           提交线索
         </RouterLink>
-        <button
-          type="button"
-          class="theme-toggle"
-          data-theme-toggle
-          :aria-pressed="theme === 'dark'"
-          :aria-label="theme === 'dark' ? '切换为浅色主题' : '切换为深色主题'"
-          @click="toggleTheme"
-        >
-          <AppIcon
-            :name="theme === 'dark' ? 'sun' : 'moon'"
-            :size="20"
-          />
-          <span class="theme-toggle__label">{{ theme === "dark" ? "浅色" : "深色" }}</span>
-        </button>
       </div>
       <nav
         ref="mainNav"

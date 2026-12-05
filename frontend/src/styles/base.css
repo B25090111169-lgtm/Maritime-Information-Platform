@@ -315,26 +315,6 @@ time {
   font-weight: 500;
 }
 
-/* 深浅色主题切换按钮 */
-.theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-1);
-  min-width: 48px;
-  min-height: 48px;
-  padding: 0 var(--space-1);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-pill);
-  background: var(--surface);
-  color: var(--foreground);
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 24px;
-  cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
-}
-
 /* 页头右侧的“提交线索”：描边胶囊按钮，手机上隐藏（底部页脚仍有入口） */
 .header-cta {
   display: none;
@@ -365,11 +345,6 @@ time {
 .theme-toggle:hover {
   background: var(--surface-hover);
   border-color: var(--border-strong);
-}
-
-/* 手机上只留图标，aria-label 仍完整描述按钮 */
-.theme-toggle__label {
-  display: none;
 }
 
 /* 国别与路径快捷导览条（随页面滚动，不占用吸顶高度） */

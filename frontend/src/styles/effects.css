@@ -1,9 +1,8 @@
-/* 视觉效果层：光晕、毛玻璃、渐变、悬浮上移、渐入动画。
+/* 视觉效果层：光晕、毛玻璃、悬浮上移、渐入动画（不用渐变）。
  * 全部集中在这一个文件，颜色只取深蓝一系（--brand 及其明暗），不引入其他色相。
  * 系统开启“减少动态效果”时，位移与渐入全部关闭。删掉本文件的 import 即回到纯平面版本。 */
 
-:root,
-:root[data-theme="light"] {
+:root {
   --glass-bg: rgb(255 255 255 / 72%);
   --glass-card: rgb(255 255 255 / 84%);
   --glass-border: rgb(255 255 255 / 60%);
@@ -11,15 +10,6 @@
   --glow-blue: 9 49 141;
   --lift-shadow: 0 12px 32px rgb(var(--glow-blue) / 14%);
   --lift-glow: 0 0 0 1px rgb(var(--glow-blue) / 10%), 0 12px 36px rgb(var(--glow-blue) / 18%);
-}
-
-:root[data-theme="dark"] {
-  --glass-bg: rgb(11 20 48 / 72%);
-  --glass-card: rgb(17 28 63 / 78%);
-  --glass-border: rgb(157 179 255 / 16%);
-  --glow-blue: 62 100 214;
-  --lift-shadow: 0 12px 32px rgb(0 0 0 / 40%);
-  --lift-glow: 0 0 0 1px rgb(var(--glow-blue) / 30%), 0 12px 36px rgb(var(--glow-blue) / 30%);
 }
 
 /* ---------- 毛玻璃：页头、快捷入口条、本页目录、回到顶部 ---------- */
@@ -54,30 +44,25 @@
   }
 }
 
-/* ---------- 首屏：深蓝渐变 + 两团同色光晕 ---------- */
+/* ---------- 首屏：纯色深蓝底 + 标题背后一团柔和的亮蓝光晕（模糊的纯色椭圆，不用渐变） ---------- */
 .home-hero {
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  background:
-    radial-gradient(42rem 26rem at 85% 0%, rgb(58 104 230 / 55%), transparent 70%),
-    radial-gradient(36rem 22rem at 8% 100%, rgb(36 82 204 / 45%), transparent 70%),
-    linear-gradient(180deg, #0a3497 0%, #09318d 55%, #072670 100%);
 }
 
-/* 标题背后一圈柔和的亮蓝光 */
 .home-hero::before {
   content: "";
   position: absolute;
-  top: 10%;
+  top: 18%;
   left: 50%;
   z-index: -1;
-  width: min(56rem, 120%);
-  height: 18rem;
+  width: min(40rem, 90%);
+  height: 12rem;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(120 156 255 / 28%), transparent);
+  background: rgb(80 124 240 / 38%);
   transform: translateX(-50%);
-  filter: blur(24px);
+  filter: blur(64px);
   pointer-events: none;
 }
 
@@ -121,11 +106,10 @@
   box-shadow: var(--lift-shadow);
 }
 
-/* 主按钮：渐变 + 悬停发光 */
+/* 主按钮：悬停发光 */
 .button-link:not(.button-link--quiet),
 .submit-form button:not([data-copy-draft]),
 .empty-state__clear {
-  background-image: linear-gradient(180deg, rgb(255 255 255 / 12%), transparent);
   transition: box-shadow 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
 }
 
@@ -143,7 +127,6 @@
 
 .site-header__nav a.router-link-exact-active,
 .site-header__nav a.is-section-active {
-  background-image: linear-gradient(180deg, rgb(255 255 255 / 14%), transparent);
   box-shadow: 0 4px 14px rgb(var(--glow-blue) / 28%);
 }
 

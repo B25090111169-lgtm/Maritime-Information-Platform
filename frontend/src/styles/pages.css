@@ -841,14 +841,6 @@
     display: inline-flex;
   }
 
-  .theme-toggle {
-    padding: 0 var(--space-2);
-  }
-
-  .theme-toggle__label {
-    display: inline;
-  }
-
   .country-nav {
     flex-wrap: wrap;
     margin-inline: 0;
