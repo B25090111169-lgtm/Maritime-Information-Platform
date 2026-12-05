@@ -759,3 +759,118 @@ body:has(.check-copybar) .back-to-top {
 .check-conditions .button-link {
   min-height: 44px;
 }
+
+/* ---------- 换汇比较 · 银行官网牌价入口 ---------- */
+.fx-banks {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.fx-banks__head h2 {
+  margin: 0 0 var(--space-1);
+}
+
+.fx-banks__head .check-hint {
+  margin: 0;
+}
+
+.fx-banks__list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 48rem) {
+  .fx-banks__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.fx-bank {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.fx-bank:hover {
+  border-color: rgb(var(--glow-blue) / 30%);
+  box-shadow: var(--lift-shadow);
+  transform: translateY(-2px);
+}
+
+.fx-bank__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.fx-bank__region {
+  color: var(--foreground-secondary);
+}
+
+.fx-bank__access {
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  line-height: 24px;
+}
+
+.fx-bank__access.is-public {
+  background: var(--brand-tint);
+  color: var(--brand);
+}
+
+.fx-bank__access.is-login {
+  border: 1px solid var(--rule);
+  color: var(--muted);
+}
+
+.fx-bank__note,
+.fx-bank__read {
+  margin: 0;
+  font-size: 14px;
+  line-height: 24px;
+}
+
+.fx-bank__note {
+  color: var(--foreground-secondary);
+}
+
+.fx-bank__read {
+  color: var(--muted);
+}
+
+.fx-bank__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+.fx-bank__actions .button-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-bank,
+  .fx-bank:hover {
+    transform: none;
+    transition: none;
+  }
+}

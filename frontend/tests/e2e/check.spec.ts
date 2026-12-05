@@ -84,3 +84,14 @@ test("换汇比较：牌价好但手续费高的一家排在后面；缺费不�
   await a.locator("[data-fx-fee]").fill("");
   await expect(page.locator("[data-fx-no-best]")).toBeVisible();
 });
+
+test("换汇比较：银行官网牌价入口只给链接，可按银行新建渠道", async ({ page }) => {
+  await page.goto(`${BASE}/tools/fx/`);
+  const banks = page.locator("[data-fx-bank]");
+  await expect(banks).toHaveCount(4);
+  const hsbc = page.locator('[data-fx-bank="hsbc-cn"]');
+  await expect(hsbc.locator("a")).toHaveAttribute("target", "_blank");
+  await expect(hsbc).toContainText("公开牌价");
+  await hsbc.locator("[data-fx-bank-add]").click();
+  await expect(page.locator('[data-fx-channel="2"] .fx-channel__name')).toHaveValue("汇丰银行（中国内地）");
+});

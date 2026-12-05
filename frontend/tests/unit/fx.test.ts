@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bestChannel, cnyPerHkd, emptyChannel, evaluate, type FxChannel } from "@/tools/fx";
+import { BANK_RATE_LINKS, bestChannel, channelFromBank, cnyPerHkd, emptyChannel, evaluate, type FxChannel } from "@/tools/fx";
 
 function ch(name: string, extra: Partial<FxChannel>): FxChannel {
   return { ...emptyChannel(name, name), arrival: "实时", validUntil: "2026-12-31", fee: "0", ...extra };
@@ -64,5 +64,23 @@ describe("换汇比较", () => {
     );
     expect(bestChannel(rows)).toBeNull();
     expect(rows.find((r) => r.channel.name === "M")!.ranked).toBe(false);
+  });
+});
+
+describe("银行官网牌价入口", () => {
+  it("只列汇丰、渣打的官方站点，且只有公开牌价的标为公开", () => {
+    for (const link of BANK_RATE_LINKS) {
+      const host = new URL(link.url).hostname;
+      expect(host.endsWith("hsbc.com.cn") || host.endsWith("hsbc.com.hk") || host.endsWith("sc.com")).toBe(true);
+    }
+    expect(BANK_RATE_LINKS.filter((l) => l.access === "public").map((l) => l.id)).toEqual(["hsbc-cn"]);
+  });
+
+  it("用银行入口新建的渠道报价为空、来源写明银行", () => {
+    const c = channelFromBank("c9", BANK_RATE_LINKS[0], "2026-12-05T19:00");
+    expect(c.rate).toBe("");
+    expect(c.unit).toBe("cny_per_hkd");
+    expect(c.source).toBe("汇丰银行（中国内地）官网牌价");
+    expect(c.quotedAt).toBe("2026-12-05T19:00");
   });
 });
