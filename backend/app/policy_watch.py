@@ -289,7 +289,11 @@ RELEVANT = re.compile(
     r"import|export|customs|tariff|levy|fee|charge|permit|licen[cs]e|regulat|compulsory|mandatory|"
     r"directive|gazette|standard mark|hs code|single window|easypass|loa\b|letter of authority|"
     r"building|construction|cement|steel|tile|ceramic|glass|alumin|sanitary|paint|"
-    r"suspen|withdraw|ban|deadline|effective|new requirement)",
+    r"suspen|withdraw|ban|deadline|effective|new requirement|"
+    # 葡语
+    r"importa|exporta|alf[aâ]ndeg|aduaneir|pauta|taxa|imposto|isen[cç]|licen[cç]a|certifica|"
+    r"normaliza|qualidade|inspec|inspe[cç]|despacho|decreto|regulamento|portaria|obrigat|"
+    r"cimento|a[cç]o\b|cer[aâ]mic|constru|materiais)",
     re.I,
 )
 
@@ -416,6 +420,24 @@ def collect_watch_pages(root: Path, domains: list[str]) -> list[dict[str, Any]]:
     return sorted(pages.values(), key=lambda p: p["url"])
 
 
+def with_extra_pages(pages: list[dict[str, Any]], extras: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """加上配置里额外监测的官方页面（还没有条目的国家），不引用任何条目。"""
+    known = {p["url"] for p in pages}
+    for extra in extras:
+        if extra["url"] in known:
+            continue
+        pages.append(
+            {
+                "url": extra["url"],
+                "title": extra.get("title") or extra["url"],
+                "publisher": extra.get("publisher") or (urlsplit(extra["url"]).hostname or ""),
+                "countries": list(extra.get("countries", [])),
+                "entries": [],
+            }
+        )
+    return pages
+
+
 @dataclass
 class RunReport:
     new_items: list[dict[str, Any]] = field(default_factory=list)
@@ -532,7 +554,10 @@ def run(
 
     prev_pages = {p["url"]: p for p in previous.get("pages", [])}
     pages_out: list[dict[str, Any]] = []
-    for page in collect_watch_pages(root, config.get("watch_domains", [])):
+    watched = with_extra_pages(
+        collect_watch_pages(root, config.get("watch_domains", [])), config.get("extra_pages", [])
+    )
+    for page in watched:
         prev = prev_pages.get(page["url"], {})
         record = {
             **page,
@@ -616,7 +641,7 @@ def render_report(feed: dict[str, Any], report: RunReport) -> str:
     if report.changed_pages:
         out.append(f"## 条目引用的官方页面有变化（{len(report.changed_pages)} 个）")
         for page in report.changed_pages:
-            entries = ", ".join(f"`{s}`" for s in page["entries"])
+            entries = ", ".join(f"`{s}`" for s in page["entries"]) or "无（额外监测页面）"
             out.append(f"- [{page['publisher']} · {page['title']}]({page['url']})，引用条目：{entries}")
             diff = report.diffs.get(page["url"])
             if diff:

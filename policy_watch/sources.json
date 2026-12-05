@@ -1,5 +1,5 @@
 {
-  "_说明": "官方动态监测配置。listings 是各国监管机构发布通知、新闻的列表页（rss 或 html）；html 类型只收录 link_pattern 匹配的链接。watch_domains 决定条目来源里哪些官方页面要做“页面是否变化”的监测。改完这里，下次定时任务自动生效。",
+  "_说明": "官方动态监测配置。listings 是各国监管机构发布通知、新闻的列表页（rss 或 html）；html 类型只收录 link_pattern 匹配的链接。watch_domains 决定条目来源里哪些官方页面要做“页面是否变化”的监测。改完这里，下次定时任务自动生效。 extra_pages 是条目之外额外监测的官方页面（目前用于还没有条目的葡语国家），只看是否变化。",
   "listings": [
     {
       "id": "son-news",
@@ -68,6 +68,93 @@
       "homepage": "https://www.gov.za/documents/notices",
       "kind": "html",
       "link_pattern": "gov\\.za/documents/notices/national-regulator-compulsory-specifications-act"
+    },
+    {
+      "id": "agt-angola",
+      "country": "AO",
+      "agency": "AGT 安哥拉税务总局（含海关）",
+      "name": "AGT 首页通知",
+      "url": "https://agt.minfin.gov.ao/",
+      "homepage": "https://agt.minfin.gov.ao/",
+      "kind": "html",
+      "link_pattern": "agt\\.minfin\\.gov\\.ao/.*(noticia|comunicado|aviso|alfandega|aduaneir)"
+    },
+    {
+      "id": "minfin-angola",
+      "country": "AO",
+      "agency": "安哥拉财政部 MINFIN",
+      "name": "MINFIN 新闻与公告",
+      "url": "https://www.minfin.gov.ao/",
+      "homepage": "https://www.minfin.gov.ao/",
+      "kind": "html",
+      "link_pattern": "minfin\\.gov\\.ao/.*(noticia|comunicado|aviso|destaque)"
+    },
+    {
+      "id": "at-mozambique",
+      "country": "MZ",
+      "agency": "AT 莫桑比克税务局（含海关）",
+      "name": "AT 首页通知",
+      "url": "https://www.at.gov.mz/",
+      "homepage": "https://www.at.gov.mz/",
+      "kind": "html",
+      "link_pattern": "at\\.gov\\.mz/.*(comunicado|aviso|noticia|alfandeg|aduaneir|circular)"
+    },
+    {
+      "id": "innoq-mozambique",
+      "country": "MZ",
+      "agency": "INNOQ 莫桑比克国家标准与质量局",
+      "name": "INNOQ 首页",
+      "url": "https://www.innoq.gov.mz/",
+      "homepage": "https://www.innoq.gov.mz/",
+      "kind": "html",
+      "link_pattern": "innoq\\.gov\\.mz/.*(noticia|comunicado|aviso|norma)"
+    },
+    {
+      "id": "gov-mozambique",
+      "country": "MZ",
+      "agency": "莫桑比克政府门户",
+      "name": "莫桑比克政府新闻与公报",
+      "url": "https://portaldogoverno.gov.mz/feed/",
+      "homepage": "https://portaldogoverno.gov.mz/comunicados-de-imprensa/",
+      "kind": "rss"
+    },
+    {
+      "id": "gov-caboverde",
+      "country": "CV",
+      "agency": "佛得角政府",
+      "name": "佛得角政府新闻",
+      "url": "https://www.governo.cv/feed/",
+      "homepage": "https://www.governo.cv/",
+      "kind": "rss"
+    },
+    {
+      "id": "alfandegas-gw",
+      "country": "GW",
+      "agency": "几内亚比绍海关总局 DGA",
+      "name": "DGA 新闻与公告",
+      "url": "https://alfandegas.mef.gw/feed/",
+      "homepage": "https://alfandegas.mef.gw/noticias/",
+      "kind": "rss"
+    },
+    {
+      "id": "mef-gw",
+      "country": "GW",
+      "agency": "几内亚比绍经济与财政部",
+      "name": "MEF 新闻",
+      "url": "https://www.mef.gw/noticias",
+      "homepage": "https://www.mef.gw/noticias",
+      "kind": "html",
+      "link_pattern": "mef\\.gw/noticias/[a-z0-9-]+$"
+    },
+    {
+      "id": "gov-stp",
+      "country": "ST",
+      "agency": "圣多美和普林西比政府门户",
+      "name": "政府门户公告",
+      "url": "https://gov.st/updates",
+      "homepage": "https://gov.st/updates",
+      "kind": "html",
+      "link_pattern": "gov\\.st/news/[^/]+$"
     }
   ],
   "watch_domains": [
@@ -85,6 +172,40 @@
     "ura.go.ug",
     "gov.za",
     "nrcs.org.za",
-    "nigerianports.gov.ng"
+    "nigerianports.gov.ng",
+    "minfin.gov.ao",
+    "at.gov.mz",
+    "innoq.gov.mz",
+    "alfandegas.mef.gw",
+    "mef.gw",
+    "governo.cv",
+    "gov.st",
+    "portaldogoverno.gov.mz"
+  ],
+  "extra_pages": [
+    {
+      "url": "https://alfandegas.mef.gw/manual-de-importacao/",
+      "title": "Manual de Importação",
+      "publisher": "Alfândegas da Guiné-Bissau",
+      "countries": [
+        "GW"
+      ]
+    },
+    {
+      "url": "https://alfandegas.mef.gw/pauta-aduaneira/",
+      "title": "Pauta Aduaneira",
+      "publisher": "Alfândegas da Guiné-Bissau",
+      "countries": [
+        "GW"
+      ]
+    },
+    {
+      "url": "https://alfandegas.mef.gw/impostos-e-isencoes/",
+      "title": "Impostos e Isenções",
+      "publisher": "Alfândegas da Guiné-Bissau",
+      "countries": [
+        "GW"
+      ]
+    }
   ]
 }

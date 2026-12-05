@@ -49,7 +49,7 @@ const pageStats = computed(() => fetchSummary(data.value?.pages ?? []));
       </p>
       <h1>官方动态</h1>
       <p>
-        每天定时查看各国监管机构的通知页，以及条目里引用的官方页面。发现新通知或页面内容变化就列在这里，并在 GitHub 上开一个待核对事项。
+        每天定时查看各国监管机构的通知页（含安哥拉、莫桑比克、佛得角、几内亚比绍、圣多美和普林西比等非洲葡语国家），以及条目里引用的官方页面。发现新通知或页面内容变化就列在这里，并在 GitHub 上开一个待核对事项。
       </p>
     </header>
 
@@ -204,7 +204,16 @@ const pageStats = computed(() => fetchSummary(data.value?.pages ?? []));
                   :size="16"
                 />
               </a>
-              <p class="updates-entries">
+              <p
+                v-if="page.entries.length === 0"
+                class="updates-entries"
+              >
+                额外监测的官方页面，本站还没有对应条目。
+              </p>
+              <p
+                v-else
+                class="updates-entries"
+              >
                 涉及条目：
                 <RouterLink
                   v-for="slug in page.entries"
@@ -306,7 +315,7 @@ const pageStats = computed(() => fetchSummary(data.value?.pages ?? []));
           <h2 id="updates-pages">
             正在监测的条目来源页
           </h2>
-          <p>条目里引用的官方页面每天比对一次正文；PDF 只比对文件是否变化。</p>
+          <p>条目里引用的官方页面，以及几个还没有条目的国家（如几内亚比绍海关）的办事页面，每天比对一次正文；PDF 只比对文件是否变化。葡语、英语页面保留原文标题。</p>
           <div class="updates-table-wrap">
             <table class="updates-table">
               <thead>
