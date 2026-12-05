@@ -62,6 +62,7 @@ test("改为肯尼亚后重新计算，乌干达内容不残留；南非只给�
 test("入口：导航、国别摘要、搜索少结果提示、页脚实用工具", async ({ page }) => {
   await page.goto(`${BASE}/country/UG/`);
   await expect(page.locator("[data-nav-check]")).toBeVisible();
+  await expect(page.locator("[data-nav-fx]")).toHaveAttribute("href", /\/tools\/fx\/$/);
   await expect(page.locator("[data-country-check]")).toContainText("比较蒙巴萨与达累斯萨拉姆");
   await page.goto(`${BASE}/search/?q=${encodeURIComponent("不存在的关键词xyz")}`);
   await expect(page.locator("[data-search-check-hint]")).toBeVisible();
