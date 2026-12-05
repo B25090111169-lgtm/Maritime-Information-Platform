@@ -21,6 +21,7 @@ describe("路由与旧地址兼容", () => {
       ["/search/", "/search"],
       ["/sources/", "/sources"],
       ["/changelog/", "/changelog"],
+      ["/updates/", "/updates"],
       ["/about/", "/about"],
       ["/submit/", "/submit"],
       ["/check/", "/check"],

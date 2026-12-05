@@ -216,3 +216,14 @@ cd frontend && npm run test:e2e
 - 生产数据库未定；SQLite 上的迁移与测试通过**不代表** PostgreSQL 兼容，切换需另跑迁移与测试。
 - 单进程内存限频是首版限制；多进程公开部署前需另做共享限流与隐私留存策略。
 - 源数据中的核验日期是导入记录，不是本次重新核验的日期；本仓库未访问或改写任何外部来源。
+
+## 官方动态（每日自动抓取）
+
+`.github/workflows/policy-watch.yml` 每天北京时间 23:40 运行 `backend/app/policy_watch.py`：
+
+- 抓取 `policy_watch/sources.json` 里列出的各国监管机构通知页（SON、KEBS、TBS、UNBS、GSA、NRCS、南非政府公报），新出现的链接记为新通知；
+- 比对条目引用的官方来源页正文（PDF 比对文件指纹），变化前后的文字快照存在 `policy_watch/snapshots/`；
+- 结果写入 `policy_watch/feed.json` 并提交，网站 `/updates/` 和首页“官方动态”分带读取它；有新通知或来源页变化时自动开一个 GitHub Issue，等人工核对。
+- 只“发现并提醒”，不改写条目，也不改核验日期。抓不到的站点如实显示失败原因。
+
+第一次成功抓到某个站点时，页面上已有的通知只作为基线，不算新发现。增减监测站点只需改 `sources.json`。也可以在 Actions 页面手动运行 “Policy watch”。

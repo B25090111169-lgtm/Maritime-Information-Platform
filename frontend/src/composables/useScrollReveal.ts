@@ -28,6 +28,8 @@ export const REVEAL_SELECTOR = [
   ".trust-section",
   ".check-block",
   "[data-entry-card]",
+  ".updates-source",
+  ".updates-list > li",
 ].join(",");
 
 /** 同一批出现的兄弟元素依次错开，最多错开到第 6 个 */
