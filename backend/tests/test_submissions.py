@@ -43,7 +43,7 @@ def test_submission_never_becomes_content(seeded_client: TestClient) -> None:
         type="entry",
         description="建议新增埃塞俄比亚建材准入条目。",
     )
-    assert seeded_client.get("/api/v1/stats").json()["data"]["public_entry_count"] == 8
+    assert seeded_client.get("/api/v1/stats").json()["data"]["public_entry_count"] == 14
     assert seeded_client.get("/api/v1/search", params={"q": "埃塞俄比亚"}).json()["data"][
         "total"
     ] == 0
@@ -128,7 +128,7 @@ def test_cli_lists_and_marks_submissions(seeded_client: TestClient, capsys, db_u
         assert session.get(Submission, created["id"]).status == "accepted"
 
     # accepting a submission must not publish anything
-    assert seeded_client.get("/api/v1/stats").json()["data"]["public_entry_count"] == 8
+    assert seeded_client.get("/api/v1/stats").json()["data"]["public_entry_count"] == 14
 
 
 def test_public_api_has_no_submission_read_surface(seeded_client: TestClient) -> None:

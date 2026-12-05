@@ -49,6 +49,11 @@ COUNTRY_NAMES: dict[str, str] = {
     "TZ": "坦桑尼亚",
     "UG": "乌干达",
     "ZA": "南非",
+    "AO": "安哥拉",
+    "MZ": "莫桑比克",
+    "CV": "佛得角",
+    "GW": "几内亚比绍",
+    "ST": "圣多美和普林西比",
 }
 
 ENTRY_STATUSES = {"draft", "published", "expired"}

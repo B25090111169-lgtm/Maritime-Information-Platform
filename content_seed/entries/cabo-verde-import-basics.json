@@ -1,0 +1,72 @@
+{
+  "slug": "cabo-verde-import-basics",
+  "title": "佛得角进口基本要求（资料有限）",
+  "categoryId": "import-market-access",
+  "countries": [
+    "CV"
+  ],
+  "industries": [
+    "建材",
+    "一般货物进口"
+  ],
+  "audience": [
+    "出口商",
+    "进口商"
+  ],
+  "summary": "佛得角进口须由进口商持商会签发的经营者证书与进口许可；多数商品适用自动许可。上市产品的检验与认证由经济监管局（ARME）和卫生监管局（ERIS）负责。建材专门的强制认证或技术法规，本站暂无官方来源。",
+  "bodyMd": "## 为什么只是占位\n\n本条是资料有限的占位条目：本站只找到 2022 年的美国商务部国别指南和佛得角政府的外贸手册，没有找到针对水泥、钢材、瓷砖等建材的强制认证、技术法规或清单。以下内容仅供起步核对，发货前请向佛得角进口商和报关行确认。\n\n## 进口商资质\n\n经营者证书和进口许可都由商会签发。佛得角政府外贸手册说明，多数商品适用自动许可，部分商品免许可，另有部分适用非自动许可。\n\n## 常用单证\n\n提单、商业发票；进口商要求时附原产地证书。视产品另需卫生或植物检疫证书。\n\n## 检验与认证\n\n经济多部门监管局（ARME）和卫生监管局（ERIS）负责进入市场产品的检验与认证。佛得角在很大程度上采用 ISO 标准。建材是否另有强制要求：暂无官方来源。",
+  "scope": "适用于向佛得角出口一般货物与建材时的起步核对。建材专门规定暂无官方来源。",
+  "steps": [
+    {
+      "order": 1,
+      "title": "确认进口商持证",
+      "detail": "进口商须持商会签发的经营者证书与进口许可。"
+    },
+    {
+      "order": 2,
+      "title": "确认许可类型",
+      "detail": "按商品确认适用自动许可、免许可还是非自动许可。"
+    },
+    {
+      "order": 3,
+      "title": "备齐单证",
+      "detail": "提单、商业发票，按需附原产地证书。"
+    }
+  ],
+  "cost": null,
+  "duration": null,
+  "pitfalls": [
+    "本条资料为 2022 年版，建材是否另有强制要求暂无官方来源，发货前须向进口商书面确认。"
+  ],
+  "effectiveFrom": null,
+  "lastVerified": "2026-12-05",
+  "reviewCycleDays": 90,
+  "status": "published",
+  "sources": [
+    {
+      "entryId": "cabo-verde-import-basics",
+      "publisher": "U.S. International Trade Administration",
+      "title": "Cabo Verde - Import Requirements and Documentation",
+      "url": "https://www.trade.gov/country-commercial-guides/cabo-verde-import-requirements-and-documentations",
+      "publishedAt": "2022-07-31",
+      "quote": "Both the commercial operator certificate and the import license are issued by the Chambers of Commerce."
+    },
+    {
+      "entryId": "cabo-verde-import-basics",
+      "publisher": "U.S. International Trade Administration",
+      "title": "Cabo Verde - Standards for Trade",
+      "url": "https://www.trade.gov/country-commercial-guides/cabo-verde-standards-trade",
+      "publishedAt": "2022-07-31",
+      "quote": "The Multisectoral Regulatory Agency for the Economy (ARME) and the Regulatory Agency for Health (ERIS) are responsible for inspections and certification of products entering the market."
+    },
+    {
+      "entryId": "cabo-verde-import-basics",
+      "publisher": "Governo de Cabo Verde",
+      "title": "El Manual de Comercio Exterior (Manual de Procedimientos de Comercio Exterior), enero 2022",
+      "url": "https://www.governo.cv/manualdocomercio/wp-content/uploads/2022/07/AF_ManualComercio_VersaoEspanhol.pdf",
+      "publishedAt": null,
+      "quote": "La mayoría de las mercancías están sujetas a licencias automáticas, otras están exentos de licencias y otras están sujetas a licencias no automáticas"
+    }
+  ],
+  "relatedIds": []
+}

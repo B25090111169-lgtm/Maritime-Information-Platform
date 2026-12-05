@@ -4,7 +4,7 @@ test("首页首屏以核查为主角，下方展示证据、分类、精选路�
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1, name: /查一票货\s*能不能装船/ })).toBeVisible();
   await expect(page.locator("[data-home-check-form]")).toBeVisible();
-  await expect(page.locator("[data-home-source-count]")).toHaveText("62");
+  await expect(page.locator("[data-home-source-count]")).toHaveText("87");
   await expect(page.locator("[data-home-evidence] a[href$='/sources/']")).toBeVisible();
   await expect(page.locator(".category-index li")).toHaveCount(12);
   await expect(page.locator("[data-home-paths] article")).toHaveCount(3);
@@ -14,7 +14,7 @@ test("首页首屏以核查为主角，下方展示证据、分类、精选路�
 
 test("分类页筛选写入 URL，刷新与后退都能还原", async ({ page }) => {
   await page.goto("/c/product-certification/");
-  await expect(page.locator("[data-entry-card]")).toHaveCount(5);
+  await expect(page.locator("[data-entry-card]")).toHaveCount(7);
 
   // 无筛选时面板默认折叠（沿用原型），先展开再选择。
   await page.locator(".catalog-filters summary").click();
@@ -30,7 +30,7 @@ test("分类页筛选写入 URL，刷新与后退都能还原", async ({ page })
 
   await page.goBack();
   await expect(page).toHaveURL(/\/c\/product-certification\/$/);
-  await expect(page.locator("[data-entry-card]")).toHaveCount(5);
+  await expect(page.locator("[data-entry-card]")).toHaveCount(7);
 });
 
 test("空分类返回正常页面与空状态，而不是 404", async ({ page }) => {
@@ -97,9 +97,9 @@ test("路径页按顺序展示步骤与核验状态", async ({ page }) => {
   await expect(page).toHaveURL(/\/e\/kenya-pvoc-building-materials\/$/);
 });
 
-test("来源页列出全部 62 条引文并可分页", async ({ page }) => {
+test("来源页列出全部 87 条引文并可分页", async ({ page }) => {
   await page.goto("/sources/");
-  await expect(page.locator(".trust-section", { hasText: "当前来源记录" })).toContainText("62 条");
+  await expect(page.locator(".trust-section", { hasText: "当前来源记录" })).toContainText("87 条");
   await expect(page.locator("[data-source-record]")).toHaveCount(20);
   await page.getByRole("button", { name: "下一页" }).click();
   await expect(page).toHaveURL(/page=2/);
@@ -108,15 +108,15 @@ test("来源页列出全部 62 条引文并可分页", async ({ page }) => {
 
 test("更新日志按日期倒序并标注首次发布", async ({ page }) => {
   await page.goto("/changelog/");
-  await expect(page.locator("[data-changelog-entry]")).toHaveCount(8);
+  await expect(page.locator("[data-changelog-entry]")).toHaveCount(14);
   await expect(page.locator("[data-changelog-entry]").first()).toContainText("无（首次发布）");
 });
 
 test("关于页统计数来自 API", async ({ page }) => {
   await page.goto("/about/");
-  await expect(page.locator("[data-about-entry-count]")).toHaveText("8");
-  await expect(page.locator("[data-about-source-count]")).toHaveText("62");
-  await expect(page.locator("[data-about-changelog-count]")).toHaveText("8");
+  await expect(page.locator("[data-about-entry-count]")).toHaveText("14");
+  await expect(page.locator("[data-about-source-count]")).toHaveText("87");
+  await expect(page.locator("[data-about-changelog-count]")).toHaveText("14");
   await expect(page.locator("body")).toContainText("不构成法律、税务或清关意见");
 });
 
@@ -165,13 +165,16 @@ test("不存在的条目走站内 404", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "页面未找到" })).toBeVisible();
 });
 
-test("首页核心管控卡：六国（含南非）、行内链接到条目、整卡进入国别页", async ({ page }) => {
+test("首页核心管控卡：十一国（含南非与葡语五国）、行内链接到条目、整卡进入国别页", async ({ page }) => {
   await page.goto("/");
   const cards = page.locator("[data-control-card]");
-  await expect(cards).toHaveCount(6);
+  await expect(cards).toHaveCount(11);
   await expect(page.locator('[data-control-card="ZA"]')).toHaveCount(1);
+  for (const code of ["AO", "MZ", "CV", "GW", "ST"]) {
+    await expect(page.locator(`[data-control-card="${code}"]`)).toHaveCount(1);
+  }
   // 只有需要留意的国家带橙色顶线标记
-  await expect(page.locator("[data-control-card].is-attention")).toHaveCount(2);
+  await expect(page.locator("[data-control-card].is-attention")).toHaveCount(4);
   await expect(page.locator('[data-control-card="ZA"]')).toHaveClass(/is-attention/);
   await expect(page.locator('[data-control-card="NG"]')).toHaveClass(/is-attention/);
 
@@ -257,8 +260,9 @@ test("主导航下拉菜单：桌面悬停展开国别，Esc 收起；触屏点�
   await page.goto("/");
   await page.hover('[data-menu="country"] > a');
   const menu = page.locator('[data-nav-menu="country"]');
-  await expect(menu.locator(".nav-menu__list a")).toHaveCount(6);
+  await expect(menu.locator(".nav-menu__list a")).toHaveCount(11);
   await expect(menu).toContainText("South Africa");
+  await expect(menu).toContainText("Mozambique");
   await page.keyboard.press("Escape");
   await expect(menu).toHaveCount(0);
   await ctx.close();
@@ -279,9 +283,9 @@ test("首页底部国家跑马灯：英文名 + 国旗，减少动态效果时�
   const page = await ctx.newPage();
   await page.goto("/");
   const marquee = page.locator("[data-country-marquee]");
-  await expect(marquee.locator("ul").first().locator("li")).toHaveCount(6);
+  await expect(marquee.locator("ul").first().locator("li")).toHaveCount(11);
   await expect(marquee.locator("ul").first()).toContainText("Nigeria");
-  await expect(marquee.locator("ul").first().locator(".flag-icon")).toHaveCount(6);
+  await expect(marquee.locator("ul").first().locator(".flag-icon")).toHaveCount(11);
   expect(await marquee.locator(".country-marquee__track").evaluate((el) => getComputedStyle(el).animationName)).toBe("country-marquee");
   await ctx.close();
 

@@ -70,7 +70,7 @@ def test_wildcards_are_literal(seeded_client: TestClient) -> None:
 def test_blank_query_returns_empty_with_facets(seeded_client: TestClient) -> None:
     data = _search(seeded_client, q="   ")
     assert data["items"] == [] and data["total"] == 0
-    assert data["facets"]["countries"] == ["GH", "KE", "NG", "TZ", "UG", "ZA"]
+    assert data["facets"]["countries"] == ["AO", "CV", "GH", "GW", "KE", "MZ", "NG", "ST", "TZ", "UG", "ZA"]
 
 
 def test_overlong_query_is_422(seeded_client: TestClient) -> None:

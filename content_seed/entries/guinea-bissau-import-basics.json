@@ -1,0 +1,52 @@
+{
+  "slug": "guinea-bissau-import-basics",
+  "title": "几内亚比绍建材进口免税限制（资料有限）",
+  "categoryId": "duties-and-taxes",
+  "countries": [
+    "GW"
+  ],
+  "industries": [
+    "建材",
+    "一般货物进口"
+  ],
+  "audience": [
+    "进口商",
+    "清关代理"
+  ],
+  "summary": "几内亚比绍海关总署的免税手册写明：2022 年国家预算法禁止对投资期的建材（水泥、钢铁、瓦、砖）给予免税。认证、单证和清关流程本站暂无官方来源。",
+  "bodyMd": "## 为什么只是占位\n\n本条是资料有限的占位条目：几内亚比绍海关总署官网公开的主要是免税手册和 UEMOA 海关法典，没有找到进口单证清单或建材认证要求。认证、单证、时限、费用均暂无官方来源。\n\n## 建材不享受投资期免税\n\n海关总署《一般免税制度手册》（2022 年 12 月修订版）写明，2022 年国家预算法（第 1/2022 号法律）禁止在投资阶段对建材给予免税，点名水泥、钢铁、瓦和砖。投资项目进口这类建材应按正常税率缴纳关税。该规定来自 2022 年预算法，2026 年是否仍适用，本站暂无官方来源确认。\n\n## 申请免税的一般程序\n\n其他符合条件的免税，须由受益人事先向海关总署提交拟进口货物清单并申请。",
+  "scope": "适用于向几内亚比绍出口建材、客户计划以投资项目名义申请免税的情形。其他准入要求暂无官方来源。",
+  "steps": [
+    {
+      "order": 1,
+      "title": "不要按免税报价",
+      "detail": "水泥、钢铁、瓦、砖等建材在投资期不享受免税，报价时按正常税负测算。"
+    },
+    {
+      "order": 2,
+      "title": "向进口商确认现行规定",
+      "detail": "依据为 2022 年预算法，确认 2026 年是否仍然有效。"
+    }
+  ],
+  "cost": null,
+  "duration": null,
+  "pitfalls": [
+    "客户以投资项目免税为由压价时，应提示建材免税已被预算法排除。",
+    "认证与单证要求暂无官方来源，发货前请向当地报关行确认。"
+  ],
+  "effectiveFrom": null,
+  "lastVerified": "2026-12-05",
+  "reviewCycleDays": 90,
+  "status": "published",
+  "sources": [
+    {
+      "entryId": "guinea-bissau-import-basics",
+      "publisher": "Direção Geral das Alfândegas da Guiné-Bissau",
+      "title": "Manual do Regime Geral de Isenções (versão atualizada em 30/11/2022, revista em 12/12/2022)",
+      "url": "https://alfandegas.mef.gw/wp-content/uploads/2025/05/MANUAL-DE-ISENCOES-DGA-GB.pdf",
+      "publishedAt": "2022-12-12",
+      "quote": "determinou vedação às isenções na fase de investimentos a materiais de construção, designadamente, o cimento, o ferro, a telha, o tijolo"
+    }
+  ],
+  "relatedIds": []
+}

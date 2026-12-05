@@ -62,5 +62,53 @@
     "before": null,
     "after": "依据美国商务部南非海关法规与进口单证指南创建并发布。",
     "editor": "Claude"
+  },
+  {
+    "date": "2026-12-05",
+    "entryId": "angola-cement-certification",
+    "changeType": "created",
+    "before": null,
+    "after": "依据安哥拉第 23-C/22 号执行令（水泥技术法规）与工业和贸易部 2025-02-14 建材认证报道创建并发布。",
+    "editor": "Claude"
+  },
+  {
+    "date": "2026-12-05",
+    "entryId": "angola-customs-clearance",
+    "changeType": "created",
+    "before": null,
+    "after": "依据美国商务部安哥拉进口单证指南（2024-02 版）创建并发布。",
+    "editor": "Claude"
+  },
+  {
+    "date": "2026-12-05",
+    "entryId": "mozambique-cap-building-materials",
+    "changeType": "created",
+    "before": null,
+    "after": "依据莫桑比克第 29/2024 号部长令、INNOQ 指定机构 Intertek 的 CAP 说明、FAQ 与受管产品清单创建并发布。",
+    "editor": "Claude"
+  },
+  {
+    "date": "2026-12-05",
+    "entryId": "cabo-verde-import-basics",
+    "changeType": "created",
+    "before": null,
+    "after": "依据美国商务部佛得角指南（2022 版）与佛得角政府外贸手册创建；资料有限，作为占位条目发布。",
+    "editor": "Claude"
+  },
+  {
+    "date": "2026-12-05",
+    "entryId": "guinea-bissau-import-basics",
+    "changeType": "created",
+    "before": null,
+    "after": "依据几内亚比绍海关总署免税手册（2022-12 修订）创建；资料有限，作为占位条目发布。",
+    "editor": "Claude"
+  },
+  {
+    "date": "2026-12-05",
+    "entryId": "sao-tome-import-basics",
+    "changeType": "created",
+    "before": null,
+    "after": "依据美国商务部圣普指南（2022 版）与 ASYCUDA 2025 年上线公告创建；资料有限，作为占位条目发布。",
+    "editor": "Claude"
   }
 ]
