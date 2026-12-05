@@ -1,0 +1,160 @@
+{
+  "slug": "dar-es-salaam",
+  "name": "达累斯萨拉姆港",
+  "nameEn": "Port of Dar es Salaam",
+  "country": "TZ",
+  "role": "坦桑尼亚门户港，乌干达的第二条出海通道",
+  "serves": [
+    "TZ",
+    "UG"
+  ],
+  "lastVerified": "2026-12-05",
+  "summary": "进口须委托持牌清关代理，在 TANCIS 线上办理，单证不全的申报会被系统自动退回；代理须在货物抵港前至少 7 天提交单证。",
+  "authorities": [
+    {
+      "name": "TRA 坦桑尼亚税务局海关",
+      "duty": "TANCIS 申报与清关"
+    },
+    {
+      "name": "TPA 坦桑尼亚港务局",
+      "duty": "港口作业与提货"
+    },
+    {
+      "name": "TBS 坦桑尼亚标准局",
+      "duty": "PVoC 与进口许可"
+    }
+  ],
+  "sections": [
+    {
+      "title": "常见单据",
+      "kind": "list",
+      "items": [
+        {
+          "title": "运输单证",
+          "detail": "提单（海运）。"
+        },
+        {
+          "title": "进口许可",
+          "detail": "TBS 等机构签发；受 PVoC 约束的建材在装运前取得 CoC，详见坦桑尼亚 PVoC 条目。"
+        }
+      ]
+    },
+    {
+      "title": "到港办理顺序",
+      "kind": "steps",
+      "items": [
+        {
+          "title": "委托持牌清关代理",
+          "detail": null
+        },
+        {
+          "title": "抵港前提交单证",
+          "detail": "至少提前 7 天，通过 TANCIS 线上办理；描述不全的申报会被自动退回。"
+        },
+        {
+          "title": "代理向 TPA 与 TRA 递交",
+          "detail": null
+        },
+        {
+          "title": "提货",
+          "detail": "港方全年 24 小时办理收货与交付。"
+        }
+      ]
+    },
+    {
+      "title": "转运乌干达",
+      "kind": "list",
+      "items": [
+        {
+          "title": "单一关税区（SCT）",
+          "detail": "乌干达货物在目的国申报，在首个入境港完成清关。"
+        },
+        {
+          "title": "税款在目的地缴纳",
+          "detail": "货物仍在入境港时即按乌干达申报缴税。"
+        },
+        {
+          "title": "由文件处理中心放行",
+          "detail": "URA 文件处理中心办理海关手续并放行申报。"
+        }
+      ]
+    }
+  ],
+  "notes": [],
+  "relatedEntries": [
+    "tanzania-pvoc-building-materials",
+    "uganda-pvoc-building-materials"
+  ],
+  "sources": [
+    {
+      "publisher": "Tanzania Revenue Authority",
+      "title": "Import Procedures",
+      "url": "https://tra.go.tz/page/import-procedures",
+      "publishedAt": null,
+      "quote": "The importer is required to appoint a Licensed Clearing and Forwarding Agent (CFA) to clear goods"
+    },
+    {
+      "publisher": "Tanzania Revenue Authority",
+      "title": "Import Procedures",
+      "url": "https://tra.go.tz/page/import-procedures",
+      "publishedAt": null,
+      "quote": "Transport documents i.e Bill of Lading/Airway Bill/Road Consignment note."
+    },
+    {
+      "publisher": "Tanzania Revenue Authority",
+      "title": "Import Procedures",
+      "url": "https://tra.go.tz/page/import-procedures",
+      "publishedAt": null,
+      "quote": "Import permits from TMDA, TBS, TASAC etc"
+    },
+    {
+      "publisher": "Tanzania Revenue Authority",
+      "title": "Import Procedures",
+      "url": "https://tra.go.tz/page/import-procedures",
+      "publishedAt": null,
+      "quote": "The clearance system automatically rejects incomplete declaration or declaration having insufficient descriptions"
+    },
+    {
+      "publisher": "Tanzania Ports Authority",
+      "title": "Frequently Asked Questions",
+      "url": "https://www.ports.go.tz/index.php/en/faq",
+      "publishedAt": null,
+      "quote": "You give your shipping documents to a registered Clearing and Forwarding Agent"
+    },
+    {
+      "publisher": "Tanzania Ports Authority",
+      "title": "Frequently Asked Questions",
+      "url": "https://www.ports.go.tz/index.php/en/faq",
+      "publishedAt": null,
+      "quote": "We offer services of receiving/delivery of cargo within 24 hours/7 days a Week."
+    },
+    {
+      "publisher": "U.S. International Trade Administration",
+      "title": "Tanzania - Import Requirements and Documentation",
+      "url": "https://www.trade.gov/country-commercial-guides/tanzania-import-requirements-and-documentation",
+      "publishedAt": "2026-05-19",
+      "quote": "Processing is conducted online through the Tanzania Customs Integrated System (TANCIS)."
+    },
+    {
+      "publisher": "U.S. International Trade Administration",
+      "title": "Tanzania - Import Requirements and Documentation",
+      "url": "https://www.trade.gov/country-commercial-guides/tanzania-import-requirements-and-documentation",
+      "publishedAt": "2026-05-19",
+      "quote": "Agents are required to submit documents at least 7 days before arrival of goods."
+    },
+    {
+      "publisher": "Uganda Revenue Authority",
+      "title": "What is a Single Customs Territory (SCT)?",
+      "url": "https://ura.go.ug/?p=18433",
+      "publishedAt": null,
+      "quote": "Taxes are paid at the point of destination when goods are still at the first point of entry."
+    },
+    {
+      "publisher": "Uganda Revenue Authority",
+      "title": "What is a Single Customs Territory (SCT)?",
+      "url": "https://ura.go.ug/?p=18433",
+      "publishedAt": null,
+      "quote": "Document Processing Center (DPC) will handle the customs formalities and release the declaration"
+    }
+  ]
+}

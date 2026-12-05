@@ -1,0 +1,108 @@
+{
+  "slug": "lagos-apapa",
+  "name": "拉各斯 Apapa 港",
+  "nameEn": "Lagos Port Complex (Apapa)",
+  "country": "NG",
+  "role": "尼日利亚主要门户港",
+  "serves": [
+    "NG"
+  ],
+  "lastVerified": "2026-12-05",
+  "summary": "建材到港前须备齐 Form M、PAAR 与 SONCAP 证书；清关代理向海关申请查验，黄色与绿色通道货物不在码头做实物查验。",
+  "authorities": [
+    {
+      "name": "NPA 尼日利亚港务局",
+      "duty": "港口与码头作业监管"
+    },
+    {
+      "name": "NCS 尼日利亚海关",
+      "duty": "申报、PAAR、查验与放行"
+    },
+    {
+      "name": "SON 尼日利亚标准局",
+      "duty": "SONCAP 证书（PC 与 SC）"
+    }
+  ],
+  "sections": [
+    {
+      "title": "常见单据",
+      "kind": "list",
+      "items": [
+        {
+          "title": "Form M",
+          "detail": "进口前办理，申请时附 SONCAP PC，详见 SONCAP 条目。"
+        },
+        {
+          "title": "PAAR 预到港评估报告",
+          "detail": "海关在单一窗口与 PAAR 系统中处理。"
+        },
+        {
+          "title": "SONCAP 证书",
+          "detail": "SON 监管建材须有 PC，并按批次取得 SC。"
+        },
+        {
+          "title": "货物舱单",
+          "detail": "由船公司或船代向码头运营商提供。"
+        }
+      ]
+    },
+    {
+      "title": "到港办理顺序",
+      "kind": "steps",
+      "items": [
+        {
+          "title": "办理 Form M 与 SONCAP PC",
+          "detail": "在装运前完成，按 SONCAP 条目核定监管状态。"
+        },
+        {
+          "title": "申报并取得 PAAR",
+          "detail": "清关代理通过单一窗口提交，PAAR 用于税费评估和清关。"
+        },
+        {
+          "title": "申请海关查验",
+          "detail": "清关代理向 NCS 申请；黄色（快速）与绿色（凭单放行）通道不在码头做实物查验。"
+        },
+        {
+          "title": "码头提货",
+          "detail": "按码头运营商公布的规定办理提货。"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "NPA 的进出口指引未标注发布日期（上传于 2017 年），码头作业细节以码头运营商和海关当期规定为准。"
+  ],
+  "relatedEntries": [
+    "nigeria-soncap-building-materials"
+  ],
+  "sources": [
+    {
+      "publisher": "Nigerian Ports Authority",
+      "title": "Import & Export Guidelines",
+      "url": "https://nigerianports.gov.ng/wp-content/uploads/2017/06/IMPORT-EXPORT-GUIDELINES.pdf",
+      "publishedAt": null,
+      "quote": "Consignee’s Clearing Agent applies to NCS for Customs Examination"
+    },
+    {
+      "publisher": "Nigerian Ports Authority",
+      "title": "Import & Export Guidelines",
+      "url": "https://nigerianports.gov.ng/wp-content/uploads/2017/06/IMPORT-EXPORT-GUIDELINES.pdf",
+      "publishedAt": null,
+      "quote": "Cargo under the yellow (fast track) and green (documentary release) lanes are not subject to physical examination"
+    },
+    {
+      "publisher": "Nigerian Ports Authority",
+      "title": "Import & Export Guidelines",
+      "url": "https://nigerianports.gov.ng/wp-content/uploads/2017/06/IMPORT-EXPORT-GUIDELINES.pdf",
+      "publishedAt": null,
+      "quote": "For Import operations, Terminal Operators require from the Shipping Company/Agent the following documents;"
+    },
+    {
+      "publisher": "U.S. International Trade Administration",
+      "title": "Nigeria - Import Requirements and Documentation",
+      "url": "https://www.trade.gov/knowledge-product/nigeria-import-requirements-and-documentation",
+      "publishedAt": "2025-09-05",
+      "quote": "The Single Window Portal and the Pre-Arrival Assessment Report (PAAR) system remain critical tools"
+    }
+  ]
+}

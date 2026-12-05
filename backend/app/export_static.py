@@ -15,6 +15,8 @@ Files written (all are the ``data`` part of the API envelope):
     paths/<slug>.json
     sources.json              every public source (unpaged)
     changelogs.json           every public changelog (unpaged)
+    controls.json             country core-control cards (content_seed/country_controls.json)
+    ports.json, ports/<slug>.json  port index and pages (content_seed/ports/)
     index.json                every public entry card + raw text for in-browser
                               filtering and search, plus per-category facets
 """
@@ -159,11 +161,26 @@ def export(source: Path, out: Path) -> dict:
         {"today": today, "entries": _search_index(cards), "facets": facets},
     )
 
+    from .static_extras import ExtrasError, build_extras
+
+    try:
+        extras = build_extras(source, cards)
+    except ExtrasError as exc:
+        print("核心管控 / 港口内容校验失败：", file=sys.stderr)
+        for line in exc.errors:
+            print(f"  {line}", file=sys.stderr)
+        raise SystemExit(1) from exc
+    _write(out, "controls.json", extras["controls"])
+    _write(out, "ports.json", extras["ports"])
+    for slug, page in extras["port_pages"].items():
+        _write(out, f"ports/{slug}.json", page)
+
     meta = {
         "built_on": today,
         "entries": len(cards),
         "countries": exported_countries,
         "paths": [p["slug"] for p in catalog["paths"]],
+        "ports": [p["slug"] for p in extras["ports"]],
     }
     _write(out, "meta.json", meta)
     return meta

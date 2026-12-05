@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// 首页：主搜索框、12 个分类、3 条精选路径、近 7 天站内变更、最新核验前 5 条。
+// 首页：主搜索框、各国核心管控卡、12 个分类、3 条精选路径、近 7 天站内变更、最新核验前 5 条。
 import { api } from "@/api/client";
 import AsyncState from "@/components/AsyncState.vue";
 import RegisterTable from "@/components/RegisterTable.vue";
@@ -8,18 +8,13 @@ import { CHANGE_TYPE_LABELS } from "@/composables/review";
 import { computed } from "vue";
 import { useAsyncData } from "@/composables/useAsyncData";
 import AppIcon from "@/components/AppIcon.vue";
+import CountryControlCards from "@/components/CountryControlCards.vue";
 
 const { data, status, error, reload } = useAsyncData((signal) => api.home(signal));
 
-// 首屏核心统计：公开条目、覆盖国家、官方引文。读取失败时整块不显示，不影响下方内容
-const { data: stats } = useAsyncData((signal) => api.stats(signal));
-const { data: catalog } = useAsyncData((signal) => api.catalog(signal));
-const latestVerified = computed(() => data.value?.latest_entries[0]?.last_verified ?? null);
-const entriesNote = computed(() =>
-  latestVerified.value
-    ? `定期复核与状态标注，最近核验 ${latestVerified.value}`
-    : "定期复核与状态标注",
-);
+// 首屏“各国核心管控”：读取失败时整块不显示，不影响下方内容
+const { data: controls } = useAsyncData((signal) => api.controls(signal));
+const { data: ports } = useAsyncData((signal) => api.ports(signal));
 
 // 变更记录与“最新核验条目”多半是同一批条目，首页只放最近 3 条，其余去更新日志看
 const RECENT_LIMIT = 3;
@@ -45,58 +40,23 @@ const moreChanges = computed(() =>
     </section>
 
     <section
-      v-if="stats && catalog"
-      class="home-stats"
-      aria-label="内容概况"
+      v-if="controls && controls.length > 0"
+      class="home-controls"
+      aria-labelledby="controls-title"
     >
-      <div class="stat-card glow glow--cobalt">
-        <p class="stat-card__label">
-          <AppIcon
-            name="file-text"
-            :size="20"
-          />
-          公开条目
-        </p>
-        <p class="stat-card__value">
-          <span class="dot-figure">{{ stats.public_entry_count }}</span>
-          <span class="stat-card__unit">条</span>
-        </p>
-        <p class="stat-card__note">
-          {{ entriesNote }}
+      <div class="section-heading">
+        <h2 id="controls-title">
+          各国核心管控
+        </h2>
+        <p class="section-heading__note">
+          先选目的国，看清必须办的认证、单据和放行环节
         </p>
       </div>
-      <div class="stat-card glow glow--plum glow--top-left">
-        <p class="stat-card__label">
-          <AppIcon
-            name="globe"
-            :size="20"
-          />
-          覆盖国家
-        </p>
-        <p class="stat-card__value">
-          <span class="dot-figure">{{ catalog.countries.length }}</span>
-          <span class="stat-card__unit">国</span>
-        </p>
-        <p class="stat-card__note">
-          非洲重点建材准入市场：{{ catalog.countries.map((country) => country.code).join("、") }}
-        </p>
-      </div>
-      <div class="stat-card glow glow--ember glow--bottom-right">
-        <p class="stat-card__label">
-          <AppIcon
-            name="quote"
-            :size="20"
-          />
-          官方引文
-        </p>
-        <p class="stat-card__value">
-          <span class="dot-figure">{{ stats.source_count }}</span>
-          <span class="stat-card__unit">条</span>
-        </p>
-        <p class="stat-card__note">
-          一手官方来源，均可打开原文核对
-        </p>
-      </div>
+      <CountryControlCards
+        :controls="controls"
+        :ports="ports"
+        scroll
+      />
     </section>
 
     <AsyncState

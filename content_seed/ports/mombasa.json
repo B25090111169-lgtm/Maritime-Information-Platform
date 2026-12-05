@@ -1,0 +1,172 @@
+{
+  "slug": "mombasa",
+  "name": "蒙巴萨港",
+  "nameEn": "Port of Mombasa",
+  "country": "KE",
+  "role": "肯尼亚门户港，也是乌干达的主要出海口",
+  "serves": [
+    "KE",
+    "UG"
+  ],
+  "lastVerified": "2026-12-05",
+  "summary": "清关代理依据船代登记的电子舱单提交申报，由内罗毕文件处理中心集中审单；红色通道 100% 查验，绿色通道直接放行。去乌干达的货物按单一关税区办理。",
+  "authorities": [
+    {
+      "name": "KRA 肯尼亚税务局海关",
+      "duty": "申报审单、查验与放行"
+    },
+    {
+      "name": "KenTrade",
+      "duty": "海事单一窗口"
+    },
+    {
+      "name": "KEBS 肯尼亚标准局",
+      "duty": "PVoC 合格评定"
+    }
+  ],
+  "sections": [
+    {
+      "title": "常见单据",
+      "kind": "list",
+      "items": [
+        {
+          "title": "电子舱单",
+          "detail": "由船代电子登记，申报须对应舱单。"
+        },
+        {
+          "title": "进口申报表 IDF",
+          "detail": null
+        },
+        {
+          "title": "商业发票与装箱单",
+          "detail": null
+        },
+        {
+          "title": "提单",
+          "detail": null
+        },
+        {
+          "title": "提货单 Delivery Order",
+          "detail": null
+        },
+        {
+          "title": "许可证与 PVoC CoC",
+          "detail": "受管建材在装运前取得 CoC，详见肯尼亚 PVoC 条目。"
+        }
+      ]
+    },
+    {
+      "title": "到港办理顺序",
+      "kind": "steps",
+      "items": [
+        {
+          "title": "船代登记电子舱单",
+          "detail": null
+        },
+        {
+          "title": "清关代理提交申报",
+          "detail": "以 C17B 格式电子提交，依据客户提供的资料。"
+        },
+        {
+          "title": "文件处理中心审单",
+          "detail": "在内罗毕 Times Tower 集中处理，单证无误即签发 DPC 放行。"
+        },
+        {
+          "title": "查验与放行",
+          "detail": "红色通道 100% 查验，绿色通道直接放行。"
+        }
+      ]
+    },
+    {
+      "title": "转运乌干达",
+      "kind": "list",
+      "items": [
+        {
+          "title": "单一关税区（SCT）",
+          "detail": "乌干达货物在目的国只做一次海关申报。"
+        },
+        {
+          "title": "在首个入境港清关",
+          "detail": "货物在蒙巴萨港即完成乌干达清关手续。"
+        },
+        {
+          "title": "蒙巴萨与达累斯萨拉姆均按 SCT 处理",
+          "detail": "URA 说明两港的海运货物都走单一关税区流程。"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "KenTrade 海事单一窗口用于向相关政府部门提交审批表格。"
+  ],
+  "relatedEntries": [
+    "kenya-customs-clearance",
+    "kenya-pvoc-building-materials",
+    "uganda-pvoc-building-materials"
+  ],
+  "sources": [
+    {
+      "publisher": "Kenya Revenue Authority",
+      "title": "Customs Brochure: Import and Export Processes",
+      "url": "https://www.kra.go.ke/images/publications/Customs-brochure---Import-and-Exports-processes-v2.pdf",
+      "publishedAt": null,
+      "quote": "The entries are lodged against the manifest registered electronically by the shipping/airline agents."
+    },
+    {
+      "publisher": "Kenya Revenue Authority",
+      "title": "Customs Brochure: Import and Export Processes",
+      "url": "https://www.kra.go.ke/images/publications/Customs-brochure---Import-and-Exports-processes-v2.pdf",
+      "publishedAt": null,
+      "quote": "Clearing Agents transmit declarations (C17B) electronically to Customs Services with information obtained from their clients"
+    },
+    {
+      "publisher": "Kenya Revenue Authority",
+      "title": "Customs Brochure: Import and Export Processes",
+      "url": "https://www.kra.go.ke/images/publications/Customs-brochure---Import-and-Exports-processes-v2.pdf",
+      "publishedAt": null,
+      "quote": "Electronic Cargo Manifest\nImport Declaration Form (IDF)\nCommercial Invoice\nBill of Lading/Airway Bill\nDelivery Orders\nLicenses/Permits (where applicable)\nPacking Lists"
+    },
+    {
+      "publisher": "Kenya Revenue Authority",
+      "title": "Customs Brochure: Import and Export Processes",
+      "url": "https://www.kra.go.ke/images/publications/Customs-brochure---Import-and-Exports-processes-v2.pdf",
+      "publishedAt": null,
+      "quote": "Processing of entries is now centralized at the Document Processing Centre (DPC) in Times Tower, Nairobi."
+    },
+    {
+      "publisher": "Kenya Revenue Authority",
+      "title": "Customs Brochure: Import and Export Processes",
+      "url": "https://www.kra.go.ke/images/publications/Customs-brochure---Import-and-Exports-processes-v2.pdf",
+      "publishedAt": null,
+      "quote": "Goods on red channel are verified 100%\nGoods on green channel are given direct release"
+    },
+    {
+      "publisher": "KenTrade",
+      "title": "Service Delivery Charter",
+      "url": "https://www.kentrade.go.ke/site/wp-content/uploads/2023/01/KenTrade-Service-Delivery-Charter-English.pdf",
+      "publishedAt": null,
+      "quote": "Lodge maritime Single Window Forms for approval by Partner Government Agencies"
+    },
+    {
+      "publisher": "Uganda Revenue Authority",
+      "title": "What is a Single Customs Territory (SCT)?",
+      "url": "https://ura.go.ug/?p=18433",
+      "publishedAt": null,
+      "quote": "One Customs declaration is made at the destination country."
+    },
+    {
+      "publisher": "Uganda Revenue Authority",
+      "title": "What is a Single Customs Territory (SCT)?",
+      "url": "https://ura.go.ug/?p=18433",
+      "publishedAt": null,
+      "quote": "Goods are cleared at the first point of entry."
+    },
+    {
+      "publisher": "Uganda Revenue Authority",
+      "title": "What is a Single Customs Territory (SCT)?",
+      "url": "https://ura.go.ug/?p=18433",
+      "publishedAt": null,
+      "quote": "All maritime cargo at the Ports of Mombasa and Dar-es-salaam is cleared through SCT processes"
+    }
+  ]
+}

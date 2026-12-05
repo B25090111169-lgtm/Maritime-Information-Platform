@@ -161,3 +161,37 @@ test("不存在的条目走站内 404", async ({ page }) => {
   await page.goto("/e/not-a-real-entry/");
   await expect(page.getByRole("heading", { name: "页面未找到" })).toBeVisible();
 });
+
+test("首页核心管控卡：五国、行内链接到条目、整卡进入国别页", async ({ page }) => {
+  await page.goto("/");
+  const cards = page.locator("[data-control-card]");
+  await expect(cards).toHaveCount(5);
+  await expect(page.locator('[data-control-card="ZA"]')).toHaveCount(0);
+  // 只有需要留意的国家带 ember 角光
+  await expect(page.locator("[data-control-card].glow--ember")).toHaveCount(1);
+  await expect(page.locator('[data-control-card="NG"]')).toHaveClass(/glow--ember/);
+
+  await page.locator('[data-control-card="KE"]').getByRole("link", { name: "IDF · 持牌清关代理" }).click();
+  await expect(page).toHaveURL(/\/e\/kenya-customs-clearance\/$/);
+
+  await page.goto("/");
+  await page.locator('[data-control-card="GH"]').getByRole("link", { name: "加纳", exact: true }).click();
+  await expect(page).toHaveURL(/\/country\/GH\/$/);
+  await expect(page.locator("[data-country-summary]")).toContainText("特马港");
+});
+
+test("港口总览与港口页：单据、办理顺序、转运、关联条目和官方来源", async ({ page }) => {
+  await page.goto("/port/");
+  await expect(page.locator("[data-port-index] li")).toHaveCount(4);
+  await page.getByRole("link", { name: "蒙巴萨港" }).click();
+  await expect(page).toHaveURL(/\/port\/mombasa\/$/);
+  await expect(page.getByRole("heading", { level: 1, name: "蒙巴萨港" })).toBeVisible();
+  await expect(page.locator('[data-port-section="steps"] li')).toHaveCount(4);
+  await expect(page.getByRole("heading", { name: "转运乌干达" })).toBeVisible();
+  await expect(page.locator(".port-page__controls")).toContainText("乌干达");
+  await expect(page.locator("[data-source-record]").first()).toContainText("Kenya Revenue Authority");
+
+  const response = await page.goto("/port/no-such-port/");
+  expect(response?.ok()).toBeTruthy();
+  await expect(page.locator("[data-async-notfound]")).toBeVisible();
+});

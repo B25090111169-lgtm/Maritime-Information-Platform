@@ -200,3 +200,49 @@ export interface ApiErrorBody {
   message: string;
   fields: Record<string, string>;
 }
+
+/** 首页 / 国别页的“各国核心管控”卡：每行都指向一个已公开条目。 */
+export interface ControlRow {
+  label: "认证" | "单据" | "放行" | "注意";
+  text: string;
+  entry_slug: string;
+  entry_title: string;
+}
+
+export interface CountryControl {
+  code: string;
+  name: string;
+  regulator: string;
+  mode: string;
+  /** 近期有政策变化、需要特别留意的国家（卡片加 ember 角光） */
+  attention: boolean;
+  controls: ControlRow[];
+  ports: string[];
+  entry_count: number;
+  last_verified: string | null;
+}
+
+export interface PortCard {
+  slug: string;
+  name: string;
+  name_en: string;
+  country: string;
+  role: string;
+  summary: string;
+  serves: string[];
+  last_verified: string;
+}
+
+export interface PortSection {
+  title: string;
+  kind: "list" | "steps";
+  items: { title: string; detail: string | null }[];
+}
+
+export interface PortDetail extends PortCard {
+  authorities: { name: string; duty: string }[];
+  sections: PortSection[];
+  notes: string[];
+  related_entries: EntryCard[];
+  sources: SourceRecord[];
+}

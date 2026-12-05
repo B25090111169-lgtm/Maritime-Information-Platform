@@ -22,7 +22,8 @@ export type IconName =
   | "chevron-down"
   | "info"
   | "calendar"
-  | "pencil";
+  | "pencil"
+  | "anchor";
 
 const props = withDefaults(
   defineProps<{
@@ -84,6 +85,11 @@ const PATHS: Record<IconName, string[]> = {
   "chevron-down": ["M6 9l6 6l6-6"],
   info: ["M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z", "M12 16v-4", "M12 8h.01"],
   calendar: ["M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z", "M16 2v4", "M8 2v4", "M3 10h18"],
+  anchor: [
+    "M12 3a2 2 0 1 0 0 4a2 2 0 1 0 0-4z",
+    "M12 7v14",
+    "M5 12H2a10 10 0 0 0 20 0h-3",
+  ],
   pencil: ["M17 3a2.8 2.8 0 0 1 4 4L7.5 20.5L2 22l1.5-5.5z", "M15 5l4 4"],
 };
 
