@@ -1,0 +1,90 @@
+{
+  "_说明": "官方动态监测配置。listings 是各国监管机构发布通知、新闻的列表页（rss 或 html）；html 类型只收录 link_pattern 匹配的链接。watch_domains 决定条目来源里哪些官方页面要做“页面是否变化”的监测。改完这里，下次定时任务自动生效。",
+  "listings": [
+    {
+      "id": "son-news",
+      "country": "NG",
+      "agency": "SON 尼日利亚标准局",
+      "name": "SON 新闻与公告",
+      "url": "https://son.gov.ng/feed/",
+      "homepage": "https://son.gov.ng/category/news/",
+      "kind": "rss"
+    },
+    {
+      "id": "kebs-home",
+      "country": "KE",
+      "agency": "KEBS 肯尼亚标准局",
+      "name": "KEBS 首页公告与新闻",
+      "url": "https://www.kebs.org/",
+      "homepage": "https://www.kebs.org/",
+      "kind": "html",
+      "link_pattern": "kebs\\.org/.*(news|notice|press|announce|public|advert|circular|media)"
+    },
+    {
+      "id": "tbs-announcements",
+      "country": "TZ",
+      "agency": "TBS 坦桑尼亚标准局",
+      "name": "TBS 全部公告",
+      "url": "https://www.tbs.go.tz/announcements",
+      "homepage": "https://www.tbs.go.tz/announcements",
+      "kind": "html",
+      "link_pattern": "tbs\\.go\\.tz/announcements/[a-z0-9-]+$"
+    },
+    {
+      "id": "unbs-news",
+      "country": "UG",
+      "agency": "UNBS 乌干达国家标准局",
+      "name": "UNBS 新闻与公告",
+      "url": "https://www.unbs.go.ug/",
+      "homepage": "https://www.unbs.go.ug/",
+      "kind": "html",
+      "link_pattern": "unbs\\.go\\.ug/+(news-highlights\\.php\\?news=\\d+|attachments/alerts/1/)"
+    },
+    {
+      "id": "gsa-news",
+      "country": "GH",
+      "agency": "GSA 加纳标准局",
+      "name": "GSA 新闻",
+      "url": "https://gsa.gov.gh/feed/",
+      "homepage": "https://gsa.gov.gh/category/gsa-news/",
+      "kind": "rss"
+    },
+    {
+      "id": "nrcs-home",
+      "country": "ZA",
+      "agency": "NRCS 南非强制性规范监管局",
+      "name": "NRCS 首页通知与新闻",
+      "url": "https://www.nrcs.org.za/",
+      "homepage": "https://www.nrcs.org.za/",
+      "kind": "html",
+      "link_pattern": "nrcs\\.org\\.za/.*(news|notice|circular|gazette|media|press|announce)"
+    },
+    {
+      "id": "gov-za-nrcs-notices",
+      "country": "ZA",
+      "agency": "南非政府公报（NRCS 相关）",
+      "name": "gov.za 强制性规范法公告",
+      "url": "https://www.gov.za/documents/notices?search_api_fulltext=Compulsory+Specifications",
+      "homepage": "https://www.gov.za/documents/notices",
+      "kind": "html",
+      "link_pattern": "gov\\.za/documents/notices/national-regulator-compulsory-specifications-act"
+    }
+  ],
+  "watch_domains": [
+    "son.gov.ng",
+    "gsa.gov.gh",
+    "gra.gov.gh",
+    "ghanaports.gov.gh",
+    "kebs.org",
+    "kentrade.go.ke",
+    "kra.go.ke",
+    "tbs.go.tz",
+    "tra.go.tz",
+    "ports.go.tz",
+    "unbs.go.ug",
+    "ura.go.ug",
+    "gov.za",
+    "nrcs.org.za",
+    "nigerianports.gov.ng"
+  ]
+}
