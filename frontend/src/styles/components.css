@@ -1,57 +1,5 @@
-/* 组件样式：玻璃面与内发光、按钮、搜索框、核验登记簿与条目卡片、复核徽章、来源引文、
+/* 组件样式：按钮、搜索框、核验登记簿与条目卡片、复核徽章、来源引文、
  * 筛选面板、异步状态、分页、Markdown 正文、服务商与表单、回到顶部。 */
-
-/* ---------- 玻璃面与局部内发光 ----------
- * 内发光画在卡片伪元素上，被圆角裁切；约在卡片短边 40% 处衰减到透明，不覆盖正文主体。 */
-.glow {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  --glow-color: var(--glow-cobalt);
-  --glow-at: 100% 0%;
-  /* 光晕半径：约为卡片短边的 40%～50%，窄屏卡片更小 */
-  --glow-size: 5rem;
-}
-
-@media (min-width: 40rem) {
-  .glow {
-    --glow-size: 7rem;
-  }
-}
-
-.glow::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background: radial-gradient(
-    circle var(--glow-size) at var(--glow-at),
-    rgb(var(--glow-color) / var(--glow-alpha)),
-    rgb(var(--glow-color) / 0%)
-  );
-  pointer-events: none;
-}
-
-.glow--cobalt {
-  --glow-color: var(--glow-cobalt);
-}
-
-.glow--plum {
-  --glow-color: var(--glow-plum);
-}
-
-.glow--ember {
-  --glow-color: var(--glow-ember);
-}
-
-.glow--top-left {
-  --glow-at: 0% 0%;
-}
-
-.glow--bottom-right {
-  --glow-at: 100% 100%;
-}
 
 /* ---------- 按钮 ---------- */
 .search-box button,
@@ -64,7 +12,7 @@
   gap: var(--space-1);
   padding: 0 var(--space-3);
   border: 1px solid var(--solid-bg);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
   background: var(--solid-bg);
   color: var(--accent-on-solid);
   font-size: 16px;
@@ -85,7 +33,7 @@
   text-decoration: none;
 }
 
-/* 次级按钮：玻璃面 + 描边 */
+/* 次级按钮：白底 + 描边 */
 .button-link--quiet,
 .submit-form button[data-copy-draft] {
   border-color: var(--border-strong);
@@ -129,9 +77,9 @@
 .search-box input {
   width: 100%;
   min-height: 56px;
-  padding: 0 var(--space-2);
+  padding: 0 var(--space-3);
   border: 1px solid var(--border-strong);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-pill);
   background: var(--surface-input);
   color: var(--foreground);
   font-size: 16px;
@@ -144,7 +92,7 @@
 .search-box input:focus-visible {
   border-color: var(--focus-ring);
   outline-offset: 0;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-pill);
 }
 
 .search-box input::placeholder {
@@ -154,8 +102,8 @@
 .search-box button {
   min-width: 56px;
   min-height: 56px;
-  padding-inline: var(--space-2);
-  border-radius: var(--radius-md);
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-pill);
 }
 
 /* 手机上搜索按钮只留图标，文字仍供读屏读出 */
@@ -297,8 +245,8 @@
   align-items: center;
   gap: var(--space-1);
   padding: 0 var(--space-1);
-  border: 1px solid currentColor;
-  border-radius: var(--radius-pill);
+  border: 0;
+  border-radius: var(--radius-xs);
   font-size: 14px;
   font-weight: 500;
   line-height: 22px;
@@ -403,7 +351,7 @@
 .source-list blockquote {
   margin: var(--space-2) 0 0;
   padding: 0 0 0 var(--space-2);
-  border-left: 2px solid var(--rule);
+  border-left: 2px solid var(--accent-soft);
 }
 
 .source-list blockquote p {
@@ -578,8 +526,9 @@
   display: inline-flex;
   align-items: center;
   padding: 0 var(--space-1);
-  border: 1px solid var(--accent);
-  border-radius: var(--radius-pill);
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: var(--accent-soft);
   color: var(--accent);
   font-size: 14px;
   font-weight: 400;
@@ -716,7 +665,7 @@
 .entry-body blockquote {
   margin: var(--space-2) 0;
   padding: 0 0 0 var(--space-2);
-  border-left: 2px solid var(--rule);
+  border-left: 2px solid var(--accent-soft);
   color: var(--foreground-secondary);
 }
 
@@ -737,8 +686,9 @@
 }
 
 .entry-body th {
+  background: var(--surface-subtle);
   color: var(--foreground);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .entry-body__scroll {
@@ -880,7 +830,8 @@
 }
 
 .provider-compare thead th {
-  font-weight: 500;
+  background: var(--surface-subtle);
+  font-weight: 600;
 }
 
 .provider-compare tr > :first-child {
@@ -920,7 +871,7 @@
   padding: var(--space-2) var(--space-3);
   margin-bottom: var(--space-3);
   border: 1px solid var(--rule);
-  border-left: 2px solid var(--accent);
+  border-left: 3px solid var(--accent);
   border-radius: var(--radius-md);
   background: var(--surface);
 }
@@ -1013,7 +964,7 @@
   cursor: pointer;
 }
 
-/* ---------- 回到顶部浮动按钮（浮层：10% 玻璃 + 模糊，见 base.css） ---------- */
+/* ---------- 回到顶部浮动按钮（唯一的浮层，一层浅阴影） ---------- */
 .back-to-top {
   position: fixed;
   right: max(var(--space-2), env(safe-area-inset-right));
@@ -1024,9 +975,9 @@
   justify-content: center;
   width: 48px;
   height: 48px;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--rule);
   border-radius: var(--radius-pill);
-  color: var(--foreground);
+  color: var(--accent);
   box-shadow: var(--shadow-md);
   cursor: pointer;
 }
@@ -1035,13 +986,4 @@
   border-color: var(--foreground);
 }
 
-.back-to-top-enter-active,
-.back-to-top-leave-active {
-  transition: opacity 0.15s ease, transform 0.15s ease;
-}
-
-.back-to-top-enter-from,
-.back-to-top-leave-to {
-  opacity: 0;
-  transform: translateY(8px);
-}
+/* 显隐不做渐入位移，直接出现 */

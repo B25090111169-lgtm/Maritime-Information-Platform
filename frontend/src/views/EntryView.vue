@@ -246,7 +246,7 @@ function jumpTo(id: string) {
           <h2 id="entry-pitfalls">
             常见坑
           </h2>
-          <ul class="pitfall-list glow glow--ember glow--top-left">
+          <ul class="pitfall-list">
             <li
               v-for="pitfall in data.pitfalls"
               :key="pitfall"

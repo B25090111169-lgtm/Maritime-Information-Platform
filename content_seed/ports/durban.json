@@ -1,0 +1,139 @@
+{
+  "slug": "durban",
+  "name": "德班港",
+  "nameEn": "Port of Durban",
+  "country": "ZA",
+  "role": "南非最大的集装箱港",
+  "serves": [
+    "ZA"
+  ],
+  "lastVerified": "2026-12-05",
+  "summary": "承担南非约六成集装箱运量；由 TNPA 管理，Transnet 码头公司运营 Pier 1 与 Pier 2 集装箱码头。资料无质疑时，清关通常在递单后 3～5 天完成；非班轮挂靠可能需等泊 3～7 天。",
+  "authorities": [
+    {
+      "name": "TNPA 国家港务局",
+      "duty": "港口管理"
+    },
+    {
+      "name": "TPT Transnet 码头公司",
+      "duty": "运营 Pier 1、Pier 2 集装箱码头"
+    },
+    {
+      "name": "SARS 南非税务局海关",
+      "duty": "进口申报、查验与放行"
+    },
+    {
+      "name": "NRCS 强制规范监管局",
+      "duty": "受管产品的 LoA"
+    }
+  ],
+  "sections": [
+    {
+      "title": "常见单据",
+      "kind": "list",
+      "items": [
+        {
+          "title": "提单",
+          "detail": "一份可转让正本加两份不可转让副本。"
+        },
+        {
+          "title": "商业发票",
+          "detail": "一份正本加四份副本，不接受零价值发票。"
+        },
+        {
+          "title": "装箱单",
+          "detail": "三份。"
+        },
+        {
+          "title": "保险单",
+          "detail": "海运需一份。"
+        },
+        {
+          "title": "NRCS LoA",
+          "detail": "仅限强制规范范围内的产品，详见南非 NRCS 条目。"
+        }
+      ]
+    },
+    {
+      "title": "到港办理顺序",
+      "kind": "steps",
+      "items": [
+        {
+          "title": "取得进口商代码",
+          "detail": "在 SARS 海关登记后才能申报。"
+        },
+        {
+          "title": "以 SAD 递交申报",
+          "detail": "随附提单、发票、装箱单等单据。"
+        },
+        {
+          "title": "海关查验",
+          "detail": "海关在码头 24 小时驻场；集装箱扫描仪 08:00～17:00 运行，实物查验在附近的海关监管场站进行。"
+        },
+        {
+          "title": "放行提货",
+          "detail": "资料无质疑时，通常递单后 3～5 天完成清关。"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "2023 年 11 月至 2024 年 1 月曾出现严重拥堵，此后 TNPA 与 Transnet 增购拖轮和岸桥。",
+    "柑橘出口季（4～11 月）码头较为繁忙；非班轮挂靠可能需等泊 3～7 天。物流集群资料未注明日期，安排船期前请向船公司和代理确认。"
+  ],
+  "relatedEntries": [
+    "south-africa-customs-clearance",
+    "south-africa-nrcs-loa-building-materials"
+  ],
+  "sources": [
+    {
+      "publisher": "South African Government News Agency",
+      "title": "Progress made in improving operations at Port of Durban",
+      "url": "https://www.sanews.gov.za/features-south-africa/progress-made-improving-operations-port-durban",
+      "publishedAt": "2025-08-04",
+      "quote": "the largest and busiest container terminal in Africa"
+    },
+    {
+      "publisher": "South African Government News Agency",
+      "title": "Progress made in improving operations at Port of Durban",
+      "url": "https://www.sanews.gov.za/features-south-africa/progress-made-improving-operations-port-durban",
+      "publishedAt": "2025-08-04",
+      "quote": "This equipment will replace ageing machinery at the Durban Container Terminals Pier 1 and Pier 2"
+    },
+    {
+      "publisher": "South African Government News Agency",
+      "title": "Progress made in improving operations at Port of Durban",
+      "url": "https://www.sanews.gov.za/features-south-africa/progress-made-improving-operations-port-durban",
+      "publishedAt": "2025-08-04",
+      "quote": "The initiative started at the height of the congestion that took place in November 2023 through January 2024."
+    },
+    {
+      "publisher": "Logistics Cluster",
+      "title": "South Africa Port of Durban (Logistics Capacity Assessment)",
+      "url": "https://dlca.logcluster.org/node/5295",
+      "publishedAt": null,
+      "quote": "Terminal assets within the two main container terminals (Pier 1 & Pier 2) are owned by the Transnet Port Terminals (TPT)"
+    },
+    {
+      "publisher": "Logistics Cluster",
+      "title": "South Africa Port of Durban (Logistics Capacity Assessment)",
+      "url": "https://dlca.logcluster.org/node/5295",
+      "publishedAt": null,
+      "quote": "Turnaround times are generally between 3 – 5 days from submission of clearance documents (without any queries)."
+    },
+    {
+      "publisher": "Logistics Cluster",
+      "title": "South Africa Port of Durban (Logistics Capacity Assessment)",
+      "url": "https://dlca.logcluster.org/node/5295",
+      "publishedAt": null,
+      "quote": "unscheduled vessel calls may subject to waiting between 3 – 7 days"
+    },
+    {
+      "publisher": "U.S. International Trade Administration",
+      "title": "South Africa - Import Requirements and Documentation",
+      "url": "https://www.trade.gov/country-commercial-guides/south-africa-import-requirements-and-documentation",
+      "publishedAt": "2026-06-30",
+      "quote": "Three copies of the Packing List are required."
+    }
+  ]
+}

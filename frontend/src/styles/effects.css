@@ -1,0 +1,212 @@
+/* 视觉效果层：光晕、毛玻璃、悬浮上移、渐入动画（不用渐变）。
+ * 全部集中在这一个文件，颜色只取深蓝一系（--brand 及其明暗），不引入其他色相。
+ * 系统开启“减少动态效果”时，位移与渐入全部关闭。删掉本文件的 import 即回到纯平面版本。 */
+
+:root {
+  --glass-bg: rgb(255 255 255 / 72%);
+  --glass-card: rgb(255 255 255 / 84%);
+  --glass-border: rgb(255 255 255 / 60%);
+  --glass-blur: blur(18px) saturate(160%);
+  --glow-blue: 9 49 141;
+  --lift-shadow: 0 12px 32px rgb(var(--glow-blue) / 14%);
+  --lift-glow: 0 0 0 1px rgb(var(--glow-blue) / 10%), 0 12px 36px rgb(var(--glow-blue) / 18%);
+}
+
+/* ---------- 毛玻璃：页头、快捷入口条、本页目录、回到顶部 ---------- */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-header,
+  .site-header__subbar,
+  .entry-toc,
+  .back-to-top {
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+  }
+
+  /* 首页管控卡压在渐变首屏上，透出底下的蓝 */
+  .home-controls .control-card {
+    border-color: var(--glass-border);
+    background: var(--glass-card);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+  }
+
+  .home-controls .control-card.is-attention {
+    border-top-color: var(--warning);
+  }
+
+  @media (min-width: 64rem) {
+    .entry-page article > .entry-toc {
+      background: none;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+}
+
+/* ---------- 首屏：纯色深蓝底 + 标题背后一团柔和的亮蓝光晕（模糊的纯色椭圆，不用渐变） ---------- */
+.home-hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.home-hero::before {
+  content: "";
+  position: absolute;
+  top: 18%;
+  left: 50%;
+  z-index: -1;
+  width: min(40rem, 90%);
+  height: 12rem;
+  border-radius: 50%;
+  background: rgb(80 124 240 / 38%);
+  transform: translateX(-50%);
+  filter: blur(64px);
+  pointer-events: none;
+}
+
+.home-hero h1 {
+  text-shadow: 0 0 32px rgb(150 180 255 / 35%);
+}
+
+.home-hero .search-box input {
+  box-shadow: 0 8px 28px rgb(4 20 70 / 28%);
+}
+
+/* ---------- 光晕与悬浮上移 ---------- */
+.control-card,
+.path-index article,
+.port-index__item,
+.category-index li,
+.change-list > li,
+.provider-card,
+.search-result,
+.explore-index article {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.home-controls .control-card {
+  box-shadow: var(--lift-shadow);
+}
+
+.control-card:hover,
+.path-index article:hover,
+.port-index__item:hover,
+.explore-index article:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--lift-glow);
+}
+
+.category-index li:hover,
+.change-list > li:hover,
+.provider-card:hover,
+.search-result:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--lift-shadow);
+}
+
+/* 主按钮：悬停发光 */
+.button-link:not(.button-link--quiet),
+.submit-form button:not([data-copy-draft]),
+.empty-state__clear {
+  transition: box-shadow 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+
+.button-link:not(.button-link--quiet):hover,
+.submit-form button:not([data-copy-draft]):hover:not(:disabled),
+.empty-state__clear:hover,
+.header-cta:hover {
+  box-shadow: 0 6px 20px rgb(var(--glow-blue) / 30%);
+  transform: translateY(-1px);
+}
+
+.header-cta {
+  transition: box-shadow 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+
+.site-header__nav a.router-link-exact-active,
+.site-header__nav a.is-section-active {
+  box-shadow: 0 4px 14px rgb(var(--glow-blue) / 28%);
+}
+
+.home-hero__quick a {
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.home-hero__quick a:hover {
+  box-shadow: 0 0 18px rgb(150 180 255 / 35%);
+}
+
+/* ---------- 渐入动画 ---------- */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* 首屏：标题、说明、搜索、常用查询依次浮现 */
+  .home-hero__inner > * {
+    animation: fade-up 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .home-hero__inner > :nth-child(2) {
+    animation-delay: 0.08s;
+  }
+
+  .home-hero__inner > :nth-child(3) {
+    animation-delay: 0.16s;
+  }
+
+  .home-hero__inner > :nth-child(4) {
+    animation-delay: 0.24s;
+  }
+
+  /* 管控卡逐张浮现 */
+  .home-controls .control-card {
+    animation: fade-up 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .home-controls .control-card:nth-child(1) { animation-delay: 0.3s; }
+  .home-controls .control-card:nth-child(2) { animation-delay: 0.36s; }
+  .home-controls .control-card:nth-child(3) { animation-delay: 0.42s; }
+  .home-controls .control-card:nth-child(4) { animation-delay: 0.48s; }
+  .home-controls .control-card:nth-child(5) { animation-delay: 0.54s; }
+
+  /* 页面标题区与各分区：进入视口时浮现（浏览器支持滚动时间线时） */
+  .page-heading,
+  .entry-header {
+    animation: fade-up 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  @supports (animation-timeline: view()) {
+    .home-section,
+    .country-section,
+    .port-page__section {
+      animation: fade-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .control-card:hover,
+  .path-index article:hover,
+  .port-index__item:hover,
+  .explore-index article:hover,
+  .category-index li:hover,
+  .change-list > li:hover,
+  .provider-card:hover,
+  .search-result:hover,
+  .button-link:hover,
+  .header-cta:hover {
+    transform: none;
+  }
+}

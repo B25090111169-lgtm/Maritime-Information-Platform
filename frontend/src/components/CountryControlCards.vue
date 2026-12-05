@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // 各国核心管控卡：监管机构与制度、2～4 行要点（每行链接到对应条目）、相关港口。
 // 整张卡点进国别页；行内条目和港口链接浮在卡片链接之上，可单独点击。
-// 只有需要留意近期变化的国家加 ember 角光（每张卡至多一处角光）。
+// 需要留意近期变化的国家加 is-attention：卡片顶边一条橙色细线。
 import { computed } from "vue";
 import type { CountryControl, PortCard } from "@/api/types";
 import AppIcon from "@/components/AppIcon.vue";
@@ -28,7 +28,7 @@ const portNames = computed(
       v-for="country in props.controls"
       :key="country.code"
       class="control-card"
-      :class="{ 'glow glow--ember': country.attention }"
+      :class="{ 'is-attention': country.attention }"
       :data-control-card="country.code"
     >
       <div class="control-card__head">

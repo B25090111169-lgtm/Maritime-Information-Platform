@@ -1,19 +1,23 @@
 <script setup lang="ts">
-// 页头：主导航（国别、港口、路径指向总览页）、国别与路径快捷入口、深浅色主题切换。
+// 页头：品牌、胶囊主导航（国别、港口、路径指向总览页）、提交线索；下方是国别与路径快捷入口。
 import { computed, nextTick, onMounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
 import { api } from "@/api/client";
 import type { CatalogData } from "@/api/types";
 import AppIcon from "@/components/AppIcon.vue";
-import { useTheme } from "@/composables/useTheme";
 
 const catalog = ref<CatalogData | null>(null);
-const { theme, toggleTheme } = useTheme();
 const route = useRoute();
 // 进入任一国别 / 路径页时，主导航对应的大类也保持高亮
 const inCountry = computed(() => route.path.startsWith("/country/"));
 const inPath = computed(() => route.path.startsWith("/p/"));
-const inPort = computed(() => route.path.startsWith("/port/"));
+// 港口与航运信息直接跳到外部站点（新窗口）；站内港口详情页仍可从国别卡片进入
+const EXTERNAL = {
+  ports: "https://www.trackipi.com/zh/ports/list/global/",
+  shipping: "https://www.hifleet.com/",
+} as const;
+// 首页首屏已有常用查询和各国管控卡，不再重复显示快捷入口条
+const isHome = computed(() => route.path === "/");
 
 // 导航条在手机上横向滚动：切换页面后把当前高亮项滚进可视区，避免高亮项藏在屏幕外
 const mainNav = ref<HTMLElement | null>(null);
@@ -75,20 +79,14 @@ onMounted(async () => {
         </span>
         <span class="site-header__brand-name">非洲建材出海决策知识库</span>
       </RouterLink>
-      <button
-        type="button"
-        class="theme-toggle"
-        data-theme-toggle
-        :aria-pressed="theme === 'dark'"
-        :aria-label="theme === 'dark' ? '切换为浅色主题' : '切换为深色主题'"
-        @click="toggleTheme"
-      >
-        <AppIcon
-          :name="theme === 'dark' ? 'sun' : 'moon'"
-          :size="20"
-        />
-        <span class="theme-toggle__label">{{ theme === "dark" ? "浅色" : "深色" }}</span>
-      </button>
+      <div class="site-header__actions">
+        <RouterLink
+          class="header-cta"
+          to="/submit/"
+        >
+          提交线索
+        </RouterLink>
+      </div>
       <nav
         ref="mainNav"
         class="site-header__nav"
@@ -103,17 +101,37 @@ onMounted(async () => {
         >
           国别内容
         </RouterLink>
-        <RouterLink
-          to="/port/"
-          :class="{ 'is-section-active': inPort }"
+        <a
+          :href="EXTERNAL.ports"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-external-nav="ports"
         >
           港口
-        </RouterLink>
+          <AppIcon
+            name="external-link"
+            :size="16"
+          />
+          <span class="visually-hidden">（在新窗口打开 TrackiPi 全球港口列表）</span>
+        </a>
+        <a
+          :href="EXTERNAL.shipping"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-external-nav="shipping"
+        >
+          航运信息
+          <AppIcon
+            name="external-link"
+            :size="16"
+          />
+          <span class="visually-hidden">（在新窗口打开 HiFleet 船舶与航线信息）</span>
+        </a>
         <RouterLink
           to="/p/"
           :class="{ 'is-section-active': inPath }"
         >
-          路径
+          办理路径
         </RouterLink>
         <RouterLink to="/providers/">
           服务商
@@ -128,7 +146,7 @@ onMounted(async () => {
     </div>
   </header>
   <div
-    v-if="catalog"
+    v-if="catalog && !isHome"
     class="site-header__subbar"
   >
     <div class="site-header__inner">

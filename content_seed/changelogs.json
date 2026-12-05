@@ -46,5 +46,21 @@
     "before": null,
     "after": "依据 GSA 高风险进口货物检验说明、2026 年 EASYPASS 指南及 2026-07-22 官方澄清创建并发布。",
     "editor": "Kimi"
+  },
+  {
+    "date": "2026-12-05",
+    "entryId": "south-africa-nrcs-loa-building-materials",
+    "changeType": "created",
+    "before": null,
+    "after": "依据 NRCS LoA 说明、VC 9116 强制规范草案（政府公报 55638）及美国商务部南非标准与标签指南创建并发布。",
+    "editor": "Claude"
+  },
+  {
+    "date": "2026-12-05",
+    "entryId": "south-africa-customs-clearance",
+    "changeType": "created",
+    "before": null,
+    "after": "依据美国商务部南非海关法规与进口单证指南创建并发布。",
+    "editor": "Claude"
   }
 ]

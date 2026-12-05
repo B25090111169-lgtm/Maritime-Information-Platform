@@ -129,5 +129,32 @@
         "entry": "uganda-pvoc-building-materials"
       }
     ]
+  },
+  {
+    "code": "ZA",
+    "name": "南非",
+    "regulator": "NRCS · LoA",
+    "mode": "进口前取得批准",
+    "attention": true,
+    "ports": [
+      "durban"
+    ],
+    "controls": [
+      {
+        "label": "认证",
+        "text": "受管产品须先取得 NRCS LoA",
+        "entry": "south-africa-nrcs-loa-building-materials"
+      },
+      {
+        "label": "单据",
+        "text": "SARS 进口商代码 · SAD 申报",
+        "entry": "south-africa-customs-clearance"
+      },
+      {
+        "label": "注意",
+        "text": "压型钢屋面板 VC 9116 拟强制（2026-10 征求意见）",
+        "entry": "south-africa-nrcs-loa-building-materials"
+      }
+    ]
   }
 ]

@@ -7,15 +7,14 @@
   padding-inline: var(--page-gutter);
 }
 
-/* ---------- 页面标题：30 / 500，行高 40 ---------- */
-.home-hero h1,
+/* ---------- 页面标题：30 / 600，行高 42 ---------- */
 .page-heading h1,
 .entry-header h1,
 .not-found-page h1 {
   max-width: 40rem;
   margin: 0 0 var(--space-2);
   font: var(--type-title);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
@@ -35,88 +34,130 @@
   line-height: 24px;
 }
 
-/* ---------- 首页 ---------- */
+/* ---------- 首页 ----------
+ * 首屏是一整块纯色深蓝（不加渐变、粒子或纹理），标题居中；
+ * 各国核心管控卡向上压住首屏底边，是全站唯一带阴影的一组卡片。 */
 .home-hero {
-  padding-block: var(--space-4) var(--space-1);
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+.home-hero__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(100%, 88rem);
+  margin-inline: auto;
+  padding: var(--space-6) var(--page-gutter) calc(var(--space-8) + var(--space-3));
+  text-align: center;
+}
+
+.home-hero h1 {
+  max-width: 15em;
+  margin: 0;
+  color: var(--on-brand);
+  font: var(--type-display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* 标题按意群断成两行，避免中文被平衡换行拆在词中间 */
+.home-hero h1 > span {
+  display: block;
 }
 
 .home-hero__intro {
-  max-width: 40rem;
-  margin: 0 0 var(--space-3);
-  color: var(--foreground-secondary);
+  max-width: 34rem;
+  margin: var(--space-2) 0 var(--space-4);
+  color: var(--on-brand-secondary);
+  font-size: 16px;
+  line-height: 28px;
+  text-wrap: pretty;
 }
 
 .home-hero .search-box {
-  max-width: 48rem;
+  width: min(100%, 40rem);
+  text-align: left;
 }
 
-/* 核心统计：点阵数字只用于这三个数本身，单位与说明用 Geist */
-.home-stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-1);
-  padding-block: var(--space-3) var(--space-4);
+.home-hero .search-box > label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
-.stat-card {
-  min-width: 0;
-  padding: var(--space-2);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
+.home-hero .search-box input {
+  border-color: transparent;
+  background: #ffffff;
+  color: #0f1b3d;
 }
 
-.stat-card p {
-  margin: 0;
+.home-hero .search-box input::placeholder {
+  color: #646f8b;
 }
 
-.stat-card__label {
+.home-hero .search-box input:hover {
+  border-color: transparent;
+}
+
+.home-hero .search-box input:focus-visible,
+.home-hero :focus-visible {
+  outline-color: #ffffff;
+}
+
+.home-hero .search-box button,
+.home-hero .search-box button:hover:not(:disabled) {
+  border-color: rgb(255 255 255 / 60%);
+  background: transparent;
+  color: #ffffff;
+}
+
+.home-hero .search-box button:hover:not(:disabled) {
+  border-color: #ffffff;
+  background: rgb(255 255 255 / 10%);
+}
+
+.home-hero .search-box button:disabled {
+  border-color: rgb(255 255 255 / 30%);
+  background: transparent;
+  color: rgb(255 255 255 / 60%);
+}
+
+/* 常用查询：描边胶囊，与页头导航同一形状 */
+.home-hero__quick {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-1);
+  margin-top: var(--space-3);
+}
+
+.home-hero__quick a {
+  display: inline-flex;
   align-items: center;
-  gap: var(--space-1);
-  color: var(--foreground-secondary);
+  min-height: 36px;
+  padding: 0 var(--space-2);
+  border: 1px solid rgb(255 255 255 / 32%);
+  border-radius: var(--radius-pill);
+  color: #ffffff;
   font-size: 14px;
   line-height: 24px;
+  text-decoration: none;
 }
 
-.stat-card__label .icon {
-  display: none;
-}
-
-.stat-card__value {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-1);
-  margin-top: var(--space-1);
-}
-
-.dot-figure {
-  font-family: var(--font-dot);
-  font-size: 36px;
-  font-weight: 700;
-  line-height: 48px;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.02em;
-  color: var(--foreground);
-}
-
-.stat-card__unit {
-  color: var(--foreground-secondary);
-  font-size: 14px;
-  line-height: 24px;
-}
-
-.stat-card__note {
-  display: none;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 24px;
+.home-hero__quick a:hover {
+  border-color: #ffffff;
+  background: rgb(255 255 255 / 10%);
+  color: #ffffff;
 }
 
 /* 通用分区 */
 .home-section,
 .country-section {
-  padding-block: var(--space-4);
+  padding-block: var(--space-5);
 }
 
 .home-section + .home-section,
@@ -125,13 +166,21 @@
 }
 
 .section-heading {
-  margin-bottom: var(--space-2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-2);
+  margin-bottom: var(--space-3);
 }
 
 .section-heading h2,
 .country-section > h2 {
   margin: 0;
   font: var(--type-section);
+}
+
+.country-section > h2 {
+  margin-bottom: var(--space-2);
 }
 
 .section-heading__note {
@@ -181,17 +230,15 @@
 
 .category-index a .icon {
   color: var(--muted);
-  transition: transform 0.15s ease, color 0.15s ease;
 }
 
 .category-index a:hover {
   background: var(--surface-hover);
-  color: var(--foreground);
+  color: var(--accent);
 }
 
 .category-index a:hover .icon {
-  color: var(--foreground);
-  transform: translateX(2px);
+  color: var(--accent);
 }
 
 .section-more {
@@ -210,7 +257,7 @@
   text-decoration: underline;
 }
 
-/* 路径卡片（梅紫光晕 = 办理路径） */
+/* 路径卡片：白底描边，标题主色 */
 .path-index {
   display: grid;
   gap: var(--card-gap);
@@ -225,7 +272,7 @@
 }
 
 .path-index article:hover {
-  border-color: var(--border-strong);
+  border-color: var(--accent);
 }
 
 .path-index h3,
@@ -244,7 +291,7 @@
 .path-index h3 a,
 .explore-index h2 a,
 .change-list h3 a {
-  color: var(--foreground);
+  color: var(--accent);
   text-decoration: none;
 }
 
@@ -350,21 +397,22 @@
   min-height: 32px;
   padding: 0 var(--space-1);
   border: 1px solid var(--rule);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-xs);
   color: var(--foreground-secondary);
   font-size: 14px;
   line-height: 24px;
 }
 
 .entry-tags a {
-  border-color: var(--border-strong);
-  color: var(--foreground);
+  border-color: transparent;
+  background: var(--accent-soft);
+  color: var(--accent);
   text-decoration: none;
 }
 
 .entry-tags a:hover {
-  border-color: var(--foreground);
-  background: var(--surface-hover);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .entry-page article > section {
@@ -432,9 +480,9 @@
 
 /* 当前节：描边 + 提亮 + 加重，不只靠颜色 */
 .entry-toc a[aria-current="location"] {
-  border-color: var(--border-strong);
-  background: var(--surface-raised);
-  color: var(--foreground);
+  border-color: transparent;
+  background: var(--solid-bg);
+  color: var(--on-brand);
   font-weight: 500;
 }
 
@@ -442,7 +490,7 @@
   min-width: 24px;
   padding: 0 var(--space-1);
   border-radius: var(--radius-pill);
-  background: var(--surface-raised);
+  background: var(--surface-hover);
   color: var(--foreground-secondary);
   font-size: 12px;
   line-height: 20px;
@@ -482,7 +530,8 @@
 .step-number {
   display: inline-flex;
   align-items: center;
-  color: var(--muted);
+  color: var(--accent);
+  font-weight: 600;
   font-size: 14px;
   line-height: 24px;
   font-variant-numeric: tabular-nums;
@@ -537,11 +586,12 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* 常见坑（余烬光晕 = 需要注意） */
+/* 常见坑：需要注意，左侧一条橙色细线 */
 .pitfall-list {
   margin: 0;
   padding: var(--space-2) var(--space-3) var(--space-2) var(--space-6);
   border: 1px solid var(--rule);
+  border-left: 3px solid var(--warning);
   border-radius: var(--radius-lg);
   background: var(--surface);
 }
@@ -689,25 +739,12 @@
 }
 
 @media (min-width: 40rem) {
-  .home-hero {
-    padding-block: var(--space-8) var(--space-4);
+  .home-hero__inner {
+    padding-block: var(--space-8) calc(var(--space-8) * 2);
   }
 
-  .home-stats {
-    gap: var(--card-gap);
-  }
-
-  .stat-card {
-    padding: var(--space-3);
-  }
-
-  .stat-card__label .icon,
-  .stat-card__note {
-    display: flex;
-  }
-
-  .stat-card__note {
-    display: block;
+  .home-controls {
+    margin-top: calc(var(--space-8) * -1 - var(--space-2));
   }
 
   .category-index {
@@ -777,26 +814,31 @@
   }
 
   .site-header__top {
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     grid-template-areas: "brand nav toggle";
     gap: 0 var(--space-3);
+    min-height: 72px;
   }
 
+  .site-header__top > .site-header__actions {
+    justify-self: end;
+  }
+
+  /* 桌面端主导航：居中的一条细描边胶囊 */
   .site-header__nav {
-    justify-content: flex-end;
+    gap: 2px;
     margin-inline: 0;
-    padding: 0;
+    padding: 3px;
     overflow: visible;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-pill);
+    background: var(--surface-subtle);
     -webkit-mask-image: none;
     mask-image: none;
   }
 
-  .theme-toggle {
-    padding: 0 var(--space-2);
-  }
-
-  .theme-toggle__label {
-    display: inline;
+  .header-cta {
+    display: inline-flex;
   }
 
   .country-nav {
@@ -872,7 +914,8 @@
 
   /* 竖排目录的当前节：左侧 2px 指示线 + 提亮 */
   .entry-page article > .entry-toc a[aria-current="location"] {
-    background: var(--surface);
+    background: var(--accent-soft);
+    color: var(--accent);
   }
 
   .entry-page article > .entry-toc a[aria-current="location"]::before {
@@ -883,7 +926,7 @@
     left: calc(var(--space-2) * -1 - 1px);
     width: 2px;
     border-radius: 2px;
-    background: var(--foreground);
+    background: var(--accent);
   }
 
   .entry-page article > section {
@@ -931,9 +974,16 @@
 }
 
 /* ---------- 各国核心管控卡（首页、国别总览） ----------
- * 整卡可点进国别页；行内条目 / 港口链接浮在卡片链接之上。只有 attention 国家带 ember 角光。 */
+ * 整卡可点进国别页；行内条目 / 港口链接浮在卡片链接之上。需要留意的国家顶边一条橙线。
+ * 首页上整组卡片上移，压住深蓝首屏的底边，并带一层浅阴影。 */
 .home-controls {
-  padding-block: var(--space-3) var(--space-4);
+  position: relative;
+  margin-top: calc(var(--space-8) * -1);
+  padding-bottom: var(--space-2);
+}
+
+.home-controls .control-card {
+  box-shadow: var(--shadow-sm);
 }
 
 .control-cards {
@@ -955,12 +1005,15 @@
   border: 1px solid var(--rule);
   border-radius: var(--radius-lg);
   background: var(--surface);
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  transition: border-color 0.15s ease;
 }
 
 .control-card:hover {
-  border-color: var(--border-strong);
-  background: var(--surface-hover);
+  border-color: var(--accent);
+}
+
+.control-card.is-attention {
+  border-top: 3px solid var(--warning);
 }
 
 .control-card__head {
@@ -1004,9 +1057,9 @@
 .control-card__mode {
   margin-left: auto;
   padding: 0 var(--space-1);
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  color: var(--foreground-secondary);
+  border-radius: var(--radius-xs);
+  background: var(--accent-soft);
+  color: var(--accent);
   font-size: 12px;
   line-height: 22px;
   white-space: nowrap;
@@ -1104,11 +1157,7 @@
   }
 }
 
-@media (min-width: 80rem) {
-  .control-cards--scroll {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-}
+/* 六国：桌面两行三列 */
 
 .country-controls {
   margin-top: var(--space-3);
@@ -1134,7 +1183,7 @@
 }
 
 .port-index__item:hover {
-  border-color: var(--border-strong);
+  border-color: var(--accent);
 }
 
 .port-index__item h2 {
@@ -1199,6 +1248,7 @@
   margin-top: var(--space-3);
   padding: var(--space-3);
   border: 1px solid var(--rule);
+  border-left: 3px solid var(--accent);
   border-radius: var(--radius-lg);
   background: var(--surface);
 }
@@ -1284,8 +1334,8 @@
 }
 
 .port-page__list .icon {
-  margin-top: 4px;
-  color: var(--status-current);
+  margin-top: 6px;
+  color: var(--accent);
 }
 
 .port-page__list strong {
@@ -1322,4 +1372,19 @@
   color: var(--accent);
   font-size: 14px;
   line-height: 24px;
+}
+
+/* 港口总览页：外部港口与航运信息入口 */
+.page-heading > p.port-index__external {
+  margin-top: var(--space-1);
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 24px;
+}
+
+.port-index__external a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-inline: 4px;
 }
