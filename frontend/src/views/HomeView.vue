@@ -1,12 +1,14 @@
 <script setup lang="ts">
-// 首页：编辑型分带结构。深海蓝首屏（眉标、衬线标题、搜索、常用查询、三条核验原则）之后，
-// 白底与浅灰底通栏分带交替：各国核心管控（白）→ 分类目录（灰）→ 精选路径（白）→ 近 7 天变更（灰）→ 最新核验（白）。
+// 首页：工具优先。深海蓝首屏的主角是出运核查表单（选进口国、填品类、开始核查），
+// 首屏底边是证据条（来源记录数、条目数、国家数，链到来源页）。
+// 之后白 / 灰分带交替：各国核心管控（白）→ 查条文（灰）→ 分类目录（白）→ 精选路径（灰）→ 近 7 天变更（白）→ 最新核验（灰）。
 import { api } from "@/api/client";
 import AsyncState from "@/components/AsyncState.vue";
 import RegisterTable from "@/components/RegisterTable.vue";
 import SearchBox from "@/components/SearchBox.vue";
 import { CHANGE_TYPE_LABELS } from "@/composables/review";
-import { computed } from "vue";
+import { computed, reactive } from "vue";
+import { useRouter } from "vue-router";
 import { useAsyncData } from "@/composables/useAsyncData";
 import AppIcon from "@/components/AppIcon.vue";
 import CountryControlCards from "@/components/CountryControlCards.vue";
@@ -29,8 +31,22 @@ const { data: ports } = useAsyncData((signal) => api.ports(signal));
 // 变更记录与“最新核验条目”多半是同一批条目，首页只放最近 3 条，其余去更新日志看
 const RECENT_LIMIT = 3;
 
-// 首屏底部的三条核验原则（与关于页、来源规则口径一致）
-const PRINCIPLES = ["一手官方来源引用", "定期复核与状态标注", "覆盖非洲重点建材准入市场"];
+// 首屏证据条：真实统计（来源记录、公开条目、覆盖国家），读取失败时只显示文字说明
+const { data: stats } = useAsyncData((signal) => api.stats(signal));
+
+// 首屏核查表单：只收进口国与品类，其余条件（港口、阶段、HS、证书）到核查页再补
+const router = useRouter();
+const PRODUCT_SUGGESTIONS = ["瓷砖", "卫浴洁具", "钢材", "铝型材", "玻璃", "水泥"];
+const checkForm = reactive({ to: "", product: "" });
+
+function startCheck(event: Event): void {
+  event.preventDefault();
+  const query: Record<string, string> = {};
+  if (checkForm.to) query.to = checkForm.to;
+  const product = checkForm.product.trim();
+  if (product) query.product = product;
+  void router.push({ path: "/check/", query });
+}
 
 // 首屏背景的细线波纹：纯色 1px 线条斜向掠过（不用渐变），只做装饰
 const HERO_LINES = Array.from({ length: 16 }, (_, i) => ({
@@ -63,61 +79,137 @@ const moreChanges = computed(() =>
           :class="`home-hero__line home-hero__line--${line.tone}`"
         />
       </svg>
-      <div class="home-hero__inner">
-        <p class="home-hero__eyebrow">
-          以官方来源为依据的决策参考
-        </p>
-        <h1 id="home-title">
-          <span>查清非洲建材的</span><span>准入、清关与港口要求</span>
-        </h1>
-        <p class="home-hero__intro">
-          每项结论都附官方原文出处、适用范围和核验日期，按国家和办理顺序整理。
-        </p>
-        <SearchBox />
-        <nav
-          class="home-hero__quick"
-          aria-label="常用查询"
+      <div class="home-hero__inner home-hero__layout">
+        <div class="home-hero__copy">
+          <p class="home-hero__eyebrow">
+            跨境合规核查工具 · 首个品类：非洲建材
+          </p>
+          <h1 id="home-title">
+            <span>查一票货</span><span>能不能装船</span>
+          </h1>
+          <p class="home-hero__intro">
+            选进口国、填品类，按官方原文逐项核对认证、清关和港口要求，当场给出结论、待办清单和每一条依据。
+          </p>
+          <ul class="home-hero__steps">
+            <li><span aria-hidden="true">01</span>填两项条件</li>
+            <li><span aria-hidden="true">02</span>看结论与待办</li>
+            <li><span aria-hidden="true">03</span>复制清单发给货代</li>
+          </ul>
+        </div>
+
+        <form
+          class="home-check"
+          aria-labelledby="home-check-title"
+          data-home-check-form
+          @submit="startCheck"
         >
-          <RouterLink
-            class="home-hero__check"
-            to="/check/"
+          <div class="home-check__head">
+            <h2 id="home-check-title">
+              出运核查
+            </h2>
+            <span class="home-check__tag">规则核查 · 不上传输入</span>
+          </div>
+          <div class="form-field">
+            <label for="home-check-to">进口国</label>
+            <select
+              id="home-check-to"
+              v-model="checkForm.to"
+              data-home-check-field="to"
+            >
+              <option value="">
+                还没确定
+              </option>
+              <option
+                v-for="c in controls ?? []"
+                :key="c.code"
+                :value="c.code"
+              >
+                {{ c.name }}
+              </option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="home-check-product">品类 / 产品</label>
+            <input
+              id="home-check-product"
+              v-model="checkForm.product"
+              list="home-check-products"
+              maxlength="60"
+              placeholder="如：瓷砖 600×600"
+              autocomplete="off"
+              data-home-check-field="product"
+            >
+            <datalist id="home-check-products">
+              <option
+                v-for="item in PRODUCT_SUGGESTIONS"
+                :key="item"
+                :value="item"
+              />
+            </datalist>
+          </div>
+          <button
+            class="home-check__submit"
+            type="submit"
             data-home-check
           >
             <AppIcon
               name="list-checks"
               :size="20"
             />
-            查一票货能否装船
-          </RouterLink>
-          <RouterLink
-            class="home-hero__example"
-            :to="{ path: '/check/', query: EXAMPLE_QUERY }"
-            data-home-check-example
-          >
-            示例：瓷砖 → 乌干达
-          </RouterLink>
-          <RouterLink
-            v-for="link in QUICK_LINKS"
-            :key="link.to"
-            :to="link.to"
-          >
-            {{ link.label }}
-          </RouterLink>
-        </nav>
+            开始核查
+          </button>
+          <div class="home-check__more">
+            <RouterLink
+              :to="{ path: '/check/', query: EXAMPLE_QUERY }"
+              data-home-check-example
+            >
+              看示例：瓷砖 → 乌干达
+            </RouterLink>
+            <RouterLink to="/check/">
+              更多条件（港口、HS、证书）
+            </RouterLink>
+          </div>
+        </form>
       </div>
-      <div class="home-hero__principles">
-        <ul class="home-hero__principles-list">
-          <li
-            v-for="(item, index) in PRINCIPLES"
-            :key="item"
+
+      <div
+        class="home-hero__evidence"
+        data-home-evidence
+      >
+        <div class="home-hero__evidence-inner">
+          <dl
+            v-if="stats"
+            class="home-hero__evidence-facts"
           >
-            <span
-              class="home-hero__principle-no"
-              aria-hidden="true"
-            >{{ String(index + 1).padStart(2, "0") }}</span>
-            {{ item }}
-          </li>
-        </ul>
+            <div>
+              <dt>官方来源记录</dt>
+              <dd data-home-source-count>
+                {{ stats.source_count }}
+              </dd>
+            </div>
+            <div>
+              <dt>核查条目</dt>
+              <dd>{{ stats.public_entry_count }}</dd>
+            </div>
+            <div v-if="controls && controls.length > 0">
+              <dt>覆盖进口国</dt>
+              <dd>{{ controls.length }}</dd>
+            </div>
+          </dl>
+          <p class="home-hero__evidence-text">
+            每个结论都回到官方原文：逐条附原文引用和核验日期，来源没写的不推断。
+          </p>
+          <RouterLink
+            class="home-hero__evidence-link"
+            to="/sources/"
+          >
+            查看全部来源
+            <AppIcon
+              name="arrow-right"
+              :size="16"
+            />
+          </RouterLink>
+        </div>
       </div>
     </section>
 
@@ -132,7 +224,7 @@ const moreChanges = computed(() =>
             各国核心管控
           </h2>
           <p class="section-heading__note">
-            六国速览
+            核查用到的规则底稿
           </p>
         </div>
         <CountryControlCards
@@ -143,6 +235,38 @@ const moreChanges = computed(() =>
       </div>
     </section>
 
+    <section
+      class="home-band home-band--subtle home-search"
+      aria-labelledby="search-title"
+    >
+      <div class="page-shell">
+        <div class="section-heading">
+          <h2 id="search-title">
+            只想查某条规定
+          </h2>
+          <p class="section-heading__note">
+            检索条文与来源
+          </p>
+        </div>
+        <SearchBox />
+        <nav
+          class="home-search__quick"
+          aria-label="常用查询"
+        >
+          <RouterLink
+            v-for="link in QUICK_LINKS"
+            :key="link.to"
+            :to="link.to"
+          >
+            {{ link.label }}
+          </RouterLink>
+          <RouterLink to="/tools/fx/">
+            换汇比较（人民币→港币）
+          </RouterLink>
+        </nav>
+      </div>
+    </section>
+
     <AsyncState
       :status="status"
       :error="error"
@@ -150,7 +274,7 @@ const moreChanges = computed(() =>
     >
       <template v-if="data">
         <section
-          class="home-band home-band--subtle home-section"
+          class="home-band home-section"
           aria-labelledby="category-title"
         >
           <div class="page-shell">
@@ -180,7 +304,7 @@ const moreChanges = computed(() =>
         </section>
 
         <section
-          class="home-band home-section"
+          class="home-band home-band--subtle home-section"
           data-home-paths
           aria-labelledby="path-title"
         >
@@ -214,7 +338,7 @@ const moreChanges = computed(() =>
         </section>
 
         <section
-          class="home-band home-band--subtle home-band--ruled home-section"
+          class="home-band home-band--ruled home-section"
           data-home-changes
           aria-labelledby="changes-title"
         >
@@ -273,7 +397,7 @@ const moreChanges = computed(() =>
         </section>
 
         <section
-          class="home-band home-section"
+          class="home-band home-band--subtle home-section"
           aria-labelledby="latest-title"
         >
           <div class="page-shell">

@@ -29,7 +29,7 @@ function submit(event: Event): void {
     role="search"
     @submit="submit"
   >
-    <label for="site-search">搜索知识库</label>
+    <label for="site-search">搜索条文与来源</label>
     <div class="search-box__controls">
       <input
         id="site-search"

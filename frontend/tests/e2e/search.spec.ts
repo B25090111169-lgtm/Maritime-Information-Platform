@@ -8,7 +8,7 @@ test("空关键词只显示输入提示，不列出结果", async ({ page }) => 
 
 test("首页搜索框跳转到 /search/?q= 并展示匹配数量与高亮", async ({ page }) => {
   await page.goto("/");
-  await page.getByLabel("搜索知识库").fill("PVoC");
+  await page.getByLabel("搜索条文与来源").fill("PVoC");
   await page.getByRole("button", { name: "搜索" }).click();
   await expect(page).toHaveURL(/\/search\/\?q=PVoC$/);
   await expect(page.locator(".result-count")).toContainText("相关的公开内容");

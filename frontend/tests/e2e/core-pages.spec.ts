@@ -1,8 +1,11 @@
 import { expect, test } from "@playwright/test";
 
-test("首页展示分类、精选路径、近 7 天变更与最新核验条目", async ({ page }) => {
+test("首页首屏以核查为主角，下方展示证据、分类、精选路径、近 7 天变更与最新核验条目", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1, name: /查清非洲建材的\s*准入、清关与港口要求/ })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: /查一票货\s*能不能装船/ })).toBeVisible();
+  await expect(page.locator("[data-home-check-form]")).toBeVisible();
+  await expect(page.locator("[data-home-source-count]")).toHaveText("62");
+  await expect(page.locator("[data-home-evidence] a[href$='/sources/']")).toBeVisible();
   await expect(page.locator(".category-index li")).toHaveCount(12);
   await expect(page.locator("[data-home-paths] article")).toHaveCount(3);
   await expect(page.locator("[data-home-changes]")).toContainText("不是对政策的实时监测");
@@ -211,4 +214,20 @@ test("南非德班港页面列出单据与办理顺序", async ({ page }) => {
   await page.goto("/port/durban/");
   await expect(page.getByRole("heading", { level: 1, name: "德班港" })).toBeVisible();
   await expect(page.locator('[data-port-section="steps"] li')).toHaveCount(4);
+});
+
+test("首页核查表单：选进口国、填品类后带条件进入核查页", async ({ page }) => {
+  await page.goto("/");
+  await page.selectOption('[data-home-check-field="to"]', "KE");
+  await page.locator('[data-home-check-field="product"]').fill("瓷砖");
+  await page.locator("[data-home-check]").click();
+  await expect(page).toHaveURL(/\/check\/\?to=KE&product=/);
+  await expect(page.locator("[data-check-verdict]")).toBeVisible();
+});
+
+test("更新日志署名为流程说明，不写具体 AI 产品名", async ({ page }) => {
+  await page.goto("/changelog/");
+  await expect(page.locator("[data-changelog-process]")).toContainText("AI 起草，维护者对照官方原文核验");
+  await expect(page.locator(".changelog-list")).not.toContainText("Kimi");
+  await expect(page.locator(".changelog-list")).not.toContainText("Claude");
 });
