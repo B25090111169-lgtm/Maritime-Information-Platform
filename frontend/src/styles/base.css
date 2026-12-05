@@ -285,6 +285,7 @@ time {
 .site-header__nav a {
   position: relative;
   display: inline-flex;
+  gap: 4px;
   min-height: 40px;
   align-items: center;
   padding-inline: var(--space-2);
@@ -303,6 +304,10 @@ time {
 
 .site-header__nav a:hover {
   background: var(--surface-hover);
+}
+
+.site-header__nav a[target="_blank"] .icon {
+  color: var(--muted);
 }
 
 /* 选中态：主色填充 + 白字 + 加粗，不只靠颜色 */

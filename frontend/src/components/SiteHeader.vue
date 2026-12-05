@@ -11,7 +11,11 @@ const route = useRoute();
 // 进入任一国别 / 路径页时，主导航对应的大类也保持高亮
 const inCountry = computed(() => route.path.startsWith("/country/"));
 const inPath = computed(() => route.path.startsWith("/p/"));
-const inPort = computed(() => route.path.startsWith("/port/"));
+// 港口与航运信息直接跳到外部站点（新窗口）；站内港口详情页仍可从国别卡片进入
+const EXTERNAL = {
+  ports: "https://www.trackipi.com/zh/ports/list/global/",
+  shipping: "https://www.hifleet.com/",
+} as const;
 // 首页首屏已有常用查询和各国管控卡，不再重复显示快捷入口条
 const isHome = computed(() => route.path === "/");
 
@@ -97,17 +101,37 @@ onMounted(async () => {
         >
           国别内容
         </RouterLink>
-        <RouterLink
-          to="/port/"
-          :class="{ 'is-section-active': inPort }"
+        <a
+          :href="EXTERNAL.ports"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-external-nav="ports"
         >
           港口
-        </RouterLink>
+          <AppIcon
+            name="external-link"
+            :size="16"
+          />
+          <span class="visually-hidden">（在新窗口打开 TrackiPi 全球港口列表）</span>
+        </a>
+        <a
+          :href="EXTERNAL.shipping"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-external-nav="shipping"
+        >
+          航运信息
+          <AppIcon
+            name="external-link"
+            :size="16"
+          />
+          <span class="visually-hidden">（在新窗口打开 HiFleet 船舶与航线信息）</span>
+        </a>
         <RouterLink
           to="/p/"
           :class="{ 'is-section-active': inPath }"
         >
-          路径
+          办理路径
         </RouterLink>
         <RouterLink to="/providers/">
           服务商

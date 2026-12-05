@@ -29,12 +29,12 @@ from .conftest import SEED
 
 BASELINE = {
     "categories": 12,
-    "entries": 6,
-    "countries": 5,
+    "entries": 8,
+    "countries": 6,
     "paths": 3,
     "providers": 3,
-    "changelogs": 6,
-    "sources": 45,
+    "changelogs": 8,
+    "sources": 62,
 }
 
 
@@ -62,7 +62,7 @@ def test_dry_run_writes_nothing(engine) -> None:
     with session_scope() as session:
         report = import_content(session, SEED, dry_run=True)
         session.rollback()
-    assert report.entries == 6 and report.sources == 45
+    assert report.entries == 8 and report.sources == 62
     with session_scope() as session:
         assert session.scalar(select(func.count()).select_from(Entry)) == 0
 
@@ -109,7 +109,7 @@ def test_cost_kind_classification(engine, seeded) -> None:
         }
     assert kinds["nigeria-soncap-building-materials"] == "paid"
     assert kinds["uganda-pvoc-building-materials"] == "paid"
-    assert [slug for slug, kind in kinds.items() if kind == "unknown"].__len__() == 4
+    assert [slug for slug, kind in kinds.items() if kind == "unknown"].__len__() == 6
     assert "free" not in kinds.values()
 
 
@@ -274,4 +274,4 @@ def test_changelog_import_key_distinguishes_same_day_changes(engine, seeded, tmp
     with session_scope() as session:
         import_content(session, source)
     with session_scope() as session:
-        assert session.scalar(select(func.count()).select_from(Changelog)) == 7
+        assert session.scalar(select(func.count()).select_from(Changelog)) == 9

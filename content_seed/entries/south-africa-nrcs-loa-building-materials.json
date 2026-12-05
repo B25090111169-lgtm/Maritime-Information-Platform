@@ -1,0 +1,131 @@
+{
+  "slug": "south-africa-nrcs-loa-building-materials",
+  "title": "南非建材 NRCS 强制规范与 LoA",
+  "categoryId": "product-certification",
+  "countries": [
+    "ZA"
+  ],
+  "industries": [
+    "建材",
+    "建筑与工程"
+  ],
+  "audience": [
+    "出口商",
+    "进口商",
+    "制造商"
+  ],
+  "summary": "属于 NRCS 强制规范（VC）范围的产品，制造商或进口商须在进口和销售前取得 NRCS 签发的 LoA；申请需登记并提交认可实验室的检测报告。屋面与墙面压型钢板拟纳入 VC 9116，2026-10-30 起征求意见。",
+  "bodyMd": "## 先看产品是否落入强制规范\n\n南非国家强制规范监管局（NRCS）制定并执行强制规范（Compulsory Specifications，编号以 VC 开头）。SABS 约 5000 项标准中只有 53 项是强制的；不在强制规范范围内的建材，SABS 认证属自愿。安全玻璃是 NRCS 已列明的受管产品之一。\n\n## LoA：进口和销售前的批准文件\n\n受强制规范约束的产品，制造商和进口商都须在进口和销售前取得 LoA（Letter of Authority）。办理通常包括登记制造商或进口商、在认可实验室检测，再由 NRCS 审核签发。美国商务部指出 LoA 审批常有积压，应预留时间。\n\n## 拟纳入：压型金属屋面与墙面板（VC 9116）\n\n2026 年 10 月 30 日，南非贸工竞争部在政府公报（第 55638 号，公告 8108）发布《压型金属覆面材料强制规范（草案）VC 9116》，覆盖瓦楞板、箱型肋板和暗扣式屋面墙面板，征求意见期两个月。草案要求：每一型号在进口、销售或供货前申请批准；申请人须是南非境内依法设立的实体；检测报告须由认可实验室出具且不超过 12 个月；LoA 有效期五年；产品标注“NRCS Approval”及 LoA 编号。草案尚未生效，正式实施日期以最终公告为准。\n\n## 标签\n\n进口产品若缺少应有的标准或规范标识，由进口商承担责任；工业品的标签与标识应使用英文。",
+  "scope": "适用于拟进口南非、且属于 NRCS 强制规范范围的建材（如安全玻璃）；压型金属屋面墙面板在 VC 9116 正式公告后适用。不在强制规范内的产品不需要 LoA，但仍须满足清关和标签要求。",
+  "steps": [
+    {
+      "order": 1,
+      "title": "确认是否属于强制规范",
+      "detail": "按产品和 HS 编码对照 NRCS 当期强制规范清单；关注 VC 9116 等草案的最终公告。"
+    },
+    {
+      "order": 2,
+      "title": "由南非境内实体登记申请",
+      "detail": "LoA 申请人须是南非依法设立的实体，通常由当地进口商或代表办理登记。"
+    },
+    {
+      "order": 3,
+      "title": "在认可实验室完成检测",
+      "detail": "按对应强制规范检测；VC 9116 草案要求报告不超过 12 个月。"
+    },
+    {
+      "order": 4,
+      "title": "进口前取得 LoA",
+      "detail": "LoA 签发后再安排进口和销售；按规范要求在产品上标注批准信息。"
+    }
+  ],
+  "cost": null,
+  "duration": null,
+  "pitfalls": [
+    "受管产品未取得 LoA 就进口或销售，不能以 SABS 自愿认证替代。",
+    "LoA 审批常有积压，应在下单发运前留出充足时间。",
+    "VC 9116 目前是草案，生效日期和过渡安排以最终公告为准，不要提前按草案条款对外承诺。",
+    "本条未采用缺乏官方依据的固定费用或审批周期。"
+  ],
+  "effectiveFrom": null,
+  "lastVerified": "2026-12-05",
+  "reviewCycleDays": 90,
+  "status": "published",
+  "sources": [
+    {
+      "entryId": "south-africa-nrcs-loa-building-materials",
+      "publisher": "TÜV Rheinland",
+      "title": "South Africa - NRCS LoA (Letter of Authority)",
+      "url": "https://www.tuv.com/market-access-services/en/certification-filter/south-africa-nrcs-loa-%28letter-of-authority%29.html",
+      "publishedAt": null,
+      "quote": "develops and administers compulsory specifications that products need to comply with"
+    },
+    {
+      "entryId": "south-africa-nrcs-loa-building-materials",
+      "publisher": "TÜV Rheinland",
+      "title": "South Africa - NRCS LoA (Letter of Authority)",
+      "url": "https://www.tuv.com/market-access-services/en/certification-filter/south-africa-nrcs-loa-%28letter-of-authority%29.html",
+      "publishedAt": null,
+      "quote": "required by all manufacturers and importers of commodities that fall under the scope of compulsory specifications (VCs)"
+    },
+    {
+      "entryId": "south-africa-nrcs-loa-building-materials",
+      "publisher": "TÜV Rheinland",
+      "title": "South Africa - NRCS LoA (Letter of Authority)",
+      "url": "https://www.tuv.com/market-access-services/en/certification-filter/south-africa-nrcs-loa-%28letter-of-authority%29.html",
+      "publishedAt": null,
+      "quote": "involves a registration of the manufacturer or importer, testing by an accredited laboratory"
+    },
+    {
+      "entryId": "south-africa-nrcs-loa-building-materials",
+      "publisher": "Department of Trade, Industry and Competition",
+      "title": "Proposed compulsory specification for profiled metal cladding materials (VC 9116), Notice 8108, Government Gazette 55638",
+      "url": "https://www.gov.za/sites/default/files/gcis_document/202610/55638gon8108.pdf",
+      "publishedAt": "2026-10-30",
+      "quote": "THE PROPOSED COMPULSORY SPECIFICATION FOR PROFILED METAL CLADDING MATERIALS (INCLUDING CORRUGATED IRON, BOX RIB AND CONCEALED FIX PROFILES)- VC 9116"
+    },
+    {
+      "entryId": "south-africa-nrcs-loa-building-materials",
+      "publisher": "Department of Trade, Industry and Competition",
+      "title": "Proposed compulsory specification for profiled metal cladding materials (VC 9116), Notice 8108, Government Gazette 55638",
+      "url": "https://www.gov.za/sites/default/files/gcis_document/202610/55638gon8108.pdf",
+      "publishedAt": "2026-10-30",
+      "quote": "must apply for approval for every type of profiled metal cladding sheet before it is imported, sold, or supplied to the market."
+    },
+    {
+      "entryId": "south-africa-nrcs-loa-building-materials",
+      "publisher": "Department of Trade, Industry and Competition",
+      "title": "Proposed compulsory specification for profiled metal cladding materials (VC 9116), Notice 8108, Government Gazette 55638",
+      "url": "https://www.gov.za/sites/default/files/gcis_document/202610/55638gon8108.pdf",
+      "publishedAt": "2026-10-30",
+      "quote": "The applicant must be an established legal entity within the Republic of South Africa."
+    },
+    {
+      "entryId": "south-africa-nrcs-loa-building-materials",
+      "publisher": "U.S. International Trade Administration",
+      "title": "South Africa - Standards for Trade",
+      "url": "https://www.trade.gov/country-commercial-guides/south-africa-standards-trade",
+      "publishedAt": "2026-06-30",
+      "quote": "There are voluntary and compulsory standards. Only 53 of SABS's approximately 5,000 standards are mandatory."
+    },
+    {
+      "entryId": "south-africa-nrcs-loa-building-materials",
+      "publisher": "U.S. International Trade Administration",
+      "title": "South Africa - Standards for Trade",
+      "url": "https://www.trade.gov/country-commercial-guides/south-africa-standards-trade",
+      "publishedAt": "2026-06-30",
+      "quote": "have experienced slow processing of applications for Letters of Authority (LoAs)"
+    },
+    {
+      "entryId": "south-africa-nrcs-loa-building-materials",
+      "publisher": "U.S. International Trade Administration",
+      "title": "South Africa - Labeling/Marking Requirements",
+      "url": "https://www.trade.gov/country-commercial-guides/south-africa-labelingmarking-requirements",
+      "publishedAt": "2026-06-30",
+      "quote": "If an imported product does not bear a quality or standards specification marking, the importer will be liable"
+    }
+  ],
+  "relatedIds": [
+    "south-africa-customs-clearance"
+  ]
+}

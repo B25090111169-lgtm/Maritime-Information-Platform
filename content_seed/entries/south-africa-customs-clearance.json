@@ -1,0 +1,121 @@
+{
+  "slug": "south-africa-customs-clearance",
+  "title": "南非进口清关申报流程",
+  "categoryId": "customs-clearance",
+  "countries": [
+    "ZA"
+  ],
+  "industries": [
+    "建材",
+    "一般货物进口"
+  ],
+  "audience": [
+    "进口商",
+    "清关代理"
+  ],
+  "summary": "进口商须先在 SARS 海关登记取得进口商代码，用单一行政单据（SAD）申报；海运需提单、商业发票、装箱单和保险单，限制类货物须在装运前取得 ITAC 进口许可。",
+  "bodyMd": "## 先登记进口商代码\n\n南非税务局（SARS）负责海关监管。所有进口商须在 SARS 海关登记并取得进口商代码，需填写 DA 185 海关登记申请表（进口商另附 DA 185.4A1），并提供营业地址证明和申请人身份证件的核证副本。\n\n## 用 SAD 申报\n\nSARS 使用单一行政单据（SAD）办理清关申报。南非海关维护约 9 万个税则编码，申报前应准确归类。\n\n## 海运常见单据\n\n- 提单：一份可转让正本加两份不可转让副本\n- 商业发票：一份正本加四份副本；不接受零价值发票\n- 装箱单：三份\n- 保险单：海运需一份\n- 原产地声明 DA59：申请低于普通税率的优惠税率时使用\n\n## 限制类货物的进口许可\n\n限制类货物须持进口许可，且须在装运日前取得，由贸工竞争部下属国际贸易管理委员会（ITAC）签发。建材本身是否需要许可，应按 HS 编码向 ITAC 核实。",
+  "scope": "适用于经海运进口南非的一般货物与建材。受 NRCS 强制规范约束的建材另须取得 LoA，见相关条目。",
+  "steps": [
+    {
+      "order": 1,
+      "title": "在 SARS 登记进口商代码",
+      "detail": "提交 DA 185 与 DA 185.4A1，附营业地址证明和身份证件核证副本。"
+    },
+    {
+      "order": 2,
+      "title": "核实归类与许可",
+      "detail": "确定 HS 编码；属于限制类货物的，在装运前取得 ITAC 进口许可。"
+    },
+    {
+      "order": 3,
+      "title": "备齐单据",
+      "detail": "提单、商业发票、装箱单、保险单；申请优惠税率时附 DA59。"
+    },
+    {
+      "order": 4,
+      "title": "以 SAD 申报并配合查验",
+      "detail": "通过 SAD 申报、缴纳税费，配合海关查验后放行提货。"
+    }
+  ],
+  "cost": null,
+  "duration": null,
+  "pitfalls": [
+    "未取得进口商代码不能办理进口申报。",
+    "零价值发票不被南非海关接受，样品和赠品也要按价值开票。",
+    "限制类货物的 ITAC 许可须在装运日前取得，事后补办不被接受。"
+  ],
+  "effectiveFrom": null,
+  "lastVerified": "2026-12-05",
+  "reviewCycleDays": 90,
+  "status": "published",
+  "sources": [
+    {
+      "entryId": "south-africa-customs-clearance",
+      "publisher": "U.S. International Trade Administration",
+      "title": "South Africa - Customs Regulations",
+      "url": "https://www.trade.gov/country-commercial-guides/south-africa-customs-regulations",
+      "publishedAt": "2026-06-30",
+      "quote": "All importers must register with SARS Customs to obtain an importer's code"
+    },
+    {
+      "entryId": "south-africa-customs-clearance",
+      "publisher": "U.S. International Trade Administration",
+      "title": "South Africa - Customs Regulations",
+      "url": "https://www.trade.gov/country-commercial-guides/south-africa-customs-regulations",
+      "publishedAt": "2026-06-30",
+      "quote": "To register, businesses must complete specific forms such as the DA 185 application for customs registration"
+    },
+    {
+      "entryId": "south-africa-customs-clearance",
+      "publisher": "U.S. International Trade Administration",
+      "title": "South Africa - Customs Regulations",
+      "url": "https://www.trade.gov/country-commercial-guides/south-africa-customs-regulations",
+      "publishedAt": "2026-06-30",
+      "quote": "maintaining and enforcing approximately 90,000 product tariff codes, applicable to all imports."
+    },
+    {
+      "entryId": "south-africa-customs-clearance",
+      "publisher": "U.S. International Trade Administration",
+      "title": "South Africa - Import Requirements and Documentation",
+      "url": "https://www.trade.gov/country-commercial-guides/south-africa-import-requirements-and-documentation",
+      "publishedAt": "2026-06-30",
+      "quote": "SARS uses a Single Administrative Document (SAD) to facilitate the customs clearance of goods"
+    },
+    {
+      "entryId": "south-africa-customs-clearance",
+      "publisher": "U.S. International Trade Administration",
+      "title": "South Africa - Import Requirements and Documentation",
+      "url": "https://www.trade.gov/country-commercial-guides/south-africa-import-requirements-and-documentation",
+      "publishedAt": "2026-06-30",
+      "quote": "For customs purposes in South Africa, one negotiable and two non-negotiable copies of the Bill of Lading are required."
+    },
+    {
+      "entryId": "south-africa-customs-clearance",
+      "publisher": "U.S. International Trade Administration",
+      "title": "South Africa - Import Requirements and Documentation",
+      "url": "https://www.trade.gov/country-commercial-guides/south-africa-import-requirements-and-documentation",
+      "publishedAt": "2026-06-30",
+      "quote": "Four copies and one original Commercial Invoice are required."
+    },
+    {
+      "entryId": "south-africa-customs-clearance",
+      "publisher": "U.S. International Trade Administration",
+      "title": "South Africa - Import Requirements and Documentation",
+      "url": "https://www.trade.gov/country-commercial-guides/south-africa-import-requirements-and-documentation",
+      "publishedAt": "2026-06-30",
+      "quote": "Zero-value invoices are not accepted by South African customs authorities"
+    },
+    {
+      "entryId": "south-africa-customs-clearance",
+      "publisher": "U.S. International Trade Administration",
+      "title": "South Africa - Import Requirements and Documentation",
+      "url": "https://www.trade.gov/country-commercial-guides/south-africa-import-requirements-and-documentation",
+      "publishedAt": "2026-06-30",
+      "quote": "Import licenses are required for restricted items. Importers must possess an import permit prior to the date of shipment."
+    }
+  ],
+  "relatedIds": [
+    "south-africa-nrcs-loa-building-materials"
+  ]
+}

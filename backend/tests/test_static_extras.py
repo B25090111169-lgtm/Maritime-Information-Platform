@@ -31,7 +31,7 @@ def _cards() -> list[dict]:
 def test_seed_extras_validate_and_link_back() -> None:
     extras = build_extras(SEED, _cards())
     codes = [c["code"] for c in extras["controls"]]
-    assert codes == ["NG", "GH", "KE", "TZ", "UG"]
+    assert codes == ["NG", "GH", "KE", "TZ", "UG", "ZA"]
     for card in extras["controls"]:
         assert card["entry_count"] >= 1
         assert card["last_verified"]
@@ -42,6 +42,7 @@ def test_seed_extras_validate_and_link_back() -> None:
         "tema",
         "mombasa",
         "dar-es-salaam",
+        "durban",
     ]
     for page in extras["port_pages"].values():
         assert page["sources"] and page["related_entries"]

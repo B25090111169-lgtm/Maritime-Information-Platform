@@ -35,35 +35,35 @@ def test_home_carries_every_dynamic_block(seeded_client: TestClient) -> None:
     assert len(data["recent_changes"]) == 6
     assert len(data["latest_entries"]) == 5
     assert [entry["slug"] for entry in data["latest_entries"]] == [
+        "south-africa-customs-clearance",
+        "south-africa-nrcs-loa-building-materials",
         "ghana-building-materials-conformity",
         "kenya-customs-clearance",
         "kenya-pvoc-building-materials",
-        "nigeria-soncap-building-materials",
-        "tanzania-pvoc-building-materials",
     ]
 
 
 def test_catalog_shape(seeded_client: TestClient) -> None:
     data = _data(seeded_client.get("/api/v1/catalog"))
-    assert len(data["countries"]) == 5
+    assert len(data["countries"]) == 6
     assert data["countries"][0] == {"code": "GH", "name": "加纳"}
     assert set(data["categories"][0]) == {"id", "slug", "name", "parent_id", "order"}
 
 
 def test_entries_pagination_and_sort(seeded_client: TestClient) -> None:
     data = _data(seeded_client.get("/api/v1/entries", params={"page_size": 2}))
-    assert data["total"] == 6 and data["page"] == 1 and data["page_size"] == 2
+    assert data["total"] == 8 and data["page"] == 1 and data["page_size"] == 2
     assert len(data["items"]) == 2
     far = _data(seeded_client.get("/api/v1/entries", params={"page": 9, "page_size": 2}))
-    assert far["items"] == [] and far["total"] == 6
+    assert far["items"] == [] and far["total"] == 8
 
 
 def test_entries_facets_scoped_to_category(seeded_client: TestClient) -> None:
     data = _data(
         seeded_client.get("/api/v1/entries", params={"category": "product-certification"})
     )
-    assert data["total"] == 4
-    assert data["facets"]["countries"] == ["KE", "NG", "TZ", "UG"]
+    assert data["total"] == 5
+    assert data["facets"]["countries"] == ["KE", "NG", "TZ", "UG", "ZA"]
     assert all(isinstance(value, str) for value in data["facets"]["industries"])
 
 
@@ -168,7 +168,7 @@ def test_providers_with_facets_and_and_filter(seeded_client: TestClient) -> None
 
 def test_sources_pagination_keeps_same_url_records(seeded_client: TestClient) -> None:
     data = _data(seeded_client.get("/api/v1/sources", params={"page_size": 100}))
-    assert data["total"] == 45 and len(data["items"]) == 45
+    assert data["total"] == 62 and len(data["items"]) == 62
     urls = [item["url"] for item in data["items"]]
     assert len(urls) > len(set(urls))
     assert all(item["entry_title"] for item in data["items"])
@@ -183,7 +183,7 @@ def test_sources_pagination_keeps_same_url_records(seeded_client: TestClient) ->
 
 def test_changelogs_are_date_descending(seeded_client: TestClient) -> None:
     data = _data(seeded_client.get("/api/v1/changelogs"))
-    assert data["total"] == 6
+    assert data["total"] == 8
     dates = [item["date"] for item in data["items"]]
     assert dates == sorted(dates, reverse=True)
     assert data["items"][0]["before"] is None
@@ -192,9 +192,9 @@ def test_changelogs_are_date_descending(seeded_client: TestClient) -> None:
 
 def test_stats_counts_only_public_records(seeded_client: TestClient) -> None:
     assert _data(seeded_client.get("/api/v1/stats")) == {
-        "public_entry_count": 6,
-        "source_count": 45,
-        "changelog_count": 6,
+        "public_entry_count": 8,
+        "source_count": 62,
+        "changelog_count": 8,
     }
 
 
@@ -240,7 +240,7 @@ def test_draft_never_leaks_and_expired_is_marked(with_fixtures, client: TestClie
     slugs = [item["slug"] for item in listed["items"]]
     assert "test-only-draft-entry" not in slugs
     assert "test-only-expired-entry" in slugs
-    assert listed["total"] == 8
+    assert listed["total"] == 10
 
     assert client.get("/api/v1/entries/test-only-draft-entry").status_code == 404
     expired = _data(client.get("/api/v1/entries/test-only-expired-entry"))
@@ -248,7 +248,7 @@ def test_draft_never_leaks_and_expired_is_marked(with_fixtures, client: TestClie
 
     searched = _data(client.get("/api/v1/search", params={"q": "合成测试夹具"}))
     assert all(hit["entry"]["slug"] != "test-only-draft-entry" for hit in searched["items"])
-    assert _data(client.get("/api/v1/stats"))["public_entry_count"] == 8
+    assert _data(client.get("/api/v1/stats"))["public_entry_count"] == 10
 
 
 def test_due_today_counts_as_due_not_expired(with_fixtures, app, client: TestClient) -> None:
@@ -295,8 +295,8 @@ def test_security_and_cache_headers_on_api_responses(seeded_client: TestClient) 
 def test_entries_sql_pagination_and_providers_facets(seeded_client: TestClient) -> None:
     page1 = _data(seeded_client.get("/api/v1/entries", params={"page": 1, "page_size": 2}))
     page2 = _data(seeded_client.get("/api/v1/entries", params={"page": 2, "page_size": 2}))
-    assert page1["total"] == 6 and len(page1["items"]) == 2
-    assert page2["total"] == 6 and len(page2["items"]) == 2
+    assert page1["total"] == 8 and len(page1["items"]) == 2
+    assert page2["total"] == 8 and len(page2["items"]) == 2
     assert {item["slug"] for item in page1["items"]}.isdisjoint(
         {item["slug"] for item in page2["items"]}
     )

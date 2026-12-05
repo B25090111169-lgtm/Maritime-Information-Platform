@@ -16,6 +16,26 @@ const { data, status, error, reload } = useAsyncData((signal) => api.ports(signa
       </p>
       <h1>港口</h1>
       <p>建材到港后的清关单据、办理顺序和转运安排；每项要求都附官方原文，并链接到对应国家的合规条目。</p>
+      <p class="port-index__external">
+        其他港口可在
+        <a
+          href="https://www.trackipi.com/zh/ports/list/global/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >TrackiPi 全球港口列表<AppIcon
+          name="external-link"
+          :size="16"
+        /></a>
+        查询，船舶动态与航线见
+        <a
+          href="https://www.hifleet.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >HiFleet<AppIcon
+          name="external-link"
+          :size="16"
+        /></a>。
+      </p>
     </header>
     <AsyncState
       :status="status"

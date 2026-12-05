@@ -1157,11 +1157,7 @@
   }
 }
 
-@media (min-width: 80rem) {
-  .control-cards--scroll {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-}
+/* 六国：桌面两行三列 */
 
 .country-controls {
   margin-top: var(--space-3);
@@ -1376,4 +1372,19 @@
   color: var(--accent);
   font-size: 14px;
   line-height: 24px;
+}
+
+/* 港口总览页：外部港口与航运信息入口 */
+.page-heading > p.port-index__external {
+  margin-top: var(--space-1);
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 24px;
+}
+
+.port-index__external a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-inline: 4px;
 }

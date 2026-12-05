@@ -11,7 +11,7 @@ test("首页展示分类、精选路径、近 7 天变更与最新核验条目",
 
 test("分类页筛选写入 URL，刷新与后退都能还原", async ({ page }) => {
   await page.goto("/c/product-certification/");
-  await expect(page.locator("[data-entry-card]")).toHaveCount(4);
+  await expect(page.locator("[data-entry-card]")).toHaveCount(5);
 
   // 无筛选时面板默认折叠（沿用原型），先展开再选择。
   await page.locator(".catalog-filters summary").click();
@@ -27,7 +27,7 @@ test("分类页筛选写入 URL，刷新与后退都能还原", async ({ page })
 
   await page.goBack();
   await expect(page).toHaveURL(/\/c\/product-certification\/$/);
-  await expect(page.locator("[data-entry-card]")).toHaveCount(4);
+  await expect(page.locator("[data-entry-card]")).toHaveCount(5);
 });
 
 test("空分类返回正常页面与空状态，而不是 404", async ({ page }) => {
@@ -94,9 +94,9 @@ test("路径页按顺序展示步骤与核验状态", async ({ page }) => {
   await expect(page).toHaveURL(/\/e\/kenya-pvoc-building-materials\/$/);
 });
 
-test("来源页列出全部 45 条引文并可分页", async ({ page }) => {
+test("来源页列出全部 62 条引文并可分页", async ({ page }) => {
   await page.goto("/sources/");
-  await expect(page.locator(".trust-section", { hasText: "当前来源记录" })).toContainText("45 条");
+  await expect(page.locator(".trust-section", { hasText: "当前来源记录" })).toContainText("62 条");
   await expect(page.locator("[data-source-record]")).toHaveCount(20);
   await page.getByRole("button", { name: "下一页" }).click();
   await expect(page).toHaveURL(/page=2/);
@@ -105,15 +105,15 @@ test("来源页列出全部 45 条引文并可分页", async ({ page }) => {
 
 test("更新日志按日期倒序并标注首次发布", async ({ page }) => {
   await page.goto("/changelog/");
-  await expect(page.locator("[data-changelog-entry]")).toHaveCount(6);
+  await expect(page.locator("[data-changelog-entry]")).toHaveCount(8);
   await expect(page.locator("[data-changelog-entry]").first()).toContainText("无（首次发布）");
 });
 
 test("关于页统计数来自 API", async ({ page }) => {
   await page.goto("/about/");
-  await expect(page.locator("[data-about-entry-count]")).toHaveText("6");
-  await expect(page.locator("[data-about-source-count]")).toHaveText("45");
-  await expect(page.locator("[data-about-changelog-count]")).toHaveText("6");
+  await expect(page.locator("[data-about-entry-count]")).toHaveText("8");
+  await expect(page.locator("[data-about-source-count]")).toHaveText("62");
+  await expect(page.locator("[data-about-changelog-count]")).toHaveText("8");
   await expect(page.locator("body")).toContainText("不构成法律、税务或清关意见");
 });
 
@@ -162,13 +162,14 @@ test("不存在的条目走站内 404", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "页面未找到" })).toBeVisible();
 });
 
-test("首页核心管控卡：五国、行内链接到条目、整卡进入国别页", async ({ page }) => {
+test("首页核心管控卡：六国（含南非）、行内链接到条目、整卡进入国别页", async ({ page }) => {
   await page.goto("/");
   const cards = page.locator("[data-control-card]");
-  await expect(cards).toHaveCount(5);
-  await expect(page.locator('[data-control-card="ZA"]')).toHaveCount(0);
+  await expect(cards).toHaveCount(6);
+  await expect(page.locator('[data-control-card="ZA"]')).toHaveCount(1);
   // 只有需要留意的国家带橙色顶线标记
-  await expect(page.locator("[data-control-card].is-attention")).toHaveCount(1);
+  await expect(page.locator("[data-control-card].is-attention")).toHaveCount(2);
+  await expect(page.locator('[data-control-card="ZA"]')).toHaveClass(/is-attention/);
   await expect(page.locator('[data-control-card="NG"]')).toHaveClass(/is-attention/);
 
   await page.locator('[data-control-card="KE"]').getByRole("link", { name: "IDF · 持牌清关代理" }).click();
@@ -182,7 +183,7 @@ test("首页核心管控卡：五国、行内链接到条目、整卡进入国�
 
 test("港口总览与港口页：单据、办理顺序、转运、关联条目和官方来源", async ({ page }) => {
   await page.goto("/port/");
-  await expect(page.locator("[data-port-index] li")).toHaveCount(4);
+  await expect(page.locator("[data-port-index] li")).toHaveCount(5);
   await page.getByRole("link", { name: "蒙巴萨港" }).click();
   await expect(page).toHaveURL(/\/port\/mombasa\/$/);
   await expect(page.getByRole("heading", { level: 1, name: "蒙巴萨港" })).toBeVisible();
@@ -194,4 +195,20 @@ test("港口总览与港口页：单据、办理顺序、转运、关联条目�
   const response = await page.goto("/port/no-such-port/");
   expect(response?.ok()).toBeTruthy();
   await expect(page.locator("[data-async-notfound]")).toBeVisible();
+});
+
+test("页头港口与航运信息在新窗口打开外部站点", async ({ page }) => {
+  await page.goto("/");
+  const ports = page.locator('[data-external-nav="ports"]');
+  await expect(ports).toHaveAttribute("href", "https://www.trackipi.com/zh/ports/list/global/");
+  await expect(ports).toHaveAttribute("target", "_blank");
+  const shipping = page.locator('[data-external-nav="shipping"]');
+  await expect(shipping).toHaveAttribute("href", "https://www.hifleet.com/");
+  await expect(shipping).toHaveAttribute("target", "_blank");
+});
+
+test("南非德班港页面列出单据与办理顺序", async ({ page }) => {
+  await page.goto("/port/durban/");
+  await expect(page.getByRole("heading", { level: 1, name: "德班港" })).toBeVisible();
+  await expect(page.locator('[data-port-section="steps"] li')).toHaveCount(4);
 });
