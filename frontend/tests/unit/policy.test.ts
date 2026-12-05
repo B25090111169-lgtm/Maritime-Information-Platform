@@ -51,6 +51,8 @@ describe("官方动态展示规则", () => {
 
   it("首页先放新发现，再用各机构最近通知补齐", () => {
     expect(homeItems(feed, 3).map((i) => i.title)).toEqual(["新通知", "坦桑", "老通知"]);
+    const undated = { ...feed, items: [...feed.items, item({ url: "d", title: "无日期", firstSeen: "2026-12-08" })] };
+    expect(homeItems(undated, 4).map((i) => i.title)).toEqual(["新通知", "坦桑", "老通知", "无日期"]);
   });
 
   it("机构列表按发布日期（没有则按首次记录）倒序，并说明是哪种日期", () => {

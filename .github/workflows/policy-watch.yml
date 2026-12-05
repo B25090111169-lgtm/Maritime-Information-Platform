@@ -52,14 +52,6 @@ jobs:
           cat ../policy_watch/feed.json
           echo "::endgroup::"
 
-      - name: TEMP diagnose
-        if: github.event_name == 'pull_request'
-        run: |
-          echo | openssl s_client -connect www.kebs.org:443 -servername www.kebs.org 2>&1 | grep -E "verify|depth|s:|i:|NotAfter" | head -20 || true
-          curl -sS -o /dev/null -w '%{http_code}\n' -m 40 https://www.kebs.org/ || true
-          curl -sS -o /dev/null -w '%{http_code}\n' -m 40 https://www.gov.za/ || true
-          curl -sS -o /dev/null -w '%{http_code}\n' -m 40 -A 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36' https://www.unbs.go.ug/ || true
-
       - uses: actions/upload-artifact@v4
         if: github.event_name == 'pull_request'
         with:

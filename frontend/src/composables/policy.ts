@@ -17,14 +17,21 @@ export function itemsOfSource(feed: PolicyFeed, sourceId: string, limit = 5): Po
     .slice(0, limit);
 }
 
-/** 首页用：优先新发现，不够时用各机构最近的通知补齐。 */
+/** 首页用：优先新发现，不够时用各机构最近的通知补齐（标题命中进口合规关键词的优先）。 */
 export function homeItems(feed: PolicyFeed, limit = 5): PolicyItem[] {
   const fresh = newItems(feed);
   if (fresh.length >= limit) return fresh.slice(0, limit);
   const seen = new Set(fresh.map((i) => i.id));
+  // 补齐时先放官方标了发布日期的，按发布日期倒序；没标日期的（只有首次记录日期）排在后面，
+  // 避免建立监测当天的“首次记录”日期被误读成发布日期
   const rest = feed.items
     .filter((i) => !seen.has(i.id) && feed.sources.some((s) => s.id === i.sourceId))
-    .sort((a, b) => dateOf(b).localeCompare(dateOf(a)));
+    .sort(
+      (a, b) =>
+        Number(Boolean(b.relevant)) - Number(Boolean(a.relevant)) ||
+        Number(Boolean(b.publishedAt)) - Number(Boolean(a.publishedAt)) ||
+        dateOf(b).localeCompare(dateOf(a)),
+    );
   return [...fresh, ...rest].slice(0, limit);
 }
 

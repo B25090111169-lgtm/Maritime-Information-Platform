@@ -415,7 +415,7 @@ const moreChanges = computed(() =>
                 :key="item.id"
               >
                 <div class="change-list__meta">
-                  <time :datetime="item.publishedAt ?? item.firstSeen">{{ item.publishedAt ?? item.firstSeen }}</time>
+                  <time :datetime="item.publishedAt ?? item.firstSeen">{{ item.publishedAt ?? `${item.firstSeen} 记录` }}</time>
                   <span>{{ item.baseline ? countryChinese(item.country) : "新发现" }}</span>
                 </div>
                 <div>

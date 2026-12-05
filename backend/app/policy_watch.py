@@ -67,7 +67,7 @@ Fetcher = Callable[[str], FetchResult]
 def http_fetch(url: str) -> FetchResult:
     """抓一次；超时或连接被重置时再试一次。证书链不完整时补齐中间证书后重试（仍然校验证书）。"""
     result = _fetch_once(url, None)
-    if not result.ok and result.error == "证书校验失败":
+    if not result.ok and result.error == "证书校验失败":  # 域名不符时补证书也没用
         context = _context_with_intermediate(url)
         if context is not None:
             result = _fetch_once(url, context)
@@ -141,6 +141,8 @@ def _context_with_intermediate(url: str) -> ssl.SSLContext | None:
 
 def _short_error(reason: object) -> str:
     text = str(reason) or reason.__class__.__name__
+    if "Hostname mismatch" in text or "doesn't match" in text:
+        return "证书校验失败（证书与域名不符，站点配置问题）"
     if "CERTIFICATE_VERIFY_FAILED" in text:
         return "证书校验失败"
     if "timed out" in text.lower():
@@ -319,6 +321,8 @@ def extract_listing_rss(xml_text: str) -> list[dict[str, Any]]:
                 link = (child.get("href") or child.text or "").strip()
             elif ctag in {"pubDate", "published", "updated", "date"} and not date_text:
                 date_text = (child.text or "").strip()
+        if len(title) > 160:  # 有的站点把整段正文放进标题
+            title = title[:150].rsplit(" ", 1)[0] + "…"
         if link:
             items.append(
                 {"url": normalize_url(link), "title": title or link, "publishedAt": _parse_date(date_text)}

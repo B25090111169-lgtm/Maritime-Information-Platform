@@ -1216,3 +1216,28 @@ body:has(.check-copybar) .back-to-top {
   font-weight: 600;
   line-height: 20px;
 }
+
+/* 官方动态页内容多为列表和卡片，放宽到页面全宽；正文段落仍限制行长 */
+.updates-page .trust-section {
+  max-width: none;
+}
+
+.updates-page .trust-section > p:not(.updates-empty),
+.updates-page .page-heading p {
+  max-width: 48rem;
+}
+
+.updates-source__items a,
+.updates-list a {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+[data-home-updates] .change-list h3 a {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
