@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // 首页：工具优先。纯色深海蓝首屏的主角是出运核查表单（选进口国、填品类、开始核查），
 // 首屏底边是证据条（来源记录数、条目数、国家数，链到来源页）。
-// 之后白 / 灰分带交替：各国核心管控（白）→ 查条文（灰）→ 分类目录（白）→ 精选路径（灰）→ 近 7 天变更（白）→ 最新核验（灰），页面最底部是覆盖国家的跑马灯（英文名 + 国旗）。
+// 之后白 / 灰分带交替：各国核心管控（白）→ 查条文（灰）→ 分类目录（白）→ 精选路径（灰）→ 近 7 天变更（白）→ 官方动态（灰，自动抓取）→ 最新核验（白），页面最底部是覆盖国家的跑马灯（英文名 + 国旗）。
 import { api } from "@/api/client";
 import AsyncState from "@/components/AsyncState.vue";
 import RegisterTable from "@/components/RegisterTable.vue";
@@ -14,7 +14,8 @@ import AppIcon from "@/components/AppIcon.vue";
 import CountryControlCards from "@/components/CountryControlCards.vue";
 import { EXAMPLE_QUERY } from "@/check/engine";
 import FlagIcon from "@/components/FlagIcon.vue";
-import { countryEnglish } from "@/data/countries";
+import { countryChinese, countryEnglish } from "@/data/countries";
+import { fetchSummary, formatRunTime, homeItems, newItems } from "@/composables/policy";
 
 const { data, status, error, reload } = useAsyncData((signal) => api.home(signal));
 
@@ -29,6 +30,15 @@ const QUICK_LINKS = [
 // 首屏“各国核心管控”：读取失败时整块不显示，不影响下方内容
 const { data: controls } = useAsyncData((signal) => api.controls(signal));
 const { data: ports } = useAsyncData((signal) => api.ports(signal));
+
+// 官方动态：每日自动抓取的各国监管机构通知；读取失败或还没跑过时整块不显示
+const { data: policy } = useAsyncData((signal) => api.policy(signal));
+const policyItems = computed(() => (policy.value ? homeItems(policy.value, 5) : []));
+const policyNewCount = computed(() => (policy.value ? newItems(policy.value).length : 0));
+const policyStatus = computed(() => {
+  const { ok, total } = fetchSummary(policy.value?.sources ?? []);
+  return `最近一次抓取 ${formatRunTime(policy.value?.generatedAt ?? null)}（北京时间），${total} 个机构通知页抓到 ${ok} 个。`;
+});
 
 // 变更记录与“最新核验条目”多半是同一批条目，首页只放最近 3 条，其余去更新日志看
 const RECENT_LIMIT = 3;
@@ -335,7 +345,7 @@ const moreChanges = computed(() =>
               </p>
             </div>
             <p class="entry-meta-note">
-              此处只统计本站内容的变更记录，不是对政策的实时监测；请以主管机构发布为准。
+              此处只统计本站内容的变更记录，不是对政策的实时监测；各国官方新通知见下方“官方动态”（每日自动抓取，待核实），请以主管机构发布为准。
             </p>
             <ol
               v-if="recentChanges.length > 0"
@@ -380,7 +390,67 @@ const moreChanges = computed(() =>
         </section>
 
         <section
+          v-if="policy && policy.sources.length > 0"
           class="home-band home-band--subtle home-section"
+          data-home-updates
+          aria-labelledby="updates-title"
+        >
+          <div class="page-shell">
+            <div class="section-heading">
+              <h2 id="updates-title">
+                官方动态
+              </h2>
+              <p class="section-heading__note">
+                每日自动抓取 · 待核实
+              </p>
+            </div>
+            <p class="home-updates__status">
+              {{ policyStatus }}
+              <strong v-if="policyNewCount > 0">有 {{ policyNewCount }} 条新通知待核对。</strong>
+              以下为官方页面原标题，未经人工核实。
+            </p>
+            <ol class="change-list">
+              <li
+                v-for="item in policyItems"
+                :key="item.id"
+              >
+                <div class="change-list__meta">
+                  <time :datetime="item.publishedAt ?? item.firstSeen">{{ item.publishedAt ?? item.firstSeen }}</time>
+                  <span>{{ item.baseline ? countryChinese(item.country) : "新发现" }}</span>
+                </div>
+                <div>
+                  <h3>
+                    <a
+                      :href="item.url"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {{ item.title }}
+                      <AppIcon
+                        name="external-link"
+                        :size="16"
+                      />
+                    </a>
+                  </h3>
+                  <p>{{ item.agency }}</p>
+                </div>
+              </li>
+            </ol>
+            <RouterLink
+              class="section-more"
+              to="/updates/"
+            >
+              查看全部官方动态与抓取状态
+              <AppIcon
+                name="arrow-right"
+                :size="16"
+              />
+            </RouterLink>
+          </div>
+        </section>
+
+        <section
+          class="home-band home-band--ruled home-section"
           aria-labelledby="latest-title"
         >
           <div class="page-shell">

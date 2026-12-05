@@ -869,3 +869,338 @@ body:has(.check-copybar) .back-to-top {
     transition: none;
   }
 }
+
+/* =====================================================================
+ * 官方动态 /updates/ 与首页“官方动态”分带
+ * 自动抓取的内容用橙色提示条标明“未经人工核实”；状态用文字 + 颜色。
+ * ===================================================================== */
+.updates-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+  margin: 0 0 var(--space-3);
+  padding: var(--space-2);
+  border-left: 3px solid var(--status-due);
+  background: var(--status-due-bg);
+  font-size: 15px;
+  line-height: 24px;
+}
+
+.updates-notice .icon {
+  flex: none;
+  margin-top: 2px;
+  color: var(--status-due);
+}
+
+.updates-notice p {
+  margin: 0;
+}
+
+.updates-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0 0 var(--space-3);
+  border-top: 1px solid var(--rule-black);
+}
+
+.updates-stats > div {
+  padding: var(--space-2) var(--space-2) var(--space-2) 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.updates-stats dt {
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+
+.updates-stats dd {
+  margin: 4px 0 0;
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+}
+
+.updates-stats small {
+  margin-left: var(--space-1);
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+@media (min-width: 48rem) {
+  .updates-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.updates-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: 0 0 var(--space-2);
+}
+
+.updates-filter button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--rule-strong);
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.updates-filter button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.updates-filter button[aria-pressed="true"] {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+.updates-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rule-black);
+}
+
+.updates-list > li {
+  display: grid;
+  gap: 4px;
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.updates-list__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-2);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.updates-list__meta time {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.updates-list a {
+  color: var(--foreground);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 26px;
+  text-decoration: none;
+}
+
+.updates-list a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.updates-list a .icon {
+  margin-left: 4px;
+  vertical-align: -2px;
+  color: var(--muted);
+}
+
+.updates-list p {
+  margin: 0;
+  color: var(--foreground-secondary);
+  font-size: 14px;
+}
+
+.updates-entries a {
+  margin-right: var(--space-1);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--accent);
+}
+
+.updates-empty {
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--rule-black);
+  color: var(--foreground-secondary);
+}
+
+.updates-sources {
+  display: grid;
+  gap: var(--space-2);
+}
+
+@media (min-width: 48rem) {
+  .updates-sources {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 80rem) {
+  .updates-sources {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.updates-source {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--brand);
+  background: var(--surface);
+}
+
+.updates-source.is-failed {
+  border-top-color: var(--rule-strong);
+}
+
+.updates-source header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 4px var(--space-1);
+}
+
+.updates-source__country {
+  display: inline-flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.updates-source h3 {
+  margin: 0;
+  font-size: 17px;
+  line-height: 26px;
+}
+
+.updates-status {
+  display: inline-block;
+  margin: 0;
+  padding: 0 var(--space-1);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 22px;
+  white-space: nowrap;
+}
+
+.updates-status--ok {
+  background: var(--status-current-bg);
+  color: var(--status-current);
+}
+
+.updates-status--failed {
+  background: var(--status-expired-bg);
+  color: var(--status-expired);
+}
+
+.updates-source__error {
+  margin: 0;
+  color: var(--foreground-secondary);
+  font-size: 13px;
+}
+
+.updates-source__items {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.updates-source__items li {
+  display: grid;
+  gap: 2px;
+  padding: var(--space-1) 0;
+  border-top: 1px solid var(--rule);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.updates-source__items a {
+  color: var(--foreground);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.updates-source__items a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.updates-source__items span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.updates-source__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.updates-table-wrap {
+  overflow-x: auto;
+}
+
+.updates-table {
+  width: 100%;
+  min-width: 36rem;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.updates-table th {
+  padding: var(--space-1) var(--space-1) var(--space-1) 0;
+  border-bottom: 1px solid var(--rule-black);
+  color: var(--muted);
+  font-weight: 500;
+  text-align: left;
+}
+
+.updates-table td {
+  padding: var(--space-1) var(--space-1) var(--space-1) 0;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+
+.updates-table td a {
+  color: var(--foreground);
+  overflow-wrap: anywhere;
+}
+
+.updates-table small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* 首页分带：最近 5 条 + 抓取状态 */
+.home-updates__status {
+  margin: 0 0 var(--space-2);
+  color: var(--foreground-secondary);
+  font-size: 14px;
+}
+
+.home-updates__status strong {
+  color: var(--status-due);
+  font-weight: 600;
+}

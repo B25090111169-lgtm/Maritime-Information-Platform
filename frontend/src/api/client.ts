@@ -16,6 +16,7 @@ import type {
   HomeData,
   Page,
   PathData,
+  PolicyFeed,
   PortCard,
   PortDetail,
   ProviderData,
@@ -284,6 +285,8 @@ export const api = {
   path: (slug: string, signal?: AbortSignal) =>
     loadJson<PathData>(`paths/${safeSegment(slug)}.json`, signal),
   controls: (signal?: AbortSignal) => loadJson<CountryControl[]>("controls.json", signal),
+  /** 官方动态：每日自动抓取的各国监管机构通知与来源页变化。 */
+  policy: (signal?: AbortSignal) => loadJson<PolicyFeed>("policy.json", signal),
   ports: (signal?: AbortSignal) => loadJson<PortCard[]>("ports.json", signal),
   port: (slug: string, signal?: AbortSignal) =>
     loadJson<PortDetail>(`ports/${safeSegment(slug)}.json`, signal),

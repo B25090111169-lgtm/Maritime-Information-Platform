@@ -21,7 +21,9 @@ import hashlib
 import json
 import os
 import re
+import ssl
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -43,7 +45,7 @@ TZ = timezone(timedelta(hours=8))  # 网站统一按北京时间记日期
 MAX_ITEMS_PER_SOURCE = 30
 MAX_BYTES = 8 * 1024 * 1024
 REQUEST_GAP_SECONDS = 3.0
-TIMEOUT_SECONDS = 30
+TIMEOUT_SECONDS = 45
 
 
 # ---------------------------------------------------------------- fetching
@@ -63,6 +65,19 @@ Fetcher = Callable[[str], FetchResult]
 
 
 def http_fetch(url: str) -> FetchResult:
+    """抓一次；超时或连接被重置时再试一次。证书链不完整时补齐中间证书后重试（仍然校验证书）。"""
+    result = _fetch_once(url, None)
+    if not result.ok and result.error == "证书校验失败":
+        context = _context_with_intermediate(url)
+        if context is not None:
+            result = _fetch_once(url, context)
+    if not result.ok and result.error in {"连接超时", "连接被重置"}:
+        time.sleep(REQUEST_GAP_SECONDS)
+        result = _fetch_once(url, None)
+    return result
+
+
+def _fetch_once(url: str, context: ssl.SSLContext | None) -> FetchResult:
     request = urllib.request.Request(
         url,
         headers={
@@ -73,7 +88,7 @@ def http_fetch(url: str) -> FetchResult:
         },
     )
     try:
-        with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as response:
+        with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS, context=context) as response:
             raw = response.read(MAX_BYTES + 1)
             encoding = (response.headers.get("Content-Encoding") or "").lower()
             if encoding == "gzip":
@@ -93,6 +108,35 @@ def http_fetch(url: str) -> FetchResult:
         return FetchResult(ok=False, error=_short_error(exc.reason))
     except Exception as exc:  # noqa: BLE001 - 记录任何失败原因，不中断其他站点
         return FetchResult(ok=False, error=_short_error(exc))
+
+
+def _context_with_intermediate(url: str) -> ssl.SSLContext | None:
+    """不少政府网站漏配中间证书：浏览器会按证书里的 AIA 地址自动补齐，Python 不会。
+    这里照浏览器的做法下载签发者证书，加进信任链后仍做完整校验。"""
+    parts = urlsplit(url)
+    host, port = parts.hostname, parts.port or 443
+    if not host:
+        return None
+    try:
+        leaf_pem = ssl.get_server_certificate((host, port), timeout=TIMEOUT_SECONDS)
+        with tempfile.NamedTemporaryFile("w", suffix=".pem", delete=False) as fh:
+            fh.write(leaf_pem)
+            leaf_path = fh.name
+        try:
+            decoded = ssl._ssl._test_decode_cert(leaf_path)  # type: ignore[attr-defined]
+        finally:
+            os.unlink(leaf_path)
+        issuers = [u for u in decoded.get("caIssuers", ()) if u.startswith("http")]
+        if not issuers:
+            return None
+        with urllib.request.urlopen(issuers[0], timeout=TIMEOUT_SECONDS) as response:
+            der = response.read(1024 * 1024)
+        pem = der.decode("ascii") if der.startswith(b"-----BEGIN") else ssl.DER_cert_to_PEM_cert(der)
+        context = ssl.create_default_context()
+        context.load_verify_locations(cadata=pem)
+        return context
+    except Exception:  # noqa: BLE001 - 补不上就按原来的证书错误记录
+        return None
 
 
 def _short_error(reason: object) -> str:
