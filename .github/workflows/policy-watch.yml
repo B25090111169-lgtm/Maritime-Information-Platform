@@ -52,6 +52,18 @@ jobs:
           cat ../policy_watch/feed.json
           echo "::endgroup::"
 
+      - name: TEMP probe lusophone sites
+        if: github.event_name == 'pull_request'
+        working-directory: backend
+        run: |
+          python -m app._probe \
+            https://ianorq.gov.ao/ https://www.ianorq.gov.ao/ https://agt.minfin.gov.ao/ https://www.agt.minfin.gov.ao/PortalAGT/ https://www.minfin.gov.ao/ https://www.portaldocomercio.gov.ao/ https://www.mincom.gov.ao/ \
+            https://www.at.gov.mz/ https://www.at.gov.mz/feed/ https://www.innoq.gov.mz/ http://www.innoq.gov.mz/ https://www.mic.gov.mz/ https://www.portaldogoverno.gov.mz/ \
+            https://www.alfandegas.cv/ https://www.mf.gov.cv/ https://boe.incv.cv/ https://www.igae.cv/ https://www.ireq.cv/ https://www.governo.cv/feed/ \
+            https://alfandegas.mef.gw/ https://alfandegas.mef.gw/feed/ https://www.mef.gw/ \
+            https://www.alfandegas.st/ https://www.financas.gov.st/ https://www.gov.st/ \
+            || true
+
       - uses: actions/upload-artifact@v4
         if: github.event_name == 'pull_request'
         with:
