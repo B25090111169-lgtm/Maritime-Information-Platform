@@ -237,6 +237,18 @@ function jumpTo(id: string) {
             :sources="data.sources"
             :initial-count="4"
           />
+          <RouterLink
+            v-if="data.countries.length === 1"
+            class="section-more"
+            :to="{ path: '/check/', query: { to: data.countries[0] } }"
+            data-entry-check
+          >
+            用这条规则核查一票货
+            <AppIcon
+              name="arrow-right"
+              :size="16"
+            />
+          </RouterLink>
         </section>
 
         <section

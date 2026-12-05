@@ -151,6 +151,16 @@ function changePage(next: number): void {
                 清除筛选
               </button>
             </section>
+            <p
+              v-if="data.total < 3"
+              class="search-check-hint"
+              data-search-check-hint
+            >
+              不确定该看哪条？
+              <RouterLink to="/check/">
+                用出运核查按这票货整理
+              </RouterLink>
+            </p>
           </section>
         </div>
       </AsyncState>

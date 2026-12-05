@@ -5,6 +5,7 @@ import { computed } from "vue";
 import { useRoute } from "vue-router";
 import { api } from "@/api/client";
 import AsyncState from "@/components/AsyncState.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import RegisterTable from "@/components/RegisterTable.vue";
 import { useAsyncData } from "@/composables/useAsyncData";
 
@@ -19,6 +20,16 @@ const { data, status, error, reload } = useAsyncData(
 const { data: controls } = useAsyncData((signal) => api.controls(signal));
 const { data: ports } = useAsyncData((signal) => api.ports(signal));
 const control = computed(() => controls.value?.find((item) => item.code === code.value) ?? null);
+// 摘要区入口：带入本国与常用港口；多港（内陆国）写成“比较两港”
+const checkLink = computed(() => ({
+  path: "/check/",
+  query: { to: code.value, ...(control.value?.ports.length ? { ports: control.value.ports.join(",") } : {}) },
+}));
+const checkLabel = computed(() =>
+  countryPorts.value.length > 1
+    ? `比较${countryPorts.value.map((p) => p.name.replace(/港$/, "")).join("与")}`
+    : `带入${data.value?.name ?? ""}开始核查`,
+);
 const countryPorts = computed(() =>
   (ports.value ?? []).filter((port) => control.value?.ports.includes(port.slug)),
 );
@@ -86,6 +97,17 @@ const countryPorts = computed(() =>
               </dd>
             </div>
           </dl>
+          <RouterLink
+            class="button-link button-link--quiet country-summary__check"
+            :to="checkLink"
+            data-country-check
+          >
+            <AppIcon
+              name="list-checks"
+              :size="20"
+            />
+            {{ checkLabel }}
+          </RouterLink>
         </section>
         <section
           v-for="section in data.sections"
