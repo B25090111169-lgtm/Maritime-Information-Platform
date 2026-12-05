@@ -1,23 +1,24 @@
 /* 出运核查（/check/）与换汇比较（/tools/fx/）。
- * 沿用视觉系统：单一深蓝 --brand、浅色、无渐变；“暂缓 / 待核实”用橙色（.is-attention）；
- * 卡片毛玻璃 + 悬浮上移 + 淡入，减少动态效果时关闭位移与淡入。 */
+ * 沿用编辑型视觉系统：深海蓝 + 电光蓝、直角、浅色、无渐变；“暂缓 / 待核实”用橙色（.is-attention）；
+ * 卡片静止态扁平，悬停浮起；减少动态效果时关闭位移与淡入。 */
 
 /* ---------- 入口 ---------- */
 .home-hero__quick a.home-hero__check {
   gap: var(--space-1);
   min-height: 44px;
   padding: 0 var(--space-3);
-  border-color: #ffffff;
-  background: #ffffff;
-  color: var(--brand);
+  border-color: var(--electric);
+  background: var(--electric);
+  color: #ffffff;
   font-size: 16px;
   font-weight: 600;
 }
 
 .home-hero__quick a.home-hero__check:hover {
-  background: var(--brand-tint);
-  color: var(--brand);
-  box-shadow: 0 0 24px rgb(150 180 255 / 55%);
+  border-color: var(--electric-hover);
+  background: var(--electric-hover);
+  color: #ffffff;
+  box-shadow: var(--shadow-btn-hover);
 }
 
 .home-hero__quick a.home-hero__example {
@@ -94,7 +95,7 @@
   border: 1px solid var(--rule);
   border-radius: var(--radius-lg);
   background: var(--glass-card, var(--surface));
-  box-shadow: var(--lift-shadow, var(--shadow-sm));
+  box-shadow: none;
 }
 
 .check-form__grid {
@@ -207,7 +208,7 @@
   border-top: 4px solid var(--brand);
   border-radius: var(--radius-lg);
   background: var(--surface);
-  box-shadow: var(--lift-shadow, var(--shadow-sm));
+  box-shadow: none;
 }
 
 .check-verdict.is-attention {
@@ -276,7 +277,7 @@
 .check-task {
   padding: var(--space-2);
   border: 1px solid var(--rule);
-  border-left: 4px solid var(--brand);
+  border-left: 3px solid var(--electric);
   border-radius: var(--radius-md);
   background: var(--surface);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -288,7 +289,7 @@
 
 .check-task:hover {
   transform: translateY(-2px);
-  box-shadow: var(--lift-shadow, var(--shadow-md));
+  box-shadow: var(--shadow-md);
 }
 
 .check-task__head {
@@ -456,7 +457,7 @@
   .check-segments button.is-active {
     background: var(--brand);
     color: var(--on-brand);
-    box-shadow: 0 4px 14px rgb(9 49 141 / 28%);
+    box-shadow: none;
   }
 
   .check-compare--multi .check-compare__panel:not(.is-active) {
@@ -738,7 +739,7 @@ body:has(.check-copybar) .back-to-top {
   border: 1px solid var(--rule);
   border-radius: var(--radius-lg);
   background: var(--glass-card, var(--surface));
-  box-shadow: var(--lift-shadow, var(--shadow-sm));
+  box-shadow: none;
 }
 
 .check-conditions p {
@@ -805,8 +806,8 @@ body:has(.check-copybar) .back-to-top {
 }
 
 .fx-bank:hover {
-  border-color: rgb(var(--glow-blue) / 30%);
-  box-shadow: var(--lift-shadow);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-md);
   transform: translateY(-2px);
 }
 

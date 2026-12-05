@@ -20,6 +20,7 @@ export type IconName =
   | "route"
   | "list-checks"
   | "chevron-down"
+  | "chevron-right"
   | "info"
   | "calendar"
   | "pencil"
@@ -83,6 +84,7 @@ const PATHS: Record<IconName, string[]> = {
   ],
   "list-checks": ["M3 6l1.5 1.5L7 5", "M3 13l1.5 1.5L7 12", "M11 6h10", "M11 13h10", "M11 20h10", "M3 20h4"],
   "chevron-down": ["M6 9l6 6l6-6"],
+  "chevron-right": ["M9 6l6 6l-6 6"],
   info: ["M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z", "M12 16v-4", "M12 8h.01"],
   calendar: ["M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z", "M16 2v4", "M8 2v4", "M3 10h18"],
   anchor: [
