@@ -4,13 +4,16 @@
 import { computed, ref } from "vue";
 import AppIcon from "@/components/AppIcon.vue";
 import {
+  BANK_RATE_LINKS,
   CHANNEL_LABELS,
   FEE_MODE_LABELS,
   UNIT_LABELS,
   bestChannel,
+  channelFromBank,
   emptyChannel,
   evaluate,
   mixedTypes,
+  type BankRateLink,
   type FxChannel,
   type FxMode,
 } from "@/tools/fx";
@@ -22,6 +25,12 @@ const channels = ref<FxChannel[]>([emptyChannel("c1", "渠道 A"), emptyChannel(
 
 function addChannel() {
   channels.value.push(emptyChannel(`c${nextId}`, `渠道 ${String.fromCharCode(64 + nextId)}`));
+  nextId += 1;
+}
+/** 打开牌价页后，按这家银行新建一个渠道，报价由用户自己填。 */
+function addBankChannel(link: BankRateLink) {
+  const local = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+  channels.value.push(channelFromBank(`c${nextId}`, link, local));
   nextId += 1;
 }
 function removeChannel(id: string) {
@@ -79,6 +88,63 @@ const fmt = (value: number | null) =>
       <p class="check-hint">
         请比较同方向、同金额、同类型（现钞 / 账户换汇 / 跨境汇款分开）、同客户资格、相近时点的报价。报价统一换算成“每 1 HKD 需多少 CNY”；银行牌价常按每 100 单位标示，注意别把买入价和卖出价读反。
       </p>
+    </section>
+
+    <section
+      class="fx-banks"
+      aria-labelledby="fx-banks-title"
+      data-fx-banks
+    >
+      <div class="fx-banks__head">
+        <h2 id="fx-banks-title">
+          查银行官网牌价
+        </h2>
+        <p class="check-hint">
+          本站不抓取、不转载银行汇率，也不显示实时数值。点开官网看最新价，再点“用这家新建渠道”，把数字填进报价栏。
+        </p>
+      </div>
+      <ul class="fx-banks__list">
+        <li
+          v-for="link in BANK_RATE_LINKS"
+          :key="link.id"
+          class="fx-bank"
+          :data-fx-bank="link.id"
+        >
+          <div class="fx-bank__title">
+            <strong>{{ link.bank }}</strong>
+            <span class="fx-bank__region">{{ link.region }}</span>
+            <span
+              class="fx-bank__access"
+              :class="link.access === 'public' ? 'is-public' : 'is-login'"
+            >{{ link.access === "public" ? "公开牌价" : "需登录" }}</span>
+          </div>
+          <p class="fx-bank__note">
+            {{ link.note }}
+          </p>
+          <p class="fx-bank__read">
+            {{ link.howToRead }}
+          </p>
+          <div class="fx-bank__actions">
+            <a
+              class="button-link button-link--quiet"
+              :href="link.url"
+              target="_blank"
+              rel="noopener noreferrer"
+            >打开官网 <AppIcon
+              name="external-link"
+              :size="16"
+            /></a>
+            <button
+              type="button"
+              class="link-button"
+              :data-fx-bank-add="link.id"
+              @click="addBankChannel(link)"
+            >
+              用这家新建渠道
+            </button>
+          </div>
+        </li>
+      </ul>
     </section>
 
     <section

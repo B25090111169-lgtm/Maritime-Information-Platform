@@ -170,3 +170,77 @@ export function bestChannel(rows: FxRow[]): FxRow | null {
   if (ranked[0]!.value === ranked[1]!.value) return null;
   return ranked[0]!;
 }
+
+// ---------- 银行官网牌价入口（只放链接，不抓取、不转载数值） ----------
+export interface BankRateLink {
+  id: string;
+  bank: string;
+  region: string;
+  url: string;
+  /** 公开 = 不登录可看到牌价表；需登录 = 实时报价要登录网银 / App */
+  access: "public" | "login";
+  note: string;
+  /** 在该页面上该读哪一格 */
+  howToRead: string;
+  /** 新建渠道时预填 */
+  type: ChannelType;
+  unit: QuoteUnit;
+}
+
+export const BANK_RATE_LINKS: BankRateLink[] = [
+  {
+    id: "hsbc-cn",
+    bank: "汇丰银行",
+    region: "中国内地",
+    url: "https://www.services.cn-banking.hsbc.com.cn/PublicContent/common/rate/zh/exchange-rates.html",
+    access: "public",
+    note: "公开牌价表，每日更新，页面标注“最后更新时间”。",
+    howToRead: "看“港币 (HKD)”行的“卖出价”：现汇对应账户换汇，现钞对应取现钞。表内是“每 1 HKD 需 X CNY”。",
+    type: "account",
+    unit: "cny_per_hkd",
+  },
+  {
+    id: "hsbc-hk",
+    bank: "汇丰银行",
+    region: "中国香港",
+    url: "https://www.hsbc.com.hk/zh-cn/investments/products/foreign-exchange/currency-rate/",
+    access: "login",
+    note: "官网不公开实时牌价，需登录网银或 HSBC HK App 查看。",
+    howToRead: "登录后看人民币兑港币的报价，注意页面标示的是每 1 还是每 100 单位。",
+    type: "account",
+    unit: "cny_per_hkd",
+  },
+  {
+    id: "sc-cn",
+    bank: "渣打银行",
+    region: "中国内地",
+    url: "https://www.sc.com/cn/foreign-exchange/foreign-currency-conversion/",
+    access: "login",
+    note: "官网只写“外汇市场实时报价”，不公开牌价表，需登录网银或渣打中国 App。",
+    howToRead: "登录后在结售汇页面看购汇港币的价格。",
+    type: "account",
+    unit: "cny_per_hkd",
+  },
+  {
+    id: "sc-hk",
+    bank: "渣打银行",
+    region: "中国香港",
+    url: "https://www.sc.com/hk/zh/investment/foreign-exchange/",
+    access: "login",
+    note: "官网不公开实时牌价，需登录网银或 SC Mobile 查看。",
+    howToRead: "登录后看人民币兑港币的报价，注意报价方向和单位。",
+    type: "account",
+    unit: "cny_per_hkd",
+  },
+];
+
+/** 用某家银行的牌价入口新建一个待填报价的渠道。 */
+export function channelFromBank(id: string, link: BankRateLink, quotedAt: string): FxChannel {
+  return {
+    ...emptyChannel(id, `${link.bank}（${link.region}）`),
+    type: link.type,
+    unit: link.unit,
+    quotedAt,
+    source: `${link.bank}（${link.region}）官网牌价`,
+  };
+}
