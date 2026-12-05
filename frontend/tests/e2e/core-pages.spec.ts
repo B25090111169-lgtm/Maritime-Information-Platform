@@ -231,3 +231,22 @@ test("更新日志署名为流程说明，不写具体 AI 产品名", async ({ p
   await expect(page.locator(".changelog-list")).not.toContainText("Kimi");
   await expect(page.locator(".changelog-list")).not.toContainText("Claude");
 });
+
+test("滚动渐显：下方卡片先隐藏，滚到后淡入；减少动态效果时不隐藏", async ({ browser }) => {
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await ctx.newPage();
+  await page.goto("/");
+  const lastPath = page.locator("[data-home-paths] article").last();
+  await expect(lastPath).toHaveAttribute("data-reveal", "pending");
+  await lastPath.scrollIntoViewIfNeeded();
+  await expect(lastPath).not.toHaveAttribute("data-reveal", "pending");
+  await expect(lastPath).toHaveCSS("opacity", "1");
+  await ctx.close();
+
+  const reduced = await browser.newContext({ reducedMotion: "reduce" });
+  const page2 = await reduced.newPage();
+  await page2.goto("/");
+  await expect(page2.locator("[data-home-paths] article").first()).toBeVisible();
+  await expect(page2.locator("[data-reveal]")).toHaveCount(0);
+  await reduced.close();
+});

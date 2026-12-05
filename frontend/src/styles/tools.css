@@ -708,13 +708,7 @@ body:has(.check-copybar) .back-to-top {
     animation: fade-up 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
 
-  @supports (animation-timeline: view()) {
-    .check-block {
-      animation: fade-up linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 30%;
-    }
-  }
+  /* .check-block 改为滚动渐显，见 effects.css 的 [data-reveal] */
 }
 
 @media (prefers-reduced-motion: reduce) {

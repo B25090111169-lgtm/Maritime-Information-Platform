@@ -936,7 +936,7 @@ textarea:focus-visible {
 }
 
 /* =====================================================================
- * 7. 渐入动画（减少动态效果时关闭）
+ * 7. 渐入动画：首屏载入时依次淡入；其余区块滚动渐显（减少动态效果时都关闭）
  * ===================================================================== */
 @keyframes fade-up {
   from {
@@ -980,13 +980,27 @@ textarea:focus-visible {
     animation: fade-up 0.5s var(--ease-editorial) both;
   }
 
-  @supports (animation-timeline: view()) {
-    .home-band > .page-shell,
-    .country-section,
-    .port-page__section {
-      animation: fade-up linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 40%;
-    }
+}
+
+/* 滚动渐显：data-reveal 由 composables/useScrollReveal.ts 加上和移除。
+ * 只有脚本确认能播放（支持 IntersectionObserver、未开“减少动态效果”）时才会出现 pending，
+ * 所以没有 JS 或不支持时内容照常可见。 */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    transition:
+      opacity 0.7s var(--ease-editorial) var(--reveal-delay, 0ms),
+      transform 0.7s var(--ease-editorial) var(--reveal-delay, 0ms);
+  }
+
+  [data-reveal="pending"] {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@media print {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
