@@ -1,7 +1,7 @@
 <script setup lang="ts">
-// 首页：工具优先。深海蓝首屏的主角是出运核查表单（选进口国、填品类、开始核查），
+// 首页：工具优先。纯色深海蓝首屏的主角是出运核查表单（选进口国、填品类、开始核查），
 // 首屏底边是证据条（来源记录数、条目数、国家数，链到来源页）。
-// 之后白 / 灰分带交替：各国核心管控（白）→ 查条文（灰）→ 分类目录（白）→ 精选路径（灰）→ 近 7 天变更（白）→ 最新核验（灰）。
+// 之后白 / 灰分带交替：各国核心管控（白）→ 查条文（灰）→ 分类目录（白）→ 精选路径（灰）→ 近 7 天变更（白）→ 最新核验（灰），页面最底部是覆盖国家的跑马灯（英文名 + 国旗）。
 import { api } from "@/api/client";
 import AsyncState from "@/components/AsyncState.vue";
 import RegisterTable from "@/components/RegisterTable.vue";
@@ -13,6 +13,8 @@ import { useAsyncData } from "@/composables/useAsyncData";
 import AppIcon from "@/components/AppIcon.vue";
 import CountryControlCards from "@/components/CountryControlCards.vue";
 import { EXAMPLE_QUERY } from "@/check/engine";
+import FlagIcon from "@/components/FlagIcon.vue";
+import { countryEnglish } from "@/data/countries";
 
 const { data, status, error, reload } = useAsyncData((signal) => api.home(signal));
 
@@ -48,11 +50,6 @@ function startCheck(event: Event): void {
   void router.push({ path: "/check/", query });
 }
 
-// 首屏背景的细线波纹：纯色 1px 线条斜向掠过（不用渐变），只做装饰
-const HERO_LINES = Array.from({ length: 16 }, (_, i) => ({
-  d: `M ${-80 + i * 36} 640 C ${260 + i * 26} ${470 - i * 9}, ${560 + i * 18} ${250 - i * 11}, ${1240 + i * 20} ${-40 + i * 7}`,
-  tone: i % 4 === 3 ? "cyan" : "electric",
-}));
 const recentChanges = computed(() => data.value?.recent_changes.slice(0, RECENT_LIMIT) ?? []);
 const moreChanges = computed(() =>
   Math.max(0, (data.value?.recent_changes.length ?? 0) - RECENT_LIMIT),
@@ -65,20 +62,6 @@ const moreChanges = computed(() =>
       class="home-hero"
       aria-labelledby="home-title"
     >
-      <svg
-        class="home-hero__lines"
-        viewBox="0 0 1200 600"
-        preserveAspectRatio="xMaxYMid slice"
-        aria-hidden="true"
-        focusable="false"
-      >
-        <path
-          v-for="(line, index) in HERO_LINES"
-          :key="index"
-          :d="line.d"
-          :class="`home-hero__line home-hero__line--${line.tone}`"
-        />
-      </svg>
       <div class="home-hero__inner home-hero__layout">
         <div class="home-hero__copy">
           <p class="home-hero__eyebrow">
@@ -416,5 +399,36 @@ const moreChanges = computed(() =>
         </section>
       </template>
     </AsyncState>
+    <section
+      v-if="controls && controls.length > 0"
+      class="country-marquee"
+      aria-label="覆盖国家"
+      data-country-marquee
+    >
+      <div class="country-marquee__track">
+        <ul
+          v-for="copy in 2"
+          :key="copy"
+          class="country-marquee__list"
+          :aria-hidden="copy === 2 ? 'true' : undefined"
+        >
+          <li
+            v-for="c in controls"
+            :key="c.code"
+          >
+            <RouterLink
+              :to="`/country/${c.code}/`"
+              :tabindex="copy === 2 ? -1 : undefined"
+            >
+              <FlagIcon
+                :code="c.code"
+                :width="45"
+              />
+              <span lang="en">{{ countryEnglish(c.code) }}</span>
+            </RouterLink>
+          </li>
+        </ul>
+      </div>
+    </section>
   </main>
 </template>

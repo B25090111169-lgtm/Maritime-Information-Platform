@@ -35,7 +35,7 @@
 }
 
 /* ---------- 首页 ----------
- * 首屏是一整块纯色深海蓝，左对齐编辑版式；细线波纹、分带与卡片悬停见 effects.css。 */
+ * 首屏是一整块纯色深海蓝，左对齐编辑版式；分带与卡片悬停见 effects.css。 */
 .home-hero {
   background: var(--brand);
   color: var(--on-brand);
@@ -1110,26 +1110,36 @@
   line-height: 24px;
 }
 
-/* 首页手机：横向滑动，露出下一张卡的一角 */
-@media (max-width: 39.99rem) {
-  .control-cards--scroll {
-    display: flex;
-    overflow-x: auto;
-    margin-inline: calc(-1 * var(--page-gutter));
-    padding-inline: var(--page-gutter);
-    padding-bottom: var(--space-1);
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--page-gutter);
-    scrollbar-width: none;
-  }
+/* 首页：所有宽度都横向滚动，露出下一张卡的一角；上下留出卡片悬停浮起的空间 */
+.control-cards.control-cards--scroll {
+  display: flex;
+  overflow-x: auto;
+  margin: calc(-1 * var(--space-2)) calc(-1 * var(--page-gutter));
+  padding: var(--space-2) var(--page-gutter);
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--page-gutter);
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
 
-  .control-cards--scroll::-webkit-scrollbar {
-    display: none;
-  }
+.control-cards--scroll::-webkit-scrollbar {
+  display: none;
+}
 
+.control-cards--scroll .control-card {
+  flex: 0 0 min(17rem, 82%);
+  scroll-snap-align: start;
+}
+
+@media (min-width: 40rem) {
   .control-cards--scroll .control-card {
-    flex: 0 0 17rem;
-    scroll-snap-align: start;
+    flex-basis: 20rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .control-cards--scroll .control-card {
+    flex-basis: calc((100% - 3 * var(--card-gap)) / 3.4);
   }
 }
 

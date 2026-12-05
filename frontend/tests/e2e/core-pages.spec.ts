@@ -231,3 +231,63 @@ test("更新日志署名为流程说明，不写具体 AI 产品名", async ({ p
   await expect(page.locator(".changelog-list")).not.toContainText("Kimi");
   await expect(page.locator(".changelog-list")).not.toContainText("Claude");
 });
+
+test("滚动渐显：下方卡片先隐藏，滚到后淡入；减少动态效果时不隐藏", async ({ browser }) => {
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await ctx.newPage();
+  await page.goto("/");
+  const lastPath = page.locator("[data-home-paths] article").last();
+  await expect(lastPath).toHaveAttribute("data-reveal", "pending");
+  await lastPath.scrollIntoViewIfNeeded();
+  await expect(lastPath).not.toHaveAttribute("data-reveal", "pending");
+  await expect(lastPath).toHaveCSS("opacity", "1");
+  await ctx.close();
+
+  const reduced = await browser.newContext({ reducedMotion: "reduce" });
+  const page2 = await reduced.newPage();
+  await page2.goto("/");
+  await expect(page2.locator("[data-home-paths] article").first()).toBeVisible();
+  await expect(page2.locator("[data-reveal]")).toHaveCount(0);
+  await reduced.close();
+});
+
+test("主导航下拉菜单：桌面悬停展开国别，Esc 收起；触屏点箭头展开", async ({ browser }) => {
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await ctx.newPage();
+  await page.goto("/");
+  await page.hover('[data-menu="country"] > a');
+  const menu = page.locator('[data-nav-menu="country"]');
+  await expect(menu.locator(".nav-menu__list a")).toHaveCount(6);
+  await expect(menu).toContainText("South Africa");
+  await page.keyboard.press("Escape");
+  await expect(menu).toHaveCount(0);
+  await ctx.close();
+
+  const mobile = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  const m = await mobile.newPage();
+  await m.goto("/");
+  await m.locator('[data-menu-toggle="path"]').tap();
+  await expect(m.locator('[data-nav-menu="path"] .nav-menu__list a')).toHaveCount(3);
+  await m.locator('[data-nav-menu="path"] .nav-menu__list a').first().tap();
+  await expect(m).toHaveURL(/\/p\/[^/]+\/$/);
+  await expect(m.locator(".nav-menu")).toHaveCount(0);
+  await mobile.close();
+});
+
+test("首页底部国家跑马灯：英文名 + 国旗，减少动态效果时不滚动", async ({ browser }) => {
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await ctx.newPage();
+  await page.goto("/");
+  const marquee = page.locator("[data-country-marquee]");
+  await expect(marquee.locator("ul").first().locator("li")).toHaveCount(6);
+  await expect(marquee.locator("ul").first()).toContainText("Nigeria");
+  await expect(marquee.locator("ul").first().locator(".flag-icon")).toHaveCount(6);
+  expect(await marquee.locator(".country-marquee__track").evaluate((el) => getComputedStyle(el).animationName)).toBe("country-marquee");
+  await ctx.close();
+
+  const reduced = await browser.newContext({ reducedMotion: "reduce" });
+  const p2 = await reduced.newPage();
+  await p2.goto("/");
+  expect(await p2.locator(".country-marquee__track").evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
+  await reduced.close();
+});

@@ -2,16 +2,45 @@
 // 各国核心管控卡：监管机构与制度、2～4 行要点（每行链接到对应条目）、相关港口。
 // 整张卡点进国别页；行内条目和港口链接浮在卡片链接之上，可单独点击。
 // 需要留意近期变化的国家加 is-attention：卡片顶边一条橙色细线。
-import { computed } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import type { CountryControl, PortCard } from "@/api/types";
 import AppIcon from "@/components/AppIcon.vue";
 
 const props = defineProps<{
   controls: CountryControl[];
   ports?: PortCard[] | null;
-  /** 手机上横向滑动（首页）；默认在窄屏单列排列（国别总览页） */
+  /** 横向滚动（首页，所有宽度），配左右翻页按钮；默认按网格排列（国别总览页） */
   scroll?: boolean;
 }>();
+
+// 横向滚动：左右按钮按一屏宽翻页，滚到头的一侧按钮置灰
+const scroller = ref<HTMLElement | null>(null);
+const atStart = ref(true);
+const atEnd = ref(false);
+
+function updateEdges() {
+  const el = scroller.value;
+  if (!el) return;
+  atStart.value = el.scrollLeft <= 4;
+  atEnd.value = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
+}
+
+function page(direction: 1 | -1) {
+  const el = scroller.value;
+  if (!el) return;
+  el.scrollBy({ left: direction * el.clientWidth * 0.9, behavior: "smooth" });
+}
+
+let ro: ResizeObserver | null = null;
+onMounted(() => {
+  if (!props.scroll) return;
+  updateEdges();
+  if ("ResizeObserver" in window) {
+    ro = new ResizeObserver(updateEdges);
+    if (scroller.value) ro.observe(scroller.value);
+  }
+});
+onBeforeUnmount(() => ro?.disconnect());
 
 const portNames = computed(
   () => new Map((props.ports ?? []).map((port) => [port.slug, port.name])),
@@ -20,9 +49,11 @@ const portNames = computed(
 
 <template>
   <ul
+    ref="scroller"
     class="control-cards"
     :class="{ 'control-cards--scroll': props.scroll }"
     data-control-cards
+    @scroll.passive="updateEdges"
   >
     <li
       v-for="country in props.controls"
@@ -93,4 +124,36 @@ const portNames = computed(
       </p>
     </li>
   </ul>
+  <div
+    v-if="props.scroll"
+    class="control-scroller__nav"
+  >
+    <button
+      type="button"
+      class="control-scroller__btn"
+      :disabled="atStart"
+      aria-label="上一组国家"
+      data-control-prev
+      @click="page(-1)"
+    >
+      <AppIcon
+        name="chevron-right"
+        :size="20"
+        class="control-scroller__prev-icon"
+      />
+    </button>
+    <button
+      type="button"
+      class="control-scroller__btn"
+      :disabled="atEnd"
+      aria-label="下一组国家"
+      data-control-next
+      @click="page(1)"
+    >
+      <AppIcon
+        name="chevron-right"
+        :size="20"
+      />
+    </button>
+  </div>
 </template>
