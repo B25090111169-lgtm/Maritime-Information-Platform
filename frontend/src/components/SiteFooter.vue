@@ -1,14 +1,14 @@
 <script setup lang="ts">
-// 页脚：保留来源规则、更新日志、提交入口与非官方提示；“实用工具”放换汇比较（不进主导航）。
+// 页脚：站名与定位、来源规则、更新日志、提交入口；“实用工具”列出出运核查与换汇比较。
 </script>
 
 <template>
   <footer class="site-footer">
     <div class="site-footer__inner">
       <p class="site-footer__brand">
-        非洲建材出海决策知识库
+        出海出运核查工具
       </p>
-      <p>非官方决策参考；关键结论请对照原始来源核验。</p>
+      <p>跨境合规核查工具，首个品类为非洲建材。非官方站点；关键结论请对照原始来源核验。</p>
       <nav aria-label="信任与参与">
         <RouterLink to="/sources/">
           来源规则
@@ -25,6 +25,9 @@
         data-footer-tools
       >
         <span class="site-footer__label">实用工具</span>
+        <RouterLink to="/check/">
+          出运核查
+        </RouterLink>
         <RouterLink to="/tools/fx/">
           换汇比较（人民币→港币）
         </RouterLink>

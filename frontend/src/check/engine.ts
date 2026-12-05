@@ -1,6 +1,6 @@
 // 出运核查规则层：纯函数，在浏览器内运行，不上传、不保存用户输入。
 // 只读站内公开数据（各国核心管控、港口页、条目），按固定规则生成结论与待办；
-// 不是 AI，不做 HS 归类，不给任何有“放行”含义的结论。
+// 不做 HS 归类，不给任何有“放行”含义的结论。
 
 import type { CountryControl, EntryDetail, PortDetail, ReviewState } from "@/api/types";
 
@@ -550,7 +550,7 @@ export function checklistText(result: CheckResult, origin: string): string {
   const lines: string[] = [];
   const { input } = result;
   lines.push(
-    `出运核查清单（规则核查，非 AI；以原文为准）`,
+    `出运核查清单（规则核查，以原文为准）`,
     `条件：${input.from} → ${result.destName ?? "进口国未定"}｜产品：${input.product || "未填"}｜HS：${input.hs || "不知道"}｜阶段：${STAGE_LABELS[input.stage]}｜证书：${CERT_LABELS[input.cert]}`,
     `结论：${result.verdict.headline}`,
     "",

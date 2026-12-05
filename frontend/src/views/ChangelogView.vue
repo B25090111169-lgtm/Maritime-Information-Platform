@@ -1,5 +1,6 @@
 <script setup lang="ts">
-// 更新日志：日期倒序，含类型、编辑者、变更前后与条目链接；草稿变更不可见。
+// 更新日志：日期倒序，含类型、变更前后、起草方式与条目链接；草稿变更不可见。
+// 署名不再写具体 AI 产品名，改为流程说明（AI 起草，维护者对照原文核验）；人工起草的记录照常显示维护者。
 import { computed } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { api } from "@/api/client";
@@ -17,6 +18,12 @@ const { data, status, error, reload } = useAsyncData(
   { watch: () => page.value },
 );
 
+// 数据里记录的起草方是 AI 工具时，统一显示为“AI 起草”
+const AI_DRAFTERS = new Set(["kimi", "claude", "chatgpt", "gpt", "deepseek", "ai"]);
+function drafterLabel(editor: string): string {
+  return AI_DRAFTERS.has(editor.trim().toLowerCase()) ? "AI 起草" : editor;
+}
+
 function changePage(next: number): void {
   void router.push({ path: "/changelog/", query: { ...route.query, page: String(next) } });
 }
@@ -30,6 +37,9 @@ function changePage(next: number): void {
       </p>
       <h1>更新日志</h1>
       <p>所有记录来自站内更新数据，按日期倒序排列；这是内容维护记录，不是政策实时监测。</p>
+      <p data-changelog-process>
+        维护流程：AI 起草，维护者对照官方原文核验后发布。每个条目实际核对的日期以条目页的“核验日期”为准。
+      </p>
     </header>
 
     <section
@@ -69,8 +79,8 @@ function changePage(next: number): void {
                     <dd>{{ change.after }}</dd>
                   </div>
                   <div>
-                    <dt>编辑者</dt>
-                    <dd>{{ change.editor }}</dd>
+                    <dt>起草</dt>
+                    <dd>{{ drafterLabel(change.editor) }}</dd>
                   </div>
                 </dl>
               </div>

@@ -66,7 +66,7 @@ test("入口：导航、国别摘要、搜索少结果提示、页脚实用工�
   await expect(page.locator("[data-country-check]")).toContainText("比较蒙巴萨与达累斯萨拉姆");
   await page.goto(`${BASE}/search/?q=${encodeURIComponent("不存在的关键词xyz")}`);
   await expect(page.locator("[data-search-check-hint]")).toBeVisible();
-  await page.locator("[data-footer-tools] a").click();
+  await page.locator("[data-footer-tools] a[href$='/tools/fx/']").click();
   await expect(page).toHaveURL(/\/tools\/fx\/$/);
 });
 

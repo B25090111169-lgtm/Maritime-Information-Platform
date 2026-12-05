@@ -56,7 +56,7 @@ function changePage(next: number): void {
   <main class="page-shell">
     <header class="page-heading">
       <p class="eyebrow">
-        知识库检索
+        条文检索
       </p>
       <h1>全文搜索</h1>
       <p>搜索公开条目，并用筛选条件缩小结果范围。</p>

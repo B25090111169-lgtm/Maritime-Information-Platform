@@ -77,7 +77,7 @@ onMounted(async () => {
             <path d="M3 19h18M3 14h18M3 9h18M3 9v10M21 9v10M9 14v5M15 14v5M12 9v5M7 9V5h10v4" />
           </svg>
         </span>
-        <span class="site-header__brand-name">非洲建材出海决策知识库</span>
+        <span class="site-header__brand-name">出海出运核查工具</span>
       </RouterLink>
       <div class="site-header__actions">
         <RouterLink
