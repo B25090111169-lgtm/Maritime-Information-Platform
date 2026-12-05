@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// 页头：主导航（国别、港口、路径指向总览页）、国别与路径快捷入口、深浅色主题切换。
+// 页头：品牌、胶囊主导航（国别、港口、路径指向总览页）、提交线索与深浅色切换；下方是国别与路径快捷入口。
 import { computed, nextTick, onMounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
 import { api } from "@/api/client";
@@ -14,6 +14,8 @@ const route = useRoute();
 const inCountry = computed(() => route.path.startsWith("/country/"));
 const inPath = computed(() => route.path.startsWith("/p/"));
 const inPort = computed(() => route.path.startsWith("/port/"));
+// 首页首屏已有常用查询和各国管控卡，不再重复显示快捷入口条
+const isHome = computed(() => route.path === "/");
 
 // 导航条在手机上横向滚动：切换页面后把当前高亮项滚进可视区，避免高亮项藏在屏幕外
 const mainNav = ref<HTMLElement | null>(null);
@@ -75,20 +77,28 @@ onMounted(async () => {
         </span>
         <span class="site-header__brand-name">非洲建材出海决策知识库</span>
       </RouterLink>
-      <button
-        type="button"
-        class="theme-toggle"
-        data-theme-toggle
-        :aria-pressed="theme === 'dark'"
-        :aria-label="theme === 'dark' ? '切换为浅色主题' : '切换为深色主题'"
-        @click="toggleTheme"
-      >
-        <AppIcon
-          :name="theme === 'dark' ? 'sun' : 'moon'"
-          :size="20"
-        />
-        <span class="theme-toggle__label">{{ theme === "dark" ? "浅色" : "深色" }}</span>
-      </button>
+      <div class="site-header__actions">
+        <RouterLink
+          class="header-cta"
+          to="/submit/"
+        >
+          提交线索
+        </RouterLink>
+        <button
+          type="button"
+          class="theme-toggle"
+          data-theme-toggle
+          :aria-pressed="theme === 'dark'"
+          :aria-label="theme === 'dark' ? '切换为浅色主题' : '切换为深色主题'"
+          @click="toggleTheme"
+        >
+          <AppIcon
+            :name="theme === 'dark' ? 'sun' : 'moon'"
+            :size="20"
+          />
+          <span class="theme-toggle__label">{{ theme === "dark" ? "浅色" : "深色" }}</span>
+        </button>
+      </div>
       <nav
         ref="mainNav"
         class="site-header__nav"
@@ -128,7 +138,7 @@ onMounted(async () => {
     </div>
   </header>
   <div
-    v-if="catalog"
+    v-if="catalog && !isHome"
     class="site-header__subbar"
   >
     <div class="site-header__inner">

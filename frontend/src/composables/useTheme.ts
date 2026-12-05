@@ -1,4 +1,4 @@
-// 深浅色主题状态管理：视觉系统以深色为默认主题；浅色作为可选项保留，
+// 深浅色主题状态管理：视觉系统以蓝白浅色为默认主题；深色作为可选项保留，
 // 手动切换后持久化至 localStorage，与 index.html 首屏防闪烁脚本保持同一键名。
 
 import { readonly, ref } from "vue";
@@ -7,7 +7,7 @@ export type Theme = "light" | "dark";
 
 export const THEME_STORAGE_KEY = "abm-theme";
 
-const DEFAULT_THEME: Theme = "dark";
+const DEFAULT_THEME: Theme = "light";
 
 const currentTheme = ref<Theme>(DEFAULT_THEME);
 const hasExplicitPreference = ref(false);

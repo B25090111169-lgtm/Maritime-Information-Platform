@@ -51,7 +51,7 @@ const servedCountries = computed(() =>
         </header>
 
         <section
-          class="port-page__summary glow glow--cobalt"
+          class="port-page__summary"
           aria-label="要点"
         >
           <p>{{ data.summary }}</p>

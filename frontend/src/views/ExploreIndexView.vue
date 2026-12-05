@@ -77,7 +77,6 @@ const heading = computed(() =>
         <article
           v-for="path in data.paths"
           :key="path.slug"
-          class="glow glow--plum"
         >
           <h2>
             <RouterLink :to="`/p/${path.slug}/`">

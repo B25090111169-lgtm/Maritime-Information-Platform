@@ -85,7 +85,6 @@ const otherPaths = computed(
             <article
               v-for="path in otherPaths"
               :key="path.slug"
-              class="glow glow--plum"
             >
               <h3>
                 <RouterLink :to="`/p/${path.slug}/`">

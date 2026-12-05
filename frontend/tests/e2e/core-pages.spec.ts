@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test("首页展示分类、精选路径、近 7 天变更与最新核验条目", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1, name: "非洲建材出海决策知识库" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: /查清非洲建材的\s*准入、清关与港口要求/ })).toBeVisible();
   await expect(page.locator(".category-index li")).toHaveCount(12);
   await expect(page.locator("[data-home-paths] article")).toHaveCount(3);
   await expect(page.locator("[data-home-changes]")).toContainText("不是对政策的实时监测");
@@ -167,9 +167,9 @@ test("首页核心管控卡：五国、行内链接到条目、整卡进入国�
   const cards = page.locator("[data-control-card]");
   await expect(cards).toHaveCount(5);
   await expect(page.locator('[data-control-card="ZA"]')).toHaveCount(0);
-  // 只有需要留意的国家带 ember 角光
-  await expect(page.locator("[data-control-card].glow--ember")).toHaveCount(1);
-  await expect(page.locator('[data-control-card="NG"]')).toHaveClass(/glow--ember/);
+  // 只有需要留意的国家带橙色顶线标记
+  await expect(page.locator("[data-control-card].is-attention")).toHaveCount(1);
+  await expect(page.locator('[data-control-card="NG"]')).toHaveClass(/is-attention/);
 
   await page.locator('[data-control-card="KE"]').getByRole("link", { name: "IDF · 持牌清关代理" }).click();
   await expect(page).toHaveURL(/\/e\/kenya-customs-clearance\/$/);

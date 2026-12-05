@@ -32,11 +32,11 @@ afterEach(() => {
 });
 
 describe("useTheme", () => {
-  it("无本地存储时默认深色主题（不随系统浅色偏好切换）", () => {
-    mockMatchMedia(false);
-    expect(initTheme()).toBe("dark");
-    expect(document.documentElement.dataset.theme).toBe("dark");
-    expect(document.documentElement.style.colorScheme).toBe("dark");
+  it("无本地存储时默认浅色主题（不随系统深色偏好切换）", () => {
+    mockMatchMedia(true);
+    expect(initTheme()).toBe("light");
+    expect(document.documentElement.dataset.theme).toBe("light");
+    expect(document.documentElement.style.colorScheme).toBe("light");
   });
 
   it("优先读取 localStorage 中已保存的主题并支持切换持久化", () => {
@@ -55,10 +55,10 @@ describe("useTheme", () => {
     expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBe("dark");
   });
 
-  it("遇到非法存储值时安全回退到默认深色主题", () => {
+  it("遇到非法存储值时安全回退到默认浅色主题", () => {
     mockMatchMedia(false);
     window.localStorage.setItem(THEME_STORAGE_KEY, "invalid-value");
-    expect(initTheme()).toBe("dark");
-    expect(document.documentElement.dataset.theme).toBe("dark");
+    expect(initTheme()).toBe("light");
+    expect(document.documentElement.dataset.theme).toBe("light");
   });
 });

@@ -1,4 +1,5 @@
-/* 基础排版、可访问性焦点、页头页脚、图标与通用控件。布局间距一律取 --space-*（8pt）。 */
+/* 基础排版、可访问性焦点、页头页脚、图标与通用控件。布局间距一律取 --space-*（8pt）。
+ * 页头：白底 + 底部细线；主导航是一条胶囊，当前页填充主色。没有模糊、渐变或发光。 */
 
 *,
 *::before,
@@ -39,7 +40,7 @@ h4 {
 
 h1 {
   font: var(--type-title);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
 }
 
 h2,
@@ -150,30 +151,17 @@ time {
   transform: translateY(0);
 }
 
-/* 吸顶条（页头、本页目录）：近黑底 + 16px 模糊，滚动内容不透出干扰阅读；
- * 浮层（回到顶部等）：10% 玻璃 + 16px 模糊。不支持模糊时都退回等效纯色。 */
-.site-header,
+/* 吸顶条（页头、本页目录）用不透明底色，滚动内容不透出；回到顶部按钮是唯一带阴影的浮层 */
+.site-header {
+  background: var(--surface);
+}
+
 .entry-toc {
   background: var(--background);
 }
 
 .back-to-top {
   background: var(--surface-raised-solid);
-}
-
-@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .site-header,
-  .entry-toc {
-    background: color-mix(in srgb, var(--background) 84%, transparent);
-    -webkit-backdrop-filter: var(--overlay-blur);
-    backdrop-filter: var(--overlay-blur);
-  }
-
-  .back-to-top {
-    background: var(--surface-raised);
-    -webkit-backdrop-filter: var(--overlay-blur);
-    backdrop-filter: var(--overlay-blur);
-  }
 }
 
 /* 顶部导航栏：移动端保持文档流避免遮挡视口，桌面端在 pages.css 断点启用吸顶 */
@@ -206,7 +194,7 @@ time {
   min-width: 0;
 }
 
-.site-header__top > .theme-toggle {
+.site-header__top > .site-header__actions {
   grid-area: toggle;
 }
 
@@ -220,7 +208,7 @@ time {
   align-items: center;
   gap: var(--space-1);
   color: var(--foreground);
-  font-weight: 500;
+  font-weight: 600;
   font-size: 16px;
   line-height: 24px;
   text-decoration: none;
@@ -236,10 +224,9 @@ time {
   justify-content: center;
   width: 32px;
   height: 32px;
-  border: 1px solid var(--rule);
   border-radius: var(--radius-sm);
-  background: var(--surface-raised);
-  color: var(--foreground);
+  background: var(--brand);
+  color: var(--on-brand);
   flex: none;
 }
 
@@ -280,7 +267,6 @@ time {
   white-space: nowrap;
 }
 
-.site-header__nav a,
 .site-footer nav a {
   position: relative;
   display: inline-flex;
@@ -295,28 +281,38 @@ time {
   text-decoration: none;
 }
 
+/* 主导航胶囊：每项 40px 高；整条在桌面端有一圈细描边（见 pages.css） */
+.site-header__nav a {
+  position: relative;
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-pill);
+  color: var(--foreground-secondary);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 24px;
+  text-decoration: none;
+}
+
 .site-header__nav a:hover,
 .site-footer nav a:hover {
   color: var(--foreground);
 }
 
-/* 选中态：文字变亮 + 底部 2px 指示线，不只靠颜色 */
-.site-header__nav a.router-link-exact-active,
-.site-header__nav a.is-section-active {
-  color: var(--foreground);
-  font-weight: 500;
+.site-header__nav a:hover {
+  background: var(--surface-hover);
 }
 
-.site-header__nav a.router-link-exact-active::after,
-.site-header__nav a.is-section-active::after {
-  content: "";
-  position: absolute;
-  right: var(--space-1);
-  bottom: var(--space-1);
-  left: var(--space-1);
-  height: 2px;
-  border-radius: 2px;
-  background: var(--foreground);
+/* 选中态：主色填充 + 白字 + 加粗，不只靠颜色 */
+.site-header__nav a.router-link-exact-active,
+.site-header__nav a.is-section-active,
+.site-header__nav a.router-link-exact-active:hover,
+.site-header__nav a.is-section-active:hover {
+  background: var(--solid-bg);
+  color: var(--on-brand);
+  font-weight: 500;
 }
 
 /* 深浅色主题切换按钮 */
@@ -329,7 +325,7 @@ time {
   min-height: 48px;
   padding: 0 var(--space-1);
   border: 1px solid var(--rule);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
   background: var(--surface);
   color: var(--foreground);
   font-size: 14px;
@@ -337,6 +333,33 @@ time {
   line-height: 24px;
   cursor: pointer;
   transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+/* 页头右侧的“提交线索”：描边胶囊按钮，手机上隐藏（底部页脚仍有入口） */
+.header-cta {
+  display: none;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-pill);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 24px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.header-cta:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
 }
 
 .theme-toggle:hover {
@@ -352,6 +375,11 @@ time {
 /* 国别与路径快捷导览条（随页面滚动，不占用吸顶高度） */
 .site-header__subbar {
   border-bottom: 1px solid var(--rule);
+  background: var(--surface);
+}
+
+.site-header__subbar .site-header__inner {
+  padding-block: var(--space-1);
 }
 
 .country-nav {
@@ -388,7 +416,7 @@ time {
 .country-nav a {
   flex: none;
   white-space: nowrap;
-  min-height: 40px;
+  min-height: 36px;
   display: inline-flex;
   align-items: center;
   padding: 0 var(--space-2);
@@ -407,9 +435,9 @@ time {
 
 .country-nav a[aria-current="page"],
 .country-nav a.router-link-active {
-  border-color: var(--foreground);
-  background: var(--surface-raised);
-  color: var(--foreground);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
   font-weight: 500;
 }
 
@@ -422,6 +450,7 @@ time {
 .site-footer {
   margin-top: var(--space-8);
   border-top: 1px solid var(--rule);
+  background: var(--surface);
 }
 
 .site-footer__inner {
@@ -438,16 +467,7 @@ time {
   line-height: 24px;
 }
 
-/* 骨架屏动效 */
-@keyframes skeleton-shimmer {
-  0% {
-    background-position: 200% 0;
-  }
-  100% {
-    background-position: -200% 0;
-  }
-}
-
+/* 骨架屏：静态占位条，不做闪烁动画 */
 .skeleton-card {
   margin: var(--space-3) 0;
   padding: var(--space-3);
@@ -471,14 +491,7 @@ time {
 .skeleton-bar {
   height: 16px;
   border-radius: var(--radius-sm);
-  background: linear-gradient(
-    90deg,
-    var(--skeleton-base) 25%,
-    var(--skeleton-highlight) 50%,
-    var(--skeleton-base) 75%
-  );
-  background-size: 200% 100%;
-  animation: skeleton-shimmer 1.6s ease-in-out infinite;
+  background: var(--skeleton-base);
 }
 
 .skeleton-bar--title {
@@ -497,11 +510,6 @@ time {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .skeleton-bar {
-    animation: none;
-    background: var(--skeleton-base);
   }
 
   *,
