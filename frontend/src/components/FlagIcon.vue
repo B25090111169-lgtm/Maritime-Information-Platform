@@ -1,0 +1,226 @@
+<script setup lang="ts">
+// 国旗：内联 SVG 简化绘制（3:2），不依赖系统 Emoji 字体（Windows 不显示旗帜 Emoji），也不引外部资源。
+// 只用于识别，细节（国徽、盾牌纹样）做了简化。未收录的国家显示两位代码。
+withDefaults(defineProps<{ code: string; width?: number }>(), { width: 30 });
+</script>
+
+<template>
+  <svg
+    class="flag-icon"
+    viewBox="0 0 30 20"
+    :width="width"
+    :height="(width * 2) / 3"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <template v-if="code === 'NG'">
+      <rect
+        width="30"
+        height="20"
+        fill="#ffffff"
+      />
+      <rect
+        width="10"
+        height="20"
+        fill="#008751"
+      />
+      <rect
+        x="20"
+        width="10"
+        height="20"
+        fill="#008751"
+      />
+    </template>
+    <template v-else-if="code === 'GH'">
+      <rect
+        width="30"
+        height="6.67"
+        fill="#ce1126"
+      />
+      <rect
+        y="6.67"
+        width="30"
+        height="6.67"
+        fill="#fcd116"
+      />
+      <rect
+        y="13.33"
+        width="30"
+        height="6.67"
+        fill="#006b3f"
+      />
+      <polygon
+        points="15,6.9 15.9,9.3 18.4,9.3 16.4,10.8 17.1,13.2 15,11.8 12.9,13.2 13.6,10.8 11.6,9.3 14.1,9.3"
+        fill="#000000"
+      />
+    </template>
+    <template v-else-if="code === 'KE'">
+      <rect
+        width="30"
+        height="20"
+        fill="#ffffff"
+      />
+      <rect
+        width="30"
+        height="6"
+        fill="#000000"
+      />
+      <rect
+        y="7"
+        width="30"
+        height="6"
+        fill="#bb0000"
+      />
+      <rect
+        y="14"
+        width="30"
+        height="6"
+        fill="#006600"
+      />
+      <ellipse
+        cx="15"
+        cy="10"
+        rx="3.4"
+        ry="7.2"
+        fill="#000000"
+      />
+      <ellipse
+        cx="15"
+        cy="10"
+        rx="2.2"
+        ry="6.4"
+        fill="#bb0000"
+      />
+      <rect
+        x="14.4"
+        y="4"
+        width="1.2"
+        height="12"
+        fill="#ffffff"
+      />
+    </template>
+    <template v-else-if="code === 'TZ'">
+      <rect
+        width="30"
+        height="20"
+        fill="#1eb53a"
+      />
+      <polygon
+        points="30,0 30,20 0,20"
+        fill="#00a3dd"
+      />
+      <line
+        x1="-1"
+        y1="21"
+        x2="31"
+        y2="-1"
+        stroke="#fcd116"
+        stroke-width="7"
+      />
+      <line
+        x1="-1"
+        y1="21"
+        x2="31"
+        y2="-1"
+        stroke="#000000"
+        stroke-width="4.6"
+      />
+    </template>
+    <template v-else-if="code === 'UG'">
+      <rect
+        width="30"
+        height="3.34"
+        fill="#000000"
+      />
+      <rect
+        y="3.33"
+        width="30"
+        height="3.34"
+        fill="#fcdc04"
+      />
+      <rect
+        y="6.66"
+        width="30"
+        height="3.34"
+        fill="#d90000"
+      />
+      <rect
+        y="10"
+        width="30"
+        height="3.34"
+        fill="#000000"
+      />
+      <rect
+        y="13.33"
+        width="30"
+        height="3.34"
+        fill="#fcdc04"
+      />
+      <rect
+        y="16.66"
+        width="30"
+        height="3.34"
+        fill="#d90000"
+      />
+      <circle
+        cx="15"
+        cy="10"
+        r="4"
+        fill="#ffffff"
+      />
+      <circle
+        cx="15"
+        cy="10"
+        r="1.6"
+        fill="#9ca69c"
+      />
+    </template>
+    <template v-else-if="code === 'ZA'">
+      <rect
+        width="30"
+        height="10"
+        fill="#e03c31"
+      />
+      <rect
+        y="10"
+        width="30"
+        height="10"
+        fill="#001489"
+      />
+      <path
+        d="M0 0 L12 10 L0 20 M12 10 H30"
+        fill="none"
+        stroke="#ffffff"
+        stroke-width="6.6"
+      />
+      <path
+        d="M0 0 L12 10 L0 20 M12 10 H30"
+        fill="none"
+        stroke="#007749"
+        stroke-width="4"
+      />
+      <polygon
+        points="0,3.4 8.2,10 0,16.6"
+        fill="#ffb81c"
+      />
+      <polygon
+        points="0,5.2 6,10 0,14.8"
+        fill="#000000"
+      />
+    </template>
+    <template v-else>
+      <rect
+        width="30"
+        height="20"
+        fill="#e6e6e6"
+      />
+      <text
+        x="15"
+        y="13.5"
+        text-anchor="middle"
+        font-size="8"
+        fill="#333333"
+      >{{ code }}</text>
+    </template>
+  </svg>
+</template>

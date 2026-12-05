@@ -108,6 +108,211 @@
   }
 }
 
+/* ---------- 主导航下拉菜单：悬停（桌面）/ 点箭头（触屏、键盘）展开，面板通栏贴在页头底边 ---------- */
+.nav-item {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: stretch;
+}
+
+.site-header__nav .nav-item > a {
+  padding-right: 2px;
+}
+
+.site-header__nav .nav-item > a::after {
+  right: -26px;
+}
+
+.nav-item__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: rgb(255 255 255 / 60%);
+  cursor: pointer;
+}
+
+.nav-item__toggle .icon {
+  transition: transform 0.2s var(--ease-editorial);
+}
+
+.nav-item:hover .nav-item__toggle,
+.nav-item.is-open .nav-item__toggle {
+  color: var(--on-brand);
+}
+
+.nav-item.is-open .nav-item__toggle .icon {
+  transform: rotate(180deg);
+}
+
+.nav-item.is-open > a::after {
+  transform: scaleX(1);
+}
+
+/* 手机：页头不吸顶（不遮挡视口），菜单在页头里向下展开、把正文往下推；桌面：浮在正文上方 */
+.nav-menu {
+  position: static;
+  border-top: 3px solid var(--electric);
+  border-bottom: 1px solid var(--rule-strong);
+  background: var(--surface);
+  color: var(--foreground);
+}
+
+.nav-menu__inner {
+  display: grid;
+  gap: var(--space-2);
+  padding-block: var(--space-3) var(--space-4);
+}
+
+.nav-menu__title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  color: var(--foreground);
+  font: var(--type-section);
+}
+
+.nav-menu__title > span {
+  color: var(--accent);
+  font: var(--type-eyebrow);
+  letter-spacing: 0.14em;
+}
+
+.nav-menu__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+  list-style: none;
+}
+
+.nav-menu__list a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 56px;
+  padding: var(--space-1) 0;
+  border-bottom: 1px solid var(--rule);
+  color: var(--foreground);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.nav-menu__list a > .icon {
+  margin-left: auto;
+  color: var(--accent);
+  transition: transform 0.2s var(--ease-editorial);
+}
+
+.nav-menu__list a:hover {
+  color: var(--accent);
+}
+
+.nav-menu__list a:hover > .icon {
+  transform: translateX(4px);
+}
+
+.nav-menu__list .flag-icon {
+  flex: none;
+  outline: 1px solid rgb(0 0 0 / 10%);
+}
+
+.nav-menu__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.nav-menu__label {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.nav-menu__hint {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.nav-menu__all {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  justify-self: start;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.site-header .nav-menu :focus-visible {
+  outline-color: var(--electric);
+}
+
+@media (min-width: 40rem) {
+  .nav-menu__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-4);
+  }
+}
+
+@media (min-width: 64rem) {
+  .nav-item__toggle {
+    min-height: 72px;
+  }
+
+  .nav-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    z-index: 40;
+    box-shadow: var(--shadow-md);
+  }
+
+  .nav-menu__inner {
+    grid-template-columns: minmax(14rem, 1fr) minmax(0, 3fr);
+    column-gap: var(--space-8);
+    padding-block: var(--space-5) var(--space-6);
+  }
+
+  .nav-menu__title {
+    grid-row: span 2;
+  }
+
+  .nav-menu__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav-menu {
+    animation: nav-menu-in 0.22s var(--ease-editorial) both;
+  }
+}
+
+@keyframes nav-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* 国别与路径快捷条：白底 + 1px 底线 + 锐利水平标签；当前项浅灰底 + 电光蓝字 */
 .site-header__subbar {
   border-bottom: 1px solid var(--rule);
@@ -135,46 +340,13 @@
 }
 
 /* =====================================================================
- * 2. 首屏：深海蓝 + 纯色细线波纹，左对齐眉标 / 衬线大标题 / 直角搜索 / 三条核验原则
+ * 2. 首屏：纯色深海蓝（不加任何背景图案），左对齐眉标 / 衬线大标题 / 直角搜索 / 三条核验原则
  * ===================================================================== */
 .home-hero {
   position: relative;
   overflow: hidden;
   isolation: isolate;
   background: var(--navy-900);
-}
-
-.home-hero__lines {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-  opacity: 0.32;
-  pointer-events: none;
-}
-
-.home-hero__line {
-  fill: none;
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
-}
-
-.home-hero__line--electric {
-  stroke: var(--electric);
-}
-
-.home-hero__line--cyan {
-  stroke: var(--cyan-accent);
-}
-
-@media (min-width: 64rem) {
-  /* 桌面：波纹只铺在右侧，左侧文字区保持干净 */
-  .home-hero__lines {
-    left: 42%;
-    width: 58%;
-    opacity: 0.7;
-  }
 }
 
 .home-hero__inner {
@@ -980,6 +1152,159 @@ textarea:focus-visible {
     animation: fade-up 0.5s var(--ease-editorial) both;
   }
 
+}
+
+/* 首页管控卡横向滚动：卡片从右侧滑入渐显；下方左右翻页按钮 */
+@media (prefers-reduced-motion: no-preference) {
+  .control-cards--scroll [data-reveal="pending"] {
+    transform: translateX(48px);
+  }
+}
+
+.control-scroller__nav {
+  display: none;
+  justify-content: flex-end;
+  gap: var(--space-1);
+  margin-top: var(--space-3);
+}
+
+.control-scroller__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--foreground);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--foreground);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.control-scroller__btn:hover:not(:disabled) {
+  border-color: var(--electric);
+  background: var(--electric);
+  color: #ffffff;
+}
+
+.control-scroller__btn:disabled {
+  border-color: var(--rule-strong);
+  color: var(--rule-strong);
+  cursor: default;
+}
+
+.control-scroller__prev-icon {
+  transform: rotate(180deg);
+}
+
+@media (min-width: 40rem) {
+  .control-scroller__nav {
+    display: flex;
+  }
+}
+
+/* 页面最底部的国家跑马灯：英文无衬线斜体 + 国旗，悬停暂停；减少动态效果时静止换行排列 */
+.country-marquee {
+  overflow: hidden;
+  border-top: 1px solid var(--rule-black);
+  background: var(--surface);
+}
+
+.country-marquee__track {
+  display: flex;
+  width: max-content;
+}
+
+.country-marquee__list {
+  display: flex;
+  flex: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.country-marquee__list li {
+  display: flex;
+  align-items: center;
+}
+
+.country-marquee__list li::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin-inline: var(--space-4);
+  background: var(--electric);
+}
+
+.country-marquee__list a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-block: var(--space-4);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  font-size: 28px;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.country-marquee__list a:hover {
+  color: var(--electric);
+}
+
+.country-marquee__list .flag-icon {
+  flex: none;
+  outline: 1px solid rgb(0 0 0 / 10%);
+}
+
+@media (min-width: 40rem) {
+  .country-marquee__list a {
+    font-size: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .country-marquee__track {
+    animation: country-marquee 36s linear infinite;
+  }
+
+  .country-marquee:hover .country-marquee__track,
+  .country-marquee:focus-within .country-marquee__track {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .country-marquee__track {
+    width: auto;
+  }
+
+  .country-marquee__list {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .country-marquee__list[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+@keyframes country-marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 /* 滚动渐显：data-reveal 由 composables/useScrollReveal.ts 加上和移除。
