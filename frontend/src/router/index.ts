@@ -17,6 +17,8 @@ export const ROUTE_NAMES = {
   country: "country",
   paths: "paths",
   path: "path",
+  ports: "ports",
+  port: "port",
   providers: "providers",
   search: "search",
   sources: "sources",
@@ -52,6 +54,16 @@ const routes: RouteRecordRaw[] = [
     props: { kind: "path" },
   },
   { path: "/p/:slug/", name: ROUTE_NAMES.path, component: () => import("@/views/PathView.vue") },
+  {
+    path: "/port/",
+    name: ROUTE_NAMES.ports,
+    component: () => import("@/views/PortIndexView.vue"),
+  },
+  {
+    path: "/port/:slug/",
+    name: ROUTE_NAMES.port,
+    component: () => import("@/views/PortView.vue"),
+  },
   {
     path: "/providers/",
     name: ROUTE_NAMES.providers,

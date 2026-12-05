@@ -6,6 +6,7 @@ import type {
   ApiErrorBody,
   CatalogData,
   ChangeRecord,
+  CountryControl,
   CountryData,
   EntryCard,
   EntryDetail,
@@ -15,6 +16,8 @@ import type {
   HomeData,
   Page,
   PathData,
+  PortCard,
+  PortDetail,
   ProviderData,
   SearchData,
   SearchHit,
@@ -280,6 +283,10 @@ export const api = {
     loadJson<CountryData>(`countries/${safeSegment(code.trim().toUpperCase())}.json`, signal),
   path: (slug: string, signal?: AbortSignal) =>
     loadJson<PathData>(`paths/${safeSegment(slug)}.json`, signal),
+  controls: (signal?: AbortSignal) => loadJson<CountryControl[]>("controls.json", signal),
+  ports: (signal?: AbortSignal) => loadJson<PortCard[]>("ports.json", signal),
+  port: (slug: string, signal?: AbortSignal) =>
+    loadJson<PortDetail>(`ports/${safeSegment(slug)}.json`, signal),
   providers: async (queryOrSignal?: ProviderQuery | AbortSignal, signal?: AbortSignal) => {
     const isSignal = queryOrSignal instanceof AbortSignal;
     const query = isSignal ? undefined : queryOrSignal;

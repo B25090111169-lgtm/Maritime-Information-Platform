@@ -2,7 +2,14 @@ import { expect, test } from "@playwright/test";
 
 // 390 × 844 手机视口下的可达性与可读性检查。
 test("手机视口下核心页面可读且无横向溢出", async ({ page }) => {
-  for (const path of ["/", "/c/product-certification/", "/e/kenya-pvoc-building-materials/"]) {
+  for (const path of [
+    "/",
+    "/c/product-certification/",
+    "/e/kenya-pvoc-building-materials/",
+    "/country/",
+    "/port/",
+    "/port/mombasa/",
+  ]) {
     await page.goto(path);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     const overflow = await page.evaluate(

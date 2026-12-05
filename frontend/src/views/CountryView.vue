@@ -15,6 +15,13 @@ const { data, status, error, reload } = useAsyncData(
   (signal) => api.country(code.value, signal),
   { watch: () => code.value },
 );
+// 该国的核心管控与主要进口港（读取失败时不显示）
+const { data: controls } = useAsyncData((signal) => api.controls(signal));
+const { data: ports } = useAsyncData((signal) => api.ports(signal));
+const control = computed(() => controls.value?.find((item) => item.code === code.value) ?? null);
+const countryPorts = computed(() =>
+  (ports.value ?? []).filter((port) => control.value?.ports.includes(port.slug)),
+);
 </script>
 
 <template>
@@ -33,6 +40,53 @@ const { data, status, error, reload } = useAsyncData(
           <h1>{{ data.name }}建材出海决策参考</h1>
           <p>内容按四个办理主题归组；没有公开依据的主题保留明确空状态。</p>
         </header>
+        <section
+          v-if="control"
+          class="country-summary"
+          aria-label="核心管控"
+          data-country-summary
+        >
+          <p class="country-summary__regulator">
+            {{ control.regulator }} · {{ control.mode }}
+          </p>
+          <dl class="control-card__rows">
+            <div
+              v-for="row in control.controls"
+              :key="row.label"
+              :class="{ 'is-attention': row.label === '注意' }"
+            >
+              <dt>{{ row.label }}</dt>
+              <dd>
+                <RouterLink
+                  class="control-card__inner-link"
+                  :to="`/e/${row.entry_slug}/`"
+                >
+                  {{ row.text }}
+                </RouterLink>
+              </dd>
+            </div>
+            <div v-if="countryPorts.length > 0">
+              <dt>港口</dt>
+              <dd>
+                <template
+                  v-for="(port, index) in countryPorts"
+                  :key="port.slug"
+                >
+                  <span
+                    v-if="index > 0"
+                    aria-hidden="true"
+                  > · </span>
+                  <RouterLink
+                    class="control-card__inner-link"
+                    :to="`/port/${port.slug}/`"
+                  >
+                    {{ port.name }}
+                  </RouterLink>
+                </template>
+              </dd>
+            </div>
+          </dl>
+        </section>
         <section
           v-for="section in data.sections"
           :key="section.key"

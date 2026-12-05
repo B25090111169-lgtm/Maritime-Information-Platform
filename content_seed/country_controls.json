@@ -1,0 +1,133 @@
+[
+  {
+    "code": "NG",
+    "name": "尼日利亚",
+    "regulator": "SON · SONCAP",
+    "mode": "装运前认证",
+    "attention": true,
+    "ports": [
+      "lagos-apapa"
+    ],
+    "controls": [
+      {
+        "label": "认证",
+        "text": "PC + 逐批 SC",
+        "entry": "nigeria-soncap-building-materials"
+      },
+      {
+        "label": "单据",
+        "text": "Form M · PAAR",
+        "entry": "nigeria-soncap-building-materials"
+      },
+      {
+        "label": "注意",
+        "text": "2026-03-27 起证书须在 NSW 激活",
+        "entry": "nigeria-soncap-building-materials"
+      }
+    ]
+  },
+  {
+    "code": "GH",
+    "name": "加纳",
+    "regulator": "GSA · 高风险货物 HRG",
+    "mode": "随证进口 · 到港核验",
+    "attention": false,
+    "ports": [
+      "tema"
+    ],
+    "controls": [
+      {
+        "label": "认证",
+        "text": "随附 CoA 或 CoC",
+        "entry": "ghana-building-materials-conformity"
+      },
+      {
+        "label": "单据",
+        "text": "进口商注册与申报",
+        "entry": "ghana-building-materials-conformity"
+      },
+      {
+        "label": "放行",
+        "text": "缺证须检测合格，GSA 放行后清关",
+        "entry": "ghana-building-materials-conformity"
+      }
+    ]
+  },
+  {
+    "code": "KE",
+    "name": "肯尼亚",
+    "regulator": "KEBS · PVoC",
+    "mode": "装运前认证",
+    "attention": false,
+    "ports": [
+      "mombasa"
+    ],
+    "controls": [
+      {
+        "label": "认证",
+        "text": "装运前取得 CoC",
+        "entry": "kenya-pvoc-building-materials"
+      },
+      {
+        "label": "单据",
+        "text": "IDF · 持牌清关代理",
+        "entry": "kenya-customs-clearance"
+      },
+      {
+        "label": "放行",
+        "text": "KRA 申报、缴税、查验",
+        "entry": "kenya-customs-clearance"
+      }
+    ]
+  },
+  {
+    "code": "TZ",
+    "name": "坦桑尼亚",
+    "regulator": "TBS · PVoC",
+    "mode": "装运前认证",
+    "attention": false,
+    "ports": [
+      "dar-es-salaam"
+    ],
+    "controls": [
+      {
+        "label": "认证",
+        "text": "装运前取得 CoC",
+        "entry": "tanzania-pvoc-building-materials"
+      },
+      {
+        "label": "单据",
+        "text": "RFC · 最终文件",
+        "entry": "tanzania-pvoc-building-materials"
+      }
+    ]
+  },
+  {
+    "code": "UG",
+    "name": "乌干达",
+    "regulator": "UNBS · PVoC",
+    "mode": "装运前认证",
+    "attention": false,
+    "ports": [
+      "mombasa",
+      "dar-es-salaam"
+    ],
+    "controls": [
+      {
+        "label": "认证",
+        "text": "按 PVoC 取得 CoC",
+        "entry": "uganda-pvoc-building-materials"
+      },
+      {
+        "label": "单据",
+        "text": "UNBS ePortal · ICC",
+        "entry": "uganda-pvoc-building-materials"
+      },
+      {
+        "label": "放行",
+        "text": "UNBS 进口检验",
+        "entry": "uganda-pvoc-building-materials"
+      }
+    ]
+  }
+]

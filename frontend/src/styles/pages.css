@@ -929,3 +929,397 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+/* ---------- 各国核心管控卡（首页、国别总览） ----------
+ * 整卡可点进国别页；行内条目 / 港口链接浮在卡片链接之上。只有 attention 国家带 ember 角光。 */
+.home-controls {
+  padding-block: var(--space-3) var(--space-4);
+}
+
+.control-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--card-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.control-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.control-card:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-hover);
+}
+
+.control-card__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.control-card__name {
+  margin: 0;
+  font: var(--type-section);
+}
+
+.control-card__link {
+  color: var(--foreground);
+  text-decoration: none;
+}
+
+.control-card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.control-card__link:focus-visible {
+  outline: none;
+}
+
+.control-card:has(.control-card__link:focus-visible) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.control-card__code {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 24px;
+}
+
+.control-card__mode {
+  margin-left: auto;
+  padding: 0 var(--space-1);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  color: var(--foreground-secondary);
+  font-size: 12px;
+  line-height: 22px;
+  white-space: nowrap;
+}
+
+.control-card__regulator {
+  margin: 0;
+  color: var(--accent);
+  font-size: 14px;
+  line-height: 24px;
+}
+
+.control-card__rows {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+}
+
+.control-card__rows > div {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: var(--space-1);
+  font-size: 14px;
+  line-height: 24px;
+}
+
+.control-card__rows dt {
+  color: var(--muted);
+}
+
+.control-card__rows dd {
+  margin: 0;
+}
+
+.control-card__rows .is-attention dt,
+.control-card__rows .is-attention .control-card__inner-link {
+  color: var(--warning);
+}
+
+.control-card__inner-link {
+  position: relative;
+  z-index: 1;
+  color: var(--foreground);
+  text-decoration: none;
+}
+
+.control-card__inner-link:hover {
+  text-decoration: underline;
+}
+
+.control-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: auto 0 0;
+  padding-top: var(--space-1);
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 24px;
+}
+
+/* 首页手机：横向滑动，露出下一张卡的一角 */
+@media (max-width: 39.99rem) {
+  .control-cards--scroll {
+    display: flex;
+    overflow-x: auto;
+    margin-inline: calc(-1 * var(--page-gutter));
+    padding-inline: var(--page-gutter);
+    padding-bottom: var(--space-1);
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--page-gutter);
+    scrollbar-width: none;
+  }
+
+  .control-cards--scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .control-cards--scroll .control-card {
+    flex: 0 0 17rem;
+    scroll-snap-align: start;
+  }
+}
+
+@media (min-width: 40rem) {
+  .control-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .control-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 80rem) {
+  .control-cards--scroll {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.country-controls {
+  margin-top: var(--space-3);
+  padding-bottom: var(--space-4);
+}
+
+/* ---------- 港口 ---------- */
+.port-index {
+  display: grid;
+  gap: var(--card-gap);
+  margin: var(--space-3) 0 0;
+  padding: 0 0 var(--space-4);
+  list-style: none;
+}
+
+.port-index__item {
+  position: relative;
+  padding: var(--space-3);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  transition: border-color 0.15s ease;
+}
+
+.port-index__item:hover {
+  border-color: var(--border-strong);
+}
+
+.port-index__item h2 {
+  margin: var(--space-1) 0 0;
+  font: var(--type-section);
+}
+
+.port-index__item p {
+  margin: var(--space-1) 0 0;
+  color: var(--foreground-secondary);
+  font-size: 14px;
+  line-height: 24px;
+}
+
+.port-index__link {
+  color: var(--foreground);
+  text-decoration: none;
+}
+
+.port-index__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.port-index .port-index__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+  color: var(--muted);
+}
+
+.port-index .port-index__en,
+.port-index .port-index__foot {
+  color: var(--muted);
+}
+
+@media (min-width: 40rem) {
+  .port-index {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.port-page {
+  padding-bottom: var(--space-6);
+}
+
+/* 正文类内容限宽便于阅读；关联条目登记簿用满页面宽度，避免表格挤压 */
+.port-page__summary,
+.port-page__section:not(.port-page__section--wide) {
+  max-width: 52rem;
+}
+
+.port-page__en {
+  margin: var(--space-1) 0 0;
+  color: var(--foreground-secondary);
+}
+
+.port-page__summary {
+  margin-top: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.port-page__summary p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 28px;
+}
+
+.port-page__section {
+  padding-block: var(--space-4) 0;
+}
+
+.port-page__section > h2 {
+  margin: 0 0 var(--space-2);
+  font: var(--type-section);
+}
+
+.port-page__controls,
+.port-page__list,
+.port-page__notes {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.port-page__controls li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-2);
+  padding: var(--space-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.port-page__controls a {
+  color: var(--foreground);
+  font-weight: 500;
+}
+
+.port-page__controls span {
+  color: var(--foreground-secondary);
+  font-size: 14px;
+}
+
+.port-page__authorities {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+}
+
+.port-page__authorities > div {
+  display: grid;
+  gap: 0 var(--space-2);
+  padding-block: var(--space-1);
+  border-bottom: 1px solid var(--rule);
+}
+
+.port-page__authorities dt {
+  font-weight: 500;
+}
+
+.port-page__authorities dd {
+  margin: 0;
+  color: var(--foreground-secondary);
+}
+
+@media (min-width: 40rem) {
+  .port-page__authorities > div {
+    grid-template-columns: 14rem minmax(0, 1fr);
+  }
+}
+
+.port-page__list li {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: var(--space-1);
+  align-items: start;
+}
+
+.port-page__list .icon {
+  margin-top: 4px;
+  color: var(--status-current);
+}
+
+.port-page__list strong {
+  display: block;
+  font-weight: 500;
+}
+
+.port-page__list span {
+  display: block;
+  color: var(--foreground-secondary);
+  font-size: 14px;
+  line-height: 24px;
+}
+
+.port-page__notes li {
+  color: var(--foreground-secondary);
+  font-size: 14px;
+  line-height: 24px;
+}
+
+/* 国别页顶部核心管控摘要 */
+.country-summary {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.country-summary__regulator {
+  margin: 0;
+  color: var(--accent);
+  font-size: 14px;
+  line-height: 24px;
+}

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// 页头：主导航（国别、路径指向总览页）、国别与路径快捷入口、深浅色主题切换。
+// 页头：主导航（国别、港口、路径指向总览页）、国别与路径快捷入口、深浅色主题切换。
 import { computed, nextTick, onMounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
 import { api } from "@/api/client";
@@ -13,6 +13,7 @@ const route = useRoute();
 // 进入任一国别 / 路径页时，主导航对应的大类也保持高亮
 const inCountry = computed(() => route.path.startsWith("/country/"));
 const inPath = computed(() => route.path.startsWith("/p/"));
+const inPort = computed(() => route.path.startsWith("/port/"));
 
 // 导航条在手机上横向滚动：切换页面后把当前高亮项滚进可视区，避免高亮项藏在屏幕外
 const mainNav = ref<HTMLElement | null>(null);
@@ -101,6 +102,12 @@ onMounted(async () => {
           :class="{ 'is-section-active': inCountry }"
         >
           国别内容
+        </RouterLink>
+        <RouterLink
+          to="/port/"
+          :class="{ 'is-section-active': inPort }"
+        >
+          港口
         </RouterLink>
         <RouterLink
           to="/p/"

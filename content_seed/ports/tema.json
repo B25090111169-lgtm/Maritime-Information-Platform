@@ -1,0 +1,131 @@
+{
+  "slug": "tema",
+  "name": "特马港",
+  "nameEn": "Port of Tema",
+  "country": "GH",
+  "role": "加纳主要集装箱港",
+  "serves": [
+    "GH"
+  ],
+  "lastVerified": "2026-12-05",
+  "summary": "除自主申报人外须委托持牌报关行；海关按风险分道，红色通道实物查验、黄色通道扫描，放行后由船代放货、港方交付。",
+  "authorities": [
+    {
+      "name": "GPHA 加纳港务局",
+      "duty": "港口作业与货物交付"
+    },
+    {
+      "name": "GRA 海关",
+      "duty": "进口申报、查验与放行"
+    },
+    {
+      "name": "GSA 加纳标准局",
+      "duty": "高风险货物（HRG）检验"
+    }
+  ],
+  "sections": [
+    {
+      "title": "常见单据",
+      "kind": "list",
+      "items": [
+        {
+          "title": "正本提单",
+          "detail": "由船公司签发。"
+        },
+        {
+          "title": "经核证的发票",
+          "detail": "GRA 要求为 attested invoice。"
+        },
+        {
+          "title": "装箱单",
+          "detail": null
+        },
+        {
+          "title": "进口申报表 IDF",
+          "detail": null
+        },
+        {
+          "title": "CoA 或 CoC",
+          "detail": "建材属高风险货物，详见加纳 HRG 条目；缺证须到港检测。"
+        }
+      ]
+    },
+    {
+      "title": "到港办理顺序",
+      "kind": "steps",
+      "items": [
+        {
+          "title": "委托持牌报关行",
+          "detail": "自主申报人除外。"
+        },
+        {
+          "title": "递交申报与单证",
+          "detail": "清关涉及船公司、码头和多家物流服务方。"
+        },
+        {
+          "title": "海关查验与标准检验",
+          "detail": "红色通道强制实物查验，黄色通道数字扫描；需要时由 GSA 检验货物。"
+        },
+        {
+          "title": "放货与交付",
+          "detail": "船代放货后，由港方及其他交付服务方交付出港。"
+        }
+      ]
+    }
+  ],
+  "notes": [],
+  "relatedEntries": [
+    "ghana-building-materials-conformity"
+  ],
+  "sources": [
+    {
+      "publisher": "Ghana Ports and Harbours Authority",
+      "title": "Port Process",
+      "url": "https://ghanaports.gov.gh/page/index/18/3LNYK28F/Port-Process",
+      "publishedAt": null,
+      "quote": "enjoins all importers with the exception of Self-Declarants to engage the services of licensed Customs House Agents"
+    },
+    {
+      "publisher": "Ghana Ports and Harbours Authority",
+      "title": "Port Process",
+      "url": "https://ghanaports.gov.gh/page/index/18/3LNYK28F/Port-Process",
+      "publishedAt": null,
+      "quote": "Original bill of lading (B/L)\nCertified invoice\nImport declaration form (IDF)"
+    },
+    {
+      "publisher": "Ghana Ports and Harbours Authority",
+      "title": "Port Process",
+      "url": "https://ghanaports.gov.gh/page/index/18/3LNYK28F/Port-Process",
+      "publishedAt": null,
+      "quote": "Customs physical examination or scanning of cargo before cargo is allowed to exit the Port."
+    },
+    {
+      "publisher": "Ghana Ports and Harbours Authority",
+      "title": "Port Process",
+      "url": "https://ghanaports.gov.gh/page/index/18/3LNYK28F/Port-Process",
+      "publishedAt": null,
+      "quote": "Release by the Shipping Agent,\nDelivery by the Port and other receipt delivery service providers"
+    },
+    {
+      "publisher": "Ghana Revenue Authority",
+      "title": "Import Procedures",
+      "url": "https://gra.gov.gh/customs/import-procedures/",
+      "publishedAt": null,
+      "quote": "Original waybill or Bill of Lading\nAttested invoice\nPacking list"
+    },
+    {
+      "publisher": "Ghana Revenue Authority",
+      "title": "Import Procedures",
+      "url": "https://gra.gov.gh/customs/import-procedures/",
+      "publishedAt": null,
+      "quote": "Red – Mandatory physical examination.\nYellow – Digital scan."
+    },
+    {
+      "publisher": "U.S. International Trade Administration",
+      "title": "Ghana - Import Requirements and Documentation",
+      "url": "https://www.trade.gov/knowledge-product/ghana-import-requirements-and-documentation",
+      "publishedAt": "2025-08-06",
+      "quote": "Consignment is inspected by the GSA and the FDA or the PPRSD/Veterinary Service Directorate if required"
+    }
+  ]
+}
