@@ -258,7 +258,8 @@ def extract_listing_html(html: str, base_url: str, pattern: str) -> list[dict[st
         url = normalize_url(urljoin(base_url, href.strip()))
         if not regex.search(url):
             continue
-        title = text or _title_from_url(url)
+        title = re.sub(r"^(ler mais|leia mais|saiba mais|read more|more)\s*[:：»›-]?\s*", "", text, flags=re.I)
+        title = title or _title_from_url(url)
         # 卡片式列表常把摘要也包在链接里，太长或被截断（…）时改用链接里的英文短名
         if len(title) < 6 or len(title) > 140 or "..." in title or "…" in title:
             title = _title_from_url(url)

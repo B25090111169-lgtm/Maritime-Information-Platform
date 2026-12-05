@@ -105,3 +105,17 @@ def test_blocked_page_disguised_as_200_is_not_success(tmp_path: Path) -> None:
     feed, _ = pw.run(root, fetch=_fetcher(pages), sleep=lambda _: None, write=False)
     son = next(s for s in feed["sources"] if s["id"] == "son")
     assert son["status"] == "failed" and son["error"]
+
+
+def test_extra_pages_and_read_more_prefix() -> None:
+    pages = pw.with_extra_pages(
+        [], [{"url": "https://alfandegas.mef.gw/pauta-aduaneira/", "title": "Pauta Aduaneira", "countries": ["GW"]}]
+    )
+    assert pages[0]["entries"] == [] and pages[0]["countries"] == ["GW"]
+    items = pw.extract_listing_html(
+        '<a href="/noticias/fmi-aprova">Ler mais: FMI APROVA REVISÃO DO PROGRAMA</a>',
+        "https://www.mef.gw/noticias",
+        r"mef\.gw/noticias/[a-z0-9-]+$",
+    )
+    assert items[0]["title"] == "FMI APROVA REVISÃO DO PROGRAMA"
+    assert pw.is_relevant("Nova pauta aduaneira para importação de cimento")
