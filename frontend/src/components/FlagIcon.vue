@@ -208,6 +208,136 @@ withDefaults(defineProps<{ code: string; width?: number }>(), { width: 30 });
         fill="#000000"
       />
     </template>
+    <template v-else-if="code === 'AO'">
+      <rect
+        width="30"
+        height="10"
+        fill="#cc092f"
+      />
+      <rect
+        y="10"
+        width="30"
+        height="10"
+        fill="#000000"
+      />
+      <polygon
+        points="15.00,6.80 15.75,8.96 18.04,9.01 16.22,10.40 16.88,12.59 15.00,11.28 13.12,12.59 13.78,10.40 11.96,9.01 14.25,8.96"
+        fill="#ffcb00"
+      />
+    </template>
+    <template v-else-if="code === 'MZ'">
+      <rect
+        width="30"
+        height="20"
+        fill="#ffffff"
+      />
+      <rect
+        width="30"
+        height="6"
+        fill="#007168"
+      />
+      <rect
+        y="7"
+        width="30"
+        height="6"
+        fill="#000000"
+      />
+      <rect
+        y="14"
+        width="30"
+        height="6"
+        fill="#fce100"
+      />
+      <polygon
+        points="0,0 12,10 0,20"
+        fill="#d21034"
+      />
+      <polygon
+        points="4.60,7.40 5.21,9.16 7.07,9.20 5.59,10.32 6.13,12.10 4.60,11.04 3.07,12.10 3.61,10.32 2.13,9.20 3.99,9.16"
+        fill="#fce100"
+      />
+    </template>
+    <template v-else-if="code === 'CV'">
+      <rect
+        width="30"
+        height="20"
+        fill="#003893"
+      />
+      <rect
+        y="10"
+        width="30"
+        height="1.6"
+        fill="#ffffff"
+      />
+      <rect
+        y="11.6"
+        width="30"
+        height="1.6"
+        fill="#cf2027"
+      />
+      <rect
+        y="13.2"
+        width="30"
+        height="1.6"
+        fill="#ffffff"
+      />
+      <circle
+        cx="11"
+        cy="12.4"
+        r="4.2"
+        fill="none"
+        stroke="#f7d116"
+        stroke-width="1"
+        stroke-dasharray="1 1.2"
+      />
+    </template>
+    <template v-else-if="code === 'GW'">
+      <rect
+        width="30"
+        height="10"
+        fill="#fcd116"
+      />
+      <rect
+        y="10"
+        width="30"
+        height="10"
+        fill="#009e49"
+      />
+      <rect
+        width="10"
+        height="20"
+        fill="#ce1126"
+      />
+      <polygon
+        points="5.00,7.00 5.71,9.03 7.85,9.07 6.14,10.37 6.76,12.43 5.00,11.20 3.24,12.43 3.86,10.37 2.15,9.07 4.29,9.03"
+        fill="#000000"
+      />
+    </template>
+    <template v-else-if="code === 'ST'">
+      <rect
+        width="30"
+        height="20"
+        fill="#12ad2b"
+      />
+      <rect
+        y="6"
+        width="30"
+        height="8"
+        fill="#ffce00"
+      />
+      <polygon
+        points="0,0 8,10 0,20"
+        fill="#d21034"
+      />
+      <polygon
+        points="14.00,7.60 14.56,9.22 16.28,9.26 14.91,10.30 15.41,11.94 14.00,10.96 12.59,11.94 13.09,10.30 11.72,9.26 13.44,9.22"
+        fill="#000000"
+      />
+      <polygon
+        points="21.00,7.60 21.56,9.22 23.28,9.26 21.91,10.30 22.41,11.94 21.00,10.96 19.59,11.94 20.09,10.30 18.72,9.26 20.44,9.22"
+        fill="#000000"
+      />
+    </template>
     <template v-else>
       <rect
         width="30"

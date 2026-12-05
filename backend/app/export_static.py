@@ -15,6 +15,7 @@ Files written (all are the ``data`` part of the API envelope):
     paths/<slug>.json
     sources.json              every public source (unpaged)
     changelogs.json           every public changelog (unpaged)
+    policy.json               official-notice watch feed (policy_watch/feed.json)
     controls.json             country core-control cards (content_seed/country_controls.json)
     ports.json, ports/<slug>.json  port index and pages (content_seed/ports/)
     index.json                every public entry card + raw text for in-browser
@@ -110,6 +111,20 @@ def _search_index(today_cards: list[dict]) -> list[dict]:
     return rows
 
 
+def _policy_feed(path: Path) -> dict:
+    """官方动态：定时任务写在 policy_watch/feed.json；还没跑过时给空结构。"""
+    if path.exists():
+        return json.loads(path.read_text("utf-8"))
+    return {
+        "generatedAt": None,
+        "baselineAt": None,
+        "note": "官方动态监测尚未运行。",
+        "sources": [],
+        "items": [],
+        "pages": [],
+    }
+
+
 def export(source: Path, out: Path) -> dict:
     from fastapi.testclient import TestClient
 
@@ -174,6 +189,8 @@ def export(source: Path, out: Path) -> dict:
     _write(out, "ports.json", extras["ports"])
     for slug, page in extras["port_pages"].items():
         _write(out, f"ports/{slug}.json", page)
+
+    _write(out, "policy.json", _policy_feed(source.parent / "policy_watch" / "feed.json"))
 
     meta = {
         "built_on": today,

@@ -281,6 +281,12 @@ onMounted(async () => {
         >
           换汇比较
         </RouterLink>
+        <RouterLink
+          to="/updates/"
+          data-nav-updates
+        >
+          官方动态
+        </RouterLink>
         <a
           :href="EXTERNAL.ports"
           target="_blank"

@@ -1,0 +1,102 @@
+# 官方动态监测：每天抓取各国监管机构的通知页和条目引用的官方来源页。
+# - 有新通知或来源页变化：提交 policy_watch/ 下的数据，开一个 Issue 提醒人工核对，
+#   并触发一次网站构建，让“官方动态”页面当天更新。
+# - 不改写任何条目内容，也不改核验日期。
+# - 抓不到的站点如实记在 feed.json 里，网站上显示“未抓到”。
+# 北京时间每天 23:40 运行，早于 00:10 的网站定时构建。
+name: Policy watch
+
+on:
+  schedule:
+    - cron: "40 15 * * *"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "policy_watch/sources.json"
+      - "backend/app/policy_watch.py"
+      - ".github/workflows/policy-watch.yml"
+
+concurrency:
+  group: policy-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      issues: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # PR 里只试抓一遍，把结果写进运行摘要，不提交也不开 Issue
+      - name: Dry run (pull request)
+        if: github.event_name == 'pull_request'
+        working-directory: backend
+        run: |
+          python -m app.policy_watch --root .. --report ../report.md | tee ../summary.txt
+          {
+            echo '## 抓取结果'
+            echo '```'
+            cat ../summary.txt
+            echo '```'
+            cat ../report.md
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "::group::feed.json"
+          cat ../policy_watch/feed.json
+          echo "::endgroup::"
+
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'pull_request'
+        with:
+          name: policy-watch-preview
+          path: |
+            policy_watch/feed.json
+            summary.txt
+
+      - name: Fetch official pages
+        id: watch
+        if: github.event_name != 'pull_request'
+        working-directory: backend
+        run: |
+          python -m app.policy_watch --root .. --report ../report.md | tee ../summary.txt
+          { echo '```'; cat ../summary.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit data
+        id: commit
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "policy-watch[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add policy_watch/
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git commit -q -m "官方动态：$(TZ=Asia/Shanghai date +%F) 自动抓取"
+          for i in 1 2 3; do
+            git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break
+            sleep $((i * 5))
+          done
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Open issue for human review
+        if: github.event_name != 'pull_request' && steps.watch.outputs.news == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="官方动态待核对：$(TZ=Asia/Shanghai date +%F) 新通知 ${{ steps.watch.outputs.new_items }} 条，来源页变化 ${{ steps.watch.outputs.changed_pages }} 个"
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file report.md
+
+      # GITHUB_TOKEN 的推送不会自动触发其他工作流，这里手动触发一次网站构建
+      - name: Rebuild site
+        if: github.event_name != 'pull_request' && steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref "${GITHUB_REF_NAME}"

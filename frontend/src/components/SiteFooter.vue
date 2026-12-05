@@ -16,6 +16,9 @@
         <RouterLink to="/changelog/">
           更新日志
         </RouterLink>
+        <RouterLink to="/updates/">
+          官方动态
+        </RouterLink>
         <RouterLink to="/submit/">
           提交
         </RouterLink>

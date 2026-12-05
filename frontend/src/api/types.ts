@@ -246,3 +246,63 @@ export interface PortDetail extends PortCard {
   related_entries: EntryCard[];
   sources: SourceRecord[];
 }
+
+/** 官方动态（policy_watch/feed.json，由每日定时任务自动抓取，未经人工核实）。 */
+export type PolicyFetchStatus = "ok" | "failed";
+
+export interface PolicySource {
+  id: string;
+  country: string;
+  agency: string;
+  name: string;
+  url: string;
+  homepage: string | null;
+  kind: "rss" | "html";
+  status: PolicyFetchStatus;
+  httpStatus: number | null;
+  error: string;
+  lastAttemptAt: string;
+  lastSuccessAt: string | null;
+  itemCount: number;
+}
+
+export interface PolicyItem {
+  id: string;
+  sourceId: string;
+  country: string;
+  agency: string;
+  title: string;
+  url: string;
+  publishedAt: string | null;
+  firstSeen: string;
+  lastSeen: string;
+  /** 建立监测时页面上已有的通知；不是新发现。 */
+  baseline: boolean;
+  /** 标题命中进口合规关键词（SONCAP、PVoC、关税、建材等），只是提示。 */
+  relevant?: boolean;
+}
+
+export interface PolicyPage {
+  url: string;
+  title: string;
+  publisher: string;
+  countries: string[];
+  entries: string[];
+  status: PolicyFetchStatus;
+  httpStatus: number | null;
+  error: string;
+  kind: "html" | "pdf" | "file" | null;
+  lastAttemptAt: string;
+  lastSuccessAt: string | null;
+  firstCheckedAt: string | null;
+  lastChangedAt: string | null;
+}
+
+export interface PolicyFeed {
+  generatedAt: string | null;
+  baselineAt: string | null;
+  note: string;
+  sources: PolicySource[];
+  items: PolicyItem[];
+  pages: PolicyPage[];
+}
