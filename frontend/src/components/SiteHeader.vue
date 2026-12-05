@@ -107,6 +107,12 @@ onMounted(async () => {
         >
           出运核查
         </RouterLink>
+        <RouterLink
+          to="/tools/fx/"
+          data-nav-fx
+        >
+          换汇比较
+        </RouterLink>
         <a
           :href="EXTERNAL.ports"
           target="_blank"
