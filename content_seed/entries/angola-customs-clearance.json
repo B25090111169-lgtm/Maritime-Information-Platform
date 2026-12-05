@@ -1,0 +1,81 @@
+{
+  "slug": "angola-customs-clearance",
+  "title": "安哥拉进口商登记与清关单证",
+  "categoryId": "customs-clearance",
+  "countries": [
+    "AO"
+  ],
+  "industries": [
+    "建材",
+    "一般货物进口"
+  ],
+  "audience": [
+    "进口商",
+    "清关代理"
+  ],
+  "summary": "进口商须按产品类别在工业和贸易部登记，敏感产品另需进口许可；报关只能由政府认可的报关行办理。装运前检验自 2013 年起不再强制。常用单证包括商业发票、单一申报单、海关估价申报、装运证明、装箱单等。",
+  "bodyMd": "## 先登记，再申请许可\n\n进口商须在工业和贸易部按所经营的产品类别登记。只有已登记的公司才能申请进口许可；许可主要针对食品、医疗器械、药品、农业投入品等敏感产品。建材是否需要许可，应按 HS 编码向主管部门核实。\n\n## 报关行\n\n进口报关单证只能由安哥拉政府认可的报关行办理。\n\n## 常用单证\n\n- 商业发票\n- 海关进口申报单（Documento Único）\n- 海关估价申报（ADV）\n- 装运证明（ARC / 豁免 / CNCA 证书）：运往安哥拉港口的货物须取得安哥拉国家托运人委员会（CNCA）的装运证明\n- 工业和贸易部进口许可（如适用）\n- 装箱单、码头作业收据、SOLAS 证明\n\n## 装运前检验\n\n依据 2013 年第 63/13 号总统令，装运前检验已不再强制。\n\n## 说明\n\n本条依据美国商务部 2024 年 2 月版国别指南；安哥拉海关（AGT）官网本站暂未能直接核实，费用与时限暂无官方来源。",
+  "scope": "适用于经海运进口安哥拉的一般货物与建材。水泥另须符合强制技术法规与认证，见相关条目。",
+  "steps": [
+    {
+      "order": 1,
+      "title": "确认进口商已登记",
+      "detail": "进口商须按产品类别在工业和贸易部登记；敏感产品另申请进口许可。"
+    },
+    {
+      "order": 2,
+      "title": "办理 CNCA 装运证明",
+      "detail": "运往安哥拉港口的货物在装运前办好 CNCA 装运证明（ARC）。"
+    },
+    {
+      "order": 3,
+      "title": "备齐单证",
+      "detail": "商业发票、装箱单、海关估价申报等交给认可报关行。"
+    },
+    {
+      "order": 4,
+      "title": "由认可报关行申报",
+      "detail": "以 Documento Único 申报，缴纳税费后提货。"
+    }
+  ],
+  "cost": null,
+  "duration": null,
+  "pitfalls": [
+    "未登记的进口商不能申请进口许可，发货前先核实客户资质。",
+    "漏办 CNCA 装运证明可能影响到港清关，应在装运前确认。",
+    "本条依据 2024 年版指南，单证要求可能已调整，发运前请与报关行核对。"
+  ],
+  "effectiveFrom": null,
+  "lastVerified": "2026-12-05",
+  "reviewCycleDays": 90,
+  "status": "published",
+  "sources": [
+    {
+      "entryId": "angola-customs-clearance",
+      "publisher": "U.S. International Trade Administration",
+      "title": "Angola - Import Requirements and Documentation",
+      "url": "https://www.trade.gov/country-commercial-guides/angola-import-requirements-and-documentation",
+      "publishedAt": "2024-02-01",
+      "quote": "Only registered companies can apply for an import license which is required for imports of sensitive products"
+    },
+    {
+      "entryId": "angola-customs-clearance",
+      "publisher": "U.S. International Trade Administration",
+      "title": "Angola - Import Requirements and Documentation",
+      "url": "https://www.trade.gov/country-commercial-guides/angola-import-requirements-and-documentation",
+      "publishedAt": "2024-02-01",
+      "quote": "Only customs brokers approved by the Angolan government can process customs documentation for imports."
+    },
+    {
+      "entryId": "angola-customs-clearance",
+      "publisher": "U.S. International Trade Administration",
+      "title": "Angola - Import Requirements and Documentation",
+      "url": "https://www.trade.gov/country-commercial-guides/angola-import-requirements-and-documentation",
+      "publishedAt": "2024-02-01",
+      "quote": "According to Presidential Decree No. 63/13 of June 11, 2013, pre-shipment inspections are no longer mandatory."
+    }
+  ],
+  "relatedIds": [
+    "angola-cement-certification"
+  ]
+}

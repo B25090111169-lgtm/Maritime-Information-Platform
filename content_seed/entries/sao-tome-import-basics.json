@@ -1,0 +1,75 @@
+{
+  "slug": "sao-tome-import-basics",
+  "title": "圣多美和普林西比进口基本要求（资料有限）",
+  "categoryId": "customs-clearance",
+  "countries": [
+    "ST"
+  ],
+  "industries": [
+    "建材",
+    "一般货物进口"
+  ],
+  "audience": [
+    "出口商",
+    "进口商"
+  ],
+  "summary": "圣普进口货物须随附提单和发票；除农产品、危险品等外，一般商品不需进口许可。圣普没有本国的合格评定机构，建材无强制认证依据。海关 2025 年 5 月起使用 ASYCUDAWorld 4.4 系统。",
+  "bodyMd": "## 为什么只是占位\n\n本条是资料有限的占位条目：官方可查的资料很少，美国商务部国别指南为 2022 年版。没有找到针对建材的规定，以下仅供起步核对。\n\n## 单证与许可\n\n所有进入圣普的货物都须随附提单和发票。农产品（含肉类禽类）需进口许可和卫生、植物检疫证书；武器、爆炸物、化学品等危险品需许可。其他商品不需要进口许可。\n\n## 认证\n\n圣普没有开展合格评定或认可的本国机构，总体沿用葡萄牙标准。建材强制认证：暂无官方来源。\n\n## 海关系统\n\n圣普海关总署 2025 年 5 月 1 日上线 ASYCUDAWorld 4.4，并新增圣多美与普林西比两岛间运单转运单据。",
+  "scope": "适用于向圣普出口一般货物与建材时的起步核对。建材专门规定暂无官方来源。",
+  "steps": [
+    {
+      "order": 1,
+      "title": "确认是否属于许可类商品",
+      "detail": "农产品、危险品需许可；建材一般不在此列，仍应向进口商确认。"
+    },
+    {
+      "order": 2,
+      "title": "随货提供提单和发票",
+      "detail": "所有进口货物都须随附。"
+    }
+  ],
+  "cost": null,
+  "duration": null,
+  "pitfalls": [
+    "指南为 2022 年版，现行要求可能已调整，发货前请向进口商和报关行确认。"
+  ],
+  "effectiveFrom": null,
+  "lastVerified": "2026-12-05",
+  "reviewCycleDays": 90,
+  "status": "published",
+  "sources": [
+    {
+      "entryId": "sao-tome-import-basics",
+      "publisher": "U.S. International Trade Administration",
+      "title": "Sao Tome and Principe - Import Requirements and Documentation",
+      "url": "https://www.trade.gov/country-commercial-guides/sao-tome-and-principe-import-requirements-and-documentation",
+      "publishedAt": "2022-08-11",
+      "quote": "A bill of lading and an invoice must accompany all goods entering STP."
+    },
+    {
+      "entryId": "sao-tome-import-basics",
+      "publisher": "U.S. International Trade Administration",
+      "title": "Sao Tome and Principe - Import Requirements and Documentation",
+      "url": "https://www.trade.gov/country-commercial-guides/sao-tome-and-principe-import-requirements-and-documentation",
+      "publishedAt": "2022-08-11",
+      "quote": "STP does not require an import license for other items."
+    },
+    {
+      "entryId": "sao-tome-import-basics",
+      "publisher": "U.S. International Trade Administration",
+      "title": "Sao Tome and Principe - Standards for Trade",
+      "url": "https://www.trade.gov/country-commercial-guides/sao-tome-and-principe-standards-trade",
+      "publishedAt": "2022-08-11",
+      "quote": "There is no STP organization that performs conformity assessments."
+    },
+    {
+      "entryId": "sao-tome-import-basics",
+      "publisher": "ASYCUDA Programme (UNCTAD)",
+      "title": "São Tomé and Príncipe Leverages ASYCUDA to Enhance Customs Efficiency and Compliance (June 2025)",
+      "url": "https://asycuda.org/sao-tome-and-principe-leverages-asycuda-to-enhance-customs-efficiency-and-compliance/",
+      "publishedAt": null,
+      "quote": "has successfully completed the migration to ASYCUDAWorld version 4.4 (AW 4.4) which went live on 1 May 2025"
+    }
+  ],
+  "relatedIds": []
+}

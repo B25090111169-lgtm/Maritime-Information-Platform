@@ -1,0 +1,91 @@
+{
+  "slug": "angola-cement-certification",
+  "title": "安哥拉水泥强制认证与建材认证进展",
+  "categoryId": "product-certification",
+  "countries": [
+    "AO"
+  ],
+  "industries": [
+    "建材",
+    "水泥"
+  ],
+  "audience": [
+    "出口商",
+    "进口商",
+    "制造商"
+  ],
+  "summary": "安哥拉第 23-C/22 号执行令把水泥技术法规定为强制：生产、进口、出口和销售的水泥须符合 NA EN 197-1，并须取得认证；海关（AGT）等机关应要求进口商出示合规证明。其他建材的认证截至 2025 年仍在筹备，尚未正式化。",
+  "bodyMd": "## 水泥：强制技术法规与认证\n\n安哥拉工业和贸易部 2022 年 1 月 17 日发布第 23-C/22 号执行令，批准《水泥技术法规》。法规要求生产、进口、出口和销售的水泥符合安哥拉标准 NA EN 197-1:2007，并规定水泥必须认证；证书可依据安哥拉标准，也可依据等效的外国或国际标准。外文证书须附经认可的译文。\n\n法规第 5 条要求海关总署（AGT）和国家经济与食品安全检查局等机关，向水泥生产商、进口商、出口商和经销商索取符合标准的证明文件；有疑问时可送实验室检测。\n\n## 过渡期\n\n执行令在公布后 180 天生效，认证义务给予 48 个月过渡期。按条文推算，过渡期约在 2026 年 7 月届满；本站未查到延期公告，发货前应向安哥拉进口商或主管部门书面确认现行要求。\n\n## 其他建材：认证仍在筹备\n\n2025 年 2 月，工业和贸易部报道，国家创新与质量研究院（INIQ）已开展建材认证的初步工作，但尚未正式化，下一步是组建技术组、制定战略。钢筋、瓷砖、涂料、玻璃、管材等目前暂无官方来源表明已实行强制认证。\n\n## 认证机构\n\n执行令未写明由哪一机构签发水泥认证；本站暂无官方来源可确认，留空待补。",
+  "scope": "适用于出口安哥拉的水泥（NA EN 197-1 所列通用水泥）。其他建材暂无官方强制认证依据，但仍须满足进口商登记与清关要求，见相关条目。",
+  "steps": [
+    {
+      "order": 1,
+      "title": "确认产品属于水泥技术法规范围",
+      "detail": "按 NA EN 197-1 核对水泥品种与强度等级。"
+    },
+    {
+      "order": 2,
+      "title": "准备认证与检测文件",
+      "detail": "取得依据安哥拉标准或等效国际标准的认证；外文证书附认可译文。"
+    },
+    {
+      "order": 3,
+      "title": "向进口商确认现行要求",
+      "detail": "过渡期按条文约在 2026 年 7 月届满，延期与否以主管部门答复为准。"
+    },
+    {
+      "order": 4,
+      "title": "清关时提交合规证明",
+      "detail": "AGT 等机关可要求出示合规文件，有疑问时抽样检测。"
+    }
+  ],
+  "cost": null,
+  "duration": null,
+  "pitfalls": [
+    "水泥证书若为葡语以外语言，须附经认可的译文。",
+    "认证签发机构在执行令中未写明，不要轻信声称“唯一指定”的第三方。",
+    "其他建材的认证尚未正式化，不应对客户宣称已有强制认证要求或豁免。",
+    "本条未采用缺乏官方依据的费用或办理周期。"
+  ],
+  "effectiveFrom": null,
+  "lastVerified": "2026-12-05",
+  "reviewCycleDays": 90,
+  "status": "published",
+  "sources": [
+    {
+      "entryId": "angola-cement-certification",
+      "publisher": "Ministério da Indústria e Comércio",
+      "title": "Decreto Executivo n.º 23-C/22 de 17 de Janeiro — Regulamento Técnico sobre o Cimento",
+      "url": "https://lex.ao/docs/ministerio-da-industria-e-comercio/2022/decreto-executivo-n-o-23-c-22-de-17-de-janeiro/",
+      "publishedAt": "2022-01-17",
+      "quote": "É obrigatória a certificação do cimento, com base na norma nacional referida no artigo 3.º"
+    },
+    {
+      "entryId": "angola-cement-certification",
+      "publisher": "Ministério da Indústria e Comércio",
+      "title": "Decreto Executivo n.º 23-C/22 de 17 de Janeiro — Regulamento Técnico sobre o Cimento",
+      "url": "https://lex.ao/docs/ministerio-da-industria-e-comercio/2022/decreto-executivo-n-o-23-c-22-de-17-de-janeiro/",
+      "publishedAt": "2022-01-17",
+      "quote": "devem exigir dos produtores, importadores, exportadores e comerciantes de cimento os documentos comprovativos"
+    },
+    {
+      "entryId": "angola-cement-certification",
+      "publisher": "Ministério da Indústria e Comércio",
+      "title": "Indústria e Comércio em Angola avançam com certificação em materiais de construção",
+      "url": "https://mindcom.gov.ao/web/noticias/industria-e-comercio-em-angola-avancam-com-certificacao-em-materiais-de-construcao",
+      "publishedAt": "2025-02-14",
+      "quote": "o INIQ já realizou actividades iniciais relacionadas à certificação, embora essas acções ainda não tenham sido formalizadas"
+    },
+    {
+      "entryId": "angola-cement-certification",
+      "publisher": "Ministério da Indústria e Comércio",
+      "title": "Indústria e Comércio em Angola avançam com certificação em materiais de construção",
+      "url": "https://mindcom.gov.ao/web/noticias/industria-e-comercio-em-angola-avancam-com-certificacao-em-materiais-de-construcao",
+      "publishedAt": "2025-02-14",
+      "quote": "A Constituição de um Grupo Técnico e a Elaboração da Estratégia são os passos seguintes"
+    }
+  ],
+  "relatedIds": [
+    "angola-customs-clearance"
+  ]
+}

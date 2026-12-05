@@ -6,6 +6,11 @@ export const COUNTRY_EN: Record<string, string> = {
   TZ: "Tanzania",
   UG: "Uganda",
   ZA: "South Africa",
+  AO: "Angola",
+  MZ: "Mozambique",
+  CV: "Cabo Verde",
+  GW: "Guinea-Bissau",
+  ST: "São Tomé and Príncipe",
 };
 
 export function countryEnglish(code: string): string {

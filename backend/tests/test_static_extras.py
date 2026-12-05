@@ -31,7 +31,7 @@ def _cards() -> list[dict]:
 def test_seed_extras_validate_and_link_back() -> None:
     extras = build_extras(SEED, _cards())
     codes = [c["code"] for c in extras["controls"]]
-    assert codes == ["NG", "GH", "KE", "TZ", "UG", "ZA"]
+    assert codes == ["NG", "GH", "KE", "TZ", "UG", "ZA", "AO", "MZ", "CV", "GW", "ST"]
     for card in extras["controls"]:
         assert card["entry_count"] >= 1
         assert card["last_verified"]

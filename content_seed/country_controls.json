@@ -156,5 +156,115 @@
         "entry": "south-africa-nrcs-loa-building-materials"
       }
     ]
+  },
+  {
+    "code": "AO",
+    "name": "安哥拉",
+    "regulator": "MINDCOM · AGT",
+    "mode": "水泥强制认证 · 进口商登记",
+    "attention": true,
+    "ports": [],
+    "controls": [
+      {
+        "label": "认证",
+        "text": "水泥须认证（NA EN 197-1）",
+        "entry": "angola-cement-certification"
+      },
+      {
+        "label": "单据",
+        "text": "进口商登记 · 认可报关行 · CNCA 装运证明",
+        "entry": "angola-customs-clearance"
+      },
+      {
+        "label": "注意",
+        "text": "水泥认证过渡期按条文约 2026-07 届满；其他建材认证尚未正式化",
+        "entry": "angola-cement-certification"
+      }
+    ]
+  },
+  {
+    "code": "MZ",
+    "name": "莫桑比克",
+    "regulator": "INNOQ · CAP",
+    "mode": "装运前认证",
+    "attention": true,
+    "ports": [],
+    "controls": [
+      {
+        "label": "认证",
+        "text": "受管建材每批装运前取得 CoC",
+        "entry": "mozambique-cap-building-materials"
+      },
+      {
+        "label": "放行",
+        "text": "无 CoC 不能完成进口清关",
+        "entry": "mozambique-cap-building-materials"
+      },
+      {
+        "label": "注意",
+        "text": "Intertek 为唯一授权认证机构",
+        "entry": "mozambique-cap-building-materials"
+      }
+    ]
+  },
+  {
+    "code": "CV",
+    "name": "佛得角",
+    "regulator": "商会 · ARME",
+    "mode": "资料有限",
+    "attention": false,
+    "ports": [],
+    "controls": [
+      {
+        "label": "单据",
+        "text": "商会签发经营者证书与进口许可",
+        "entry": "cabo-verde-import-basics"
+      },
+      {
+        "label": "认证",
+        "text": "建材强制认证暂无官方来源",
+        "entry": "cabo-verde-import-basics"
+      }
+    ]
+  },
+  {
+    "code": "GW",
+    "name": "几内亚比绍",
+    "regulator": "海关总署 DGA",
+    "mode": "资料有限",
+    "attention": false,
+    "ports": [],
+    "controls": [
+      {
+        "label": "注意",
+        "text": "水泥、钢铁、瓦、砖不享受投资期免税",
+        "entry": "guinea-bissau-import-basics"
+      },
+      {
+        "label": "认证",
+        "text": "认证与单证要求暂无官方来源",
+        "entry": "guinea-bissau-import-basics"
+      }
+    ]
+  },
+  {
+    "code": "ST",
+    "name": "圣多美和普林西比",
+    "regulator": "海关 · ASYCUDA",
+    "mode": "资料有限",
+    "attention": false,
+    "ports": [],
+    "controls": [
+      {
+        "label": "单据",
+        "text": "提单 + 发票；一般商品无需进口许可",
+        "entry": "sao-tome-import-basics"
+      },
+      {
+        "label": "认证",
+        "text": "无本国合格评定机构，建材无强制认证依据",
+        "entry": "sao-tome-import-basics"
+      }
+    ]
   }
 ]

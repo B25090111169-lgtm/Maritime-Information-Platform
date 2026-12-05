@@ -1,0 +1,138 @@
+{
+  "slug": "mozambique-cap-building-materials",
+  "title": "莫桑比克 CAP 强制合格评定与 CoC",
+  "categoryId": "product-certification",
+  "countries": [
+    "MZ"
+  ],
+  "industries": [
+    "建材",
+    "建筑与工程"
+  ],
+  "audience": [
+    "出口商",
+    "进口商",
+    "制造商"
+  ],
+  "summary": "莫桑比克按第 8/2022 号法令实行进口合格评定计划（CAP），由国家标准化与质量研究院（INNOQ）主管、Intertek 独家执行。受管产品每批须在装运前取得 CoC，清关时向海关出示；水泥、钢筋、钢材、瓷砖、塑料管、卫浴等建材在受管清单内。",
+  "bodyMd": "## 谁在管\n\nCAP 的法律依据是 2022 年 3 月 14 日第 8/2022 号法令（《标准化与合格评定条例》）。受管产品清单由工业和贸易部 2024 年 5 月 20 日第 29/2024 号部长令批准，公布即生效，并按年更新。INNOQ 通过公开招标指定 Intertek 为唯一可签发 CoC 的认证机构。国家经济活动监察局（INAE）自 2024 年 7 月 1 日起开展市场监督。\n\n## 每批货物都要 CoC\n\n装有受管产品的每一批进口货物，都须在装运前取得 CoC。CoC 是海关进口环节的必备单据，没有 CoC 无法完成进口；到港后才发现缺证的，须先向 Intertek 申请目的港核查（Route D）再申报。\n\n## 建材在不在清单里\n\nIntertek 公布的受管产品清单（2023-10-27 版）第 V 组为建材，包括：\n\n- 水泥、砂、碎石及类似产品（V-20）\n- 钢筋（V-02）；钢铁制品，含板材、角钢和管材（V-01）\n- 砖、砌块、瓷砖等陶瓷制品（V-17）；各类材质的瓦（V-24）\n- 塑料制品，含管材、软管及配件（V-09）\n- 卫浴洁具（V-22）；龙头阀门（V-23）\n- 电线电缆（II-55）\n\n该清单早于第 29/2024 号部长令，具体以部长令附件和 HS 编码为准。玻璃和建筑涂料在本站读到的清单部分中未见，暂无官方来源确认。\n\n## 认证路线与费用\n\nFAQ 列出四条路线：Route A 适合同一产品一年少于 3 批、每批实地检验；Route B、C 适合频繁出货，按季度或半年抽检；Route D 为目的港核查。FAQ 称平均费用约 265 美元、最低 250 美元，费用依据第 98/2023 号部长令；FOB 2,000 美元及以下的货物豁免。\n\n## 处罚\n\n第 8/2022 号法令第 24 条按最低工资倍数计罚：不合格产品或虚假标志罚 250 倍最低工资并没收销毁，未经评定等情形罚 200 倍；再犯加倍。",
+  "scope": "适用于出口莫桑比克、HS 编码列入受管清单的建材。第 29/2024 号部长令对部分工业、建筑用原材料与设备等设有豁免，是否适用应在发货前向 INNOQ 或 Intertek 书面确认。",
+  "steps": [
+    {
+      "order": 1,
+      "title": "按 HS 编码核对受管清单",
+      "detail": "对照第 29/2024 号部长令附件及 Intertek 清单，确认产品是否受管、有无豁免。"
+    },
+    {
+      "order": 2,
+      "title": "向 Intertek 提交 RFC",
+      "detail": "提交认证申请（RFC）与 UCR 编号，选择 Route A/B/C。"
+    },
+    {
+      "order": 3,
+      "title": "检测与装运前检验",
+      "detail": "按路线提供检测报告并配合实地检验。"
+    },
+    {
+      "order": 4,
+      "title": "装运前取得 CoC",
+      "detail": "CoC 随货，清关时向莫桑比克海关出示。"
+    }
+  ],
+  "costKind": "paid",
+  "cost": "FAQ 称莫桑比克 CAP 平均费用约 265 美元、最低 250 美元，费用依据第 98/2023 号部长令；实验室检测费另计。具体以 Intertek 报价为准。",
+  "duration": null,
+  "pitfalls": [
+    "货物先发、到港再补证会触发目的港核查，清关受阻并可能被罚。",
+    "Intertek 是唯一授权机构，其他机构出具的“CoC”不被认可。",
+    "清单按年更新，不要只凭旧清单判断是否受管。",
+    "玻璃、建筑涂料是否受管暂无官方来源确认，应按 HS 编码向 Intertek 查询。"
+  ],
+  "effectiveFrom": "2024-05-20",
+  "lastVerified": "2026-12-05",
+  "reviewCycleDays": 90,
+  "status": "published",
+  "sources": [
+    {
+      "entryId": "mozambique-cap-building-materials",
+      "publisher": "Ministério da Indústria e Comércio",
+      "title": "Diploma Ministerial n.º 29/2024, de 20 de Maio — lista dos produtos importados sujeitos a avaliação da conformidade obrigatória",
+      "url": "https://intertek.com/siteassets/gts/mozambique/portuguese/diploma-ministerial-29-2024-pt.pdf",
+      "publishedAt": "2024-05-20",
+      "quote": "É aprovada a lista dos produtos importados cuja avaliação da conformidade é de carácter obrigatório"
+    },
+    {
+      "entryId": "mozambique-cap-building-materials",
+      "publisher": "Intertek（INNOQ 指定的唯一认证机构）",
+      "title": "Certificate of Conformity for Exports to Mozambique",
+      "url": "https://www.intertek.com/government/product-conformity/mozambique/",
+      "publishedAt": null,
+      "quote": "Every consignment of imported goods which contains regulated products must be accompanied by a CoC"
+    },
+    {
+      "entryId": "mozambique-cap-building-materials",
+      "publisher": "Intertek（INNOQ 指定的唯一认证机构）",
+      "title": "Certificate of Conformity for Exports to Mozambique",
+      "url": "https://www.intertek.com/government/product-conformity/mozambique/",
+      "publishedAt": null,
+      "quote": "is the only Certification Body approved to issue Certificates of Conformity for the Mozambique programme"
+    },
+    {
+      "entryId": "mozambique-cap-building-materials",
+      "publisher": "Intertek（INNOQ 指定的唯一认证机构）",
+      "title": "Mozambique CAP Implementation",
+      "url": "https://www.intertek.com/government/export-import/mozambique-cap-implementation",
+      "publishedAt": "2024-06-10",
+      "quote": "The Mozambique CAP is operated by Intertek on behalf of INNOQ, IP for all the regulated products as per Ministerial Diploma 29/2024"
+    },
+    {
+      "entryId": "mozambique-cap-building-materials",
+      "publisher": "Intertek（INNOQ 指定的唯一认证机构）",
+      "title": "Mozambique CAP Implementation",
+      "url": "https://www.intertek.com/government/export-import/mozambique-cap-implementation",
+      "publishedAt": "2024-06-10",
+      "quote": "INAE will be performing market monitoring to assess compliance with the Conformity Assessment Programme."
+    },
+    {
+      "entryId": "mozambique-cap-building-materials",
+      "publisher": "INNOQ, IP / Intertek",
+      "title": "Mozambique CAP - List of Frequently Asked Questions",
+      "url": "https://www.intertek.com/siteassets/gts/mozambique/english/faq-cap-english.pdf",
+      "publishedAt": null,
+      "quote": "The CoC is also a mandatory document for Customs during the import process. If you don't have the CoC, the import will not be completed."
+    },
+    {
+      "entryId": "mozambique-cap-building-materials",
+      "publisher": "Intertek（INNOQ 指定的唯一认证机构）",
+      "title": "Exhibit A - Regulated Product List, Mozambique CAP",
+      "url": "https://www.intertek.com/siteassets/gts/regulated-product-list---mozambique-decree---english.pdf",
+      "publishedAt": "2023-10-27",
+      "quote": "Cement, sand, pebbles and similar products"
+    },
+    {
+      "entryId": "mozambique-cap-building-materials",
+      "publisher": "Intertek（INNOQ 指定的唯一认证机构）",
+      "title": "Exhibit A - Regulated Product List, Mozambique CAP",
+      "url": "https://www.intertek.com/siteassets/gts/regulated-product-list---mozambique-decree---english.pdf",
+      "publishedAt": "2023-10-27",
+      "quote": "Reinforcing Steel Bars"
+    },
+    {
+      "entryId": "mozambique-cap-building-materials",
+      "publisher": "Intertek（INNOQ 指定的唯一认证机构）",
+      "title": "Exhibit A - Regulated Product List, Mozambique CAP",
+      "url": "https://www.intertek.com/siteassets/gts/regulated-product-list---mozambique-decree---english.pdf",
+      "publishedAt": "2023-10-27",
+      "quote": "Bricks, blocks, tiles and similar refractory and non-refractory ceramic products including building bricks, slabs and paving stones"
+    },
+    {
+      "entryId": "mozambique-cap-building-materials",
+      "publisher": "Intertek（INNOQ 指定的唯一认证机构）",
+      "title": "Exhibit A - Regulated Product List, Mozambique CAP",
+      "url": "https://www.intertek.com/siteassets/gts/regulated-product-list---mozambique-decree---english.pdf",
+      "publishedAt": "2023-10-27",
+      "quote": "Plastic Products (Including Pipes, Hoses, accessories)"
+    }
+  ],
+  "relatedIds": []
+}
