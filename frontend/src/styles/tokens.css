@@ -1,11 +1,10 @@
-/* 设计令牌：蓝白企业资讯风格，只有浅色一套主题（不提供深浅色切换）。
+/* 设计令牌：编辑型咨询智库风格，只有浅色一套主题（不提供深浅色切换）。
  *
- * 色彩：主色只有一个深蓝 #09318D；警示只用橙（待复核、需注意）与红（已失效、出错）。
- *        不用渐变背景、不用多彩标签；中性色带一点蓝，与主色同一色相。
- * 阴影与光晕、毛玻璃、悬浮上移、渐入动画见 effects.css（同为深蓝一系，不用渐变）。
- * 间距：8pt 网格，布局间距只用 --space-*（8 的倍数）。正文行高 1.75，段落之间留白充足。
- * 圆角：卡片 12px > 输入框 10px > 标签 6px；导航、按钮与快捷入口是胶囊形。
- * 动效：见 effects.css；系统开启减少动态效果时关闭位移与渐入。
+ * 色彩：深海蓝 #051C2C 承担页头与首屏的权威感；电光蓝 #2251FF 是唯一强调色（按钮、链接、箭头）；
+ *        青蓝 #00A9F4 只用于导航激活下划线。警示只用橙与红。全站不用渐变。
+ * 版式：0px 直角；衬线标题 + 无衬线正文；白与 #F0F0F0 浅灰交替的通栏分带；1px 细线分层。
+ * 阴影：静止态无阴影，只在卡片外扩悬停（--shadow-md）与主按钮悬停时出现，见 effects.css。
+ * 间距：8pt 网格，布局间距只用 --space-*（8 的倍数）。
  */
 
 :root {
@@ -23,75 +22,96 @@
   --page-gutter: var(--space-2);
   --card-gap: var(--space-2);
 
-  /* 主色 */
-  --brand: #09318d;
-  --brand-hover: #072670;
-  --brand-tint: #e9eef8;
+  /* 品牌深海蓝：页头、首屏、深色信息带 */
+  --navy-900: #051c2c;
+  --navy-1000: #031119;
+  --navy-800: #082644;
+  --navy-600: #1b455e;
+  --brand: var(--navy-900);
+  --brand-hover: var(--navy-1000);
+  --brand-tint: #f1f3fd;
   --on-brand: #ffffff;
-  --on-brand-secondary: #c9d4ee;
+  --on-brand-secondary: #c4ced6;
+  --on-brand-rule: rgb(255 255 255 / 18%);
 
-  /* 表面：页面浅灰蓝，卡片纯白 */
-  --background: #f5f7fb;
+  /* 电光蓝：主按钮、链接、箭头与强调块；青蓝只用于导航激活下划线 */
+  --electric: #2251ff;
+  --electric-hover: #1c44dc;
+  --electric-active: #1537ba;
+  --cyan-accent: #00a9f4;
+
+  /* 表面：白与浅灰交替分带，卡片静止态完全扁平 */
+  --background: #ffffff;
   --surface: #ffffff;
   --surface-raised: #ffffff;
-  --surface-hover: #f0f3f9;
-  --surface-subtle: #f5f7fb;
+  --surface-hover: #f1f3fd;
+  --surface-subtle: #f0f0f0;
   --surface-input: #ffffff;
   --surface-solid: #ffffff;
   --surface-raised-solid: #ffffff;
 
-  /* 前景：深蓝墨色，不用纯黑 */
-  --foreground: #0f1b3d;
-  --foreground-secondary: #46526f;
-  --muted: #646f8b;
-  --accent: var(--brand);
-  --accent-hover: var(--brand-hover);
-  --accent-soft: var(--brand-tint);
-  --accent-on-solid: var(--on-brand);
-  --solid-bg: var(--brand);
-  --solid-bg-hover: var(--brand-hover);
-  --warning: #c2410c;
+  /* 前景：黑 / 深灰 / 中灰 */
+  --foreground: #000000;
+  --foreground-secondary: #333333;
+  --muted: #666666;
+  --accent: var(--electric);
+  --accent-hover: var(--electric-hover);
+  --accent-soft: #f1f3fd;
+  --accent-on-solid: #ffffff;
+  --solid-bg: var(--electric);
+  --solid-bg-hover: var(--electric-hover);
+  --warning: #b45309;
 
-  /* 边线：装饰分隔用浅线；输入框与必要控件轮廓 ≥ 3:1 */
-  --rule: #dfe4ee;
-  --border-strong: #8d97b0;
-  --focus-ring: var(--brand);
+  /* 线条：1px 细线分层；重点区块用黑色顶线；输入框轮廓 #b3b3b3 */
+  --rule: #e6e6e6;
+  --rule-strong: #d0d0d0;
+  --rule-black: #000000;
+  --border-strong: #b3b3b3;
+  --focus-ring: var(--electric);
 
-  /* 阴影：仅一层、很浅 */
-  --shadow-sm: 0 1px 3px rgb(15 27 61 / 8%);
-  --shadow-md: 0 2px 8px rgb(15 27 61 / 10%);
+  /* 阴影：静止态一律无阴影，只在卡片外扩悬停与按钮悬停时出现 */
+  --shadow-sm: none;
+  --shadow-md: 0 16px 32px -1px rgb(5 28 44 / 20%), 0 0 1px 0 rgb(5 28 44 / 15%);
+  --shadow-btn-hover: 0 7px 14px 0 rgb(0 0 0 / 20%);
 
-  /* 状态（颜色之外另配图标与文字）：有效 = 主色，待复核 = 橙，已失效 = 红 */
-  --status-current: var(--brand);
-  --status-current-bg: var(--brand-tint);
-  --status-due: #b45309;
-  --status-due-bg: #fff4e6;
-  --status-expired: #c62828;
-  --status-expired-bg: #fdeeee;
+  /* 状态（颜色之外另配图标与文字）：有效 = 深海蓝，待复核 = 橙，已失效 = 红 */
+  --status-current: var(--navy-800);
+  --status-current-bg: #e8edf8;
+  --status-due: #8a4b08;
+  --status-due-bg: #fef4dc;
+  --status-expired: #9b1c1c;
+  --status-expired-bg: #fdecec;
   --mark-bg: #ffe2bd;
-  --mark-fg: #0f1b3d;
+  --mark-fg: #000000;
 
-  --skeleton-base: #e8ecf3;
+  --skeleton-base: #ebebeb;
 
-  --radius-xs: 6px;
-  --radius-sm: 8px;
-  --radius-md: 10px;
-  --radius-lg: 12px;
-  --radius-pill: 999px;
+  /* 直角几何：全部 0；圆形图标仍可用 50% */
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-pill: 0px;
 
-  /* 字体：Geist 负责西文与数字，中文走系统黑体 */
+  /* 字体：标题用衬线（Noto Serif SC 随站加载，离线时回退系统宋体 / Georgia），
+   * 正文与界面用无衬线（Geist 负责西文数字，中文走系统黑体）。 */
+  --font-heading: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", Georgia,
+    "Times New Roman", serif;
   --font-body: "Geist Variable", "Geist", -apple-system, BlinkMacSystemFont, "PingFang SC",
     "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
-  --font-heading: var(--font-body);
   --font-meta: var(--font-body);
 
   /* 字号层级：字重 字号 / 行高 */
   --type-display: 600 32px / 44px var(--font-heading);
-  --type-title: 600 30px / 42px var(--font-heading);
-  --type-section: 600 18px / 28px var(--font-heading);
-  --type-card: 600 16px / 26px var(--font-heading);
+  --type-title: 600 32px / 44px var(--font-heading);
+  --type-band: 600 28px / 40px var(--font-heading);
+  --type-section: 600 20px / 30px var(--font-heading);
+  --type-card: 600 18px / 28px var(--font-heading);
   --type-data: 500 32px / 44px var(--font-body);
   --type-label: 400 14px / 24px var(--font-body);
+  --type-eyebrow: 600 12px / 20px var(--font-body);
+
+  --ease-editorial: cubic-bezier(0.2, 0, 0, 1);
 
   /* 登记簿列宽 */
   --register-columns: minmax(16rem, 2fr) minmax(5rem, 0.55fr) minmax(9rem, 0.9fr)
@@ -102,6 +122,8 @@
   :root {
     --page-gutter: var(--space-4);
     --card-gap: var(--space-3);
-    --type-display: 600 48px / 60px var(--font-heading);
+    --type-display: 600 52px / 64px var(--font-heading);
+    --type-title: 600 40px / 52px var(--font-heading);
+    --type-band: 600 36px / 48px var(--font-heading);
   }
 }

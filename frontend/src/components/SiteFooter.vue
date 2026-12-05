@@ -5,6 +5,9 @@
 <template>
   <footer class="site-footer">
     <div class="site-footer__inner">
+      <p class="site-footer__brand">
+        非洲建材出海决策知识库
+      </p>
       <p>非官方决策参考；关键结论请对照原始来源核验。</p>
       <nav aria-label="信任与参与">
         <RouterLink to="/sources/">

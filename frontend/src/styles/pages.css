@@ -35,8 +35,7 @@
 }
 
 /* ---------- 首页 ----------
- * 首屏是一整块纯色深蓝（不加渐变、粒子或纹理），标题居中；
- * 各国核心管控卡向上压住首屏底边，是全站唯一带阴影的一组卡片。 */
+ * 首屏是一整块纯色深海蓝，左对齐编辑版式；细线波纹、分带与卡片悬停见 effects.css。 */
 .home-hero {
   background: var(--brand);
   color: var(--on-brand);
@@ -160,7 +159,6 @@
   padding-block: var(--space-5);
 }
 
-.home-section + .home-section,
 .country-section + .country-section {
   border-top: 1px solid var(--rule);
 }
@@ -743,10 +741,6 @@
     padding-block: var(--space-8) calc(var(--space-8) * 2);
   }
 
-  .home-controls {
-    margin-top: calc(var(--space-8) * -1 - var(--space-2));
-  }
-
   .category-index {
     gap: var(--space-2);
   }
@@ -978,12 +972,6 @@
  * 首页上整组卡片上移，压住深蓝首屏的底边，并带一层浅阴影。 */
 .home-controls {
   position: relative;
-  margin-top: calc(var(--space-8) * -1);
-  padding-bottom: var(--space-2);
-}
-
-.home-controls .control-card {
-  box-shadow: var(--shadow-sm);
 }
 
 .control-cards {
