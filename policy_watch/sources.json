@@ -57,7 +57,7 @@
       "url": "https://www.nrcs.org.za/",
       "homepage": "https://www.nrcs.org.za/",
       "kind": "html",
-      "link_pattern": "nrcs\\.org\\.za/.*(news|notice|circular|gazette|media|press|announce)"
+      "link_pattern": "nrcs\\.org\\.za/[^/]*(announce|notice|circular|gazette|compulsory|regulation|levy|draft|vc-)[^/]*/?$"
     },
     {
       "id": "gov-za-nrcs-notices",

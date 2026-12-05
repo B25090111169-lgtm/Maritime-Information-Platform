@@ -253,11 +253,12 @@ def extract_listing_html(html: str, base_url: str, pattern: str) -> list[dict[st
     for href, text in parser.links:
         if not href or href.startswith(("mailto:", "tel:", "javascript:")):
             continue
-        url = urldefrag(urljoin(base_url, href.strip()))[0]
+        url = normalize_url(urljoin(base_url, href.strip()))
         if not regex.search(url):
             continue
         title = text or _title_from_url(url)
-        if len(title) < 6:
+        # 卡片式列表常把摘要也包在链接里，太长或被截断（…）时改用链接里的英文短名
+        if len(title) < 6 or len(title) > 140 or "..." in title or "…" in title:
             title = _title_from_url(url)
         if url in seen:
             # 同一链接出现多次时保留更长、更像标题的文本
@@ -266,6 +267,33 @@ def extract_listing_html(html: str, base_url: str, pattern: str) -> list[dict[st
             continue
         seen[url] = {"url": url, "title": title[:300], "publishedAt": None}
     return list(seen.values())[:MAX_ITEMS_PER_SOURCE]
+
+
+_TRACKING_PARAMS = re.compile(r"^(utm_[a-z]+|fbclid|gclid)$", re.I)
+
+
+def normalize_url(url: str) -> str:
+    """去掉 #片段和 utm_ 之类的跟踪参数，避免同一条通知因链接参数变化被当成新通知。"""
+    from urllib.parse import parse_qsl, urlencode, urlunsplit
+
+    parts = urlsplit(urldefrag(url.strip())[0])
+    query = [(k, v) for k, v in parse_qsl(parts.query, keep_blank_values=True) if not _TRACKING_PARAMS.match(k)]
+    return urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(query), ""))
+
+
+# 与进口合规相关的关键词：命中的通知在网站和 Issue 里标为“可能相关”，只是提示，不作判断
+RELEVANT = re.compile(
+    r"\b(soncap|pvoc|pre-?export|pre-?shipment|verification of conformity|conformity|certificate|"
+    r"import|export|customs|tariff|levy|fee|charge|permit|licen[cs]e|regulat|compulsory|mandatory|"
+    r"directive|gazette|standard mark|hs code|single window|easypass|loa\b|letter of authority|"
+    r"building|construction|cement|steel|tile|ceramic|glass|alumin|sanitary|paint|"
+    r"suspen|withdraw|ban|deadline|effective|new requirement)",
+    re.I,
+)
+
+
+def is_relevant(title: str) -> bool:
+    return bool(RELEVANT.search(title))
 
 
 def _title_from_url(url: str) -> str:
@@ -292,7 +320,9 @@ def extract_listing_rss(xml_text: str) -> list[dict[str, Any]]:
             elif ctag in {"pubDate", "published", "updated", "date"} and not date_text:
                 date_text = (child.text or "").strip()
         if link:
-            items.append({"url": link, "title": title or link, "publishedAt": _parse_date(date_text)})
+            items.append(
+                {"url": normalize_url(link), "title": title or link, "publishedAt": _parse_date(date_text)}
+            )
     return items[:MAX_ITEMS_PER_SOURCE]
 
 
@@ -468,6 +498,7 @@ def run(
         for entry in found:
             if entry["url"] in known:
                 existing = known[entry["url"]]
+                existing["relevant"] = is_relevant(entry["title"] or existing["title"])
                 existing["title"] = entry["title"] or existing["title"]
                 existing["publishedAt"] = entry["publishedAt"] or existing.get("publishedAt")
                 existing["lastSeen"] = run_day
@@ -483,6 +514,7 @@ def run(
                 "firstSeen": run_day,
                 "lastSeen": run_day,
                 "baseline": baseline,
+                "relevant": is_relevant(entry["title"]),
             }
             merged.append(item)
             if not baseline:
@@ -569,10 +601,11 @@ def render_report(feed: dict[str, Any], report: RunReport) -> str:
     ]
     if report.new_items:
         out.append(f"## 新通知（{len(report.new_items)} 条）")
-        for item in report.new_items:
+        for item in sorted(report.new_items, key=lambda i: not i.get("relevant")):
             related = ", ".join(f"`{s}`" for s in sorted(entries_by_country.get(item["country"], [])))
             date = f"，发布 {item['publishedAt']}" if item.get("publishedAt") else ""
-            out.append(f"- **{item['agency']}**：[{item['title']}]({item['url']}){date}")
+            tag = "【可能相关】" if item.get("relevant") else ""
+            out.append(f"- {tag}**{item['agency']}**：[{item['title']}]({item['url']}){date}")
             if related:
                 out.append(f"  - 同国家条目：{related}")
         out.append("")

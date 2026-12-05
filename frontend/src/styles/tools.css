@@ -1204,3 +1204,15 @@ body:has(.check-copybar) .back-to-top {
   color: var(--status-due);
   font-weight: 600;
 }
+
+.updates-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 20px;
+}

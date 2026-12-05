@@ -132,6 +132,7 @@ const pageStats = computed(() => fetchSummary(data.value?.pages ?? []));
           <h2 id="updates-new">
             新发现的通知
           </h2>
+          <p>标题里出现 SONCAP、PVoC、进口、关税、费用、建材等词的标为“可能相关”，只是关键词提示，是否影响办理请看原文。</p>
           <ol
             v-if="fresh.length > 0"
             class="updates-list"
@@ -143,6 +144,10 @@ const pageStats = computed(() => fetchSummary(data.value?.pages ?? []));
               <div class="updates-list__meta">
                 <time :datetime="item.firstSeen">{{ item.firstSeen }} 发现</time>
                 <span>{{ countryChinese(item.country) }} · {{ item.agency }}</span>
+                <span
+                  v-if="item.relevant"
+                  class="updates-tag"
+                >可能相关</span>
               </div>
               <a
                 :href="item.url"
@@ -269,7 +274,13 @@ const pageStats = computed(() => fetchSummary(data.value?.pages ?? []));
                     target="_blank"
                     rel="noopener noreferrer"
                   >{{ item.title }}</a>
-                  <span>{{ dateLabel(item) }}</span>
+                  <span>
+                    {{ dateLabel(item) }}
+                    <em
+                      v-if="item.relevant"
+                      class="updates-tag"
+                    >可能相关</em>
+                  </span>
                 </li>
               </ul>
               <a

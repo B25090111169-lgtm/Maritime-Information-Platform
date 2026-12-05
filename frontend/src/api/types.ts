@@ -278,6 +278,8 @@ export interface PolicyItem {
   lastSeen: string;
   /** 建立监测时页面上已有的通知；不是新发现。 */
   baseline: boolean;
+  /** 标题命中进口合规关键词（SONCAP、PVoC、关税、建材等），只是提示。 */
+  relevant?: boolean;
 }
 
 export interface PolicyPage {
