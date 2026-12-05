@@ -9,6 +9,7 @@ import { computed } from "vue";
 import { useAsyncData } from "@/composables/useAsyncData";
 import AppIcon from "@/components/AppIcon.vue";
 import CountryControlCards from "@/components/CountryControlCards.vue";
+import { EXAMPLE_QUERY } from "@/check/engine";
 
 const { data, status, error, reload } = useAsyncData((signal) => api.home(signal));
 
@@ -50,6 +51,24 @@ const moreChanges = computed(() =>
           class="home-hero__quick"
           aria-label="常用查询"
         >
+          <RouterLink
+            class="home-hero__check"
+            to="/check/"
+            data-home-check
+          >
+            <AppIcon
+              name="list-checks"
+              :size="20"
+            />
+            查一票货能否装船
+          </RouterLink>
+          <RouterLink
+            class="home-hero__example"
+            :to="{ path: '/check/', query: EXAMPLE_QUERY }"
+            data-home-check-example
+          >
+            示例：瓷砖 → 乌干达
+          </RouterLink>
           <RouterLink
             v-for="link in QUICK_LINKS"
             :key="link.to"

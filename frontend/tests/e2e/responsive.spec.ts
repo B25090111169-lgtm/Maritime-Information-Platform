@@ -84,3 +84,26 @@ test("页头吸顶策略：移动端不遮挡视口，桌面端精简吸顶且�
     expect(overlap!.filtersTop).toBeGreaterThanOrEqual(overlap!.headerBottom);
   }
 });
+
+test("手机出运核查：两港分段切换可用，复制清单固定底部且点击区 ≥ 44px", async ({ page }) => {
+  test.skip(page.viewportSize()!.width > 600, "只在手机视口检查分段切换");
+  await page.goto("/check/?to=UG&ports=mombasa,dar-es-salaam&product=瓷砖&cert=none&via=dest");
+  await expect(page.locator("[data-check-verdict]")).toBeVisible();
+  await expect(page.locator("[data-check-segment]")).toHaveCount(3);
+  await expect(page.locator("[data-check-panel]:visible")).toHaveCount(1);
+  await page.locator('[data-check-segment="dar-es-salaam"]').click();
+  await expect(page.locator('[data-check-panel="dar-es-salaam"]')).toBeVisible();
+  await expect(page.locator('[data-check-panel="mombasa"]')).toBeHidden();
+  const bar = await page.locator("[data-check-copybar]").boundingBox();
+  const viewport = page.viewportSize()!;
+  expect(Math.round(bar!.y + bar!.height)).toBeLessThanOrEqual(viewport.height);
+  expect(bar!.y + bar!.height).toBeGreaterThan(viewport.height - 4);
+  for (const selector of ["[data-check-copy]", "[data-check-segment]"]) {
+    const box = await page.locator(selector).first().boundingBox();
+    expect(box!.height, selector).toBeGreaterThanOrEqual(44);
+  }
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});

@@ -7,5 +7,6 @@ import "./styles/base.css";
 import "./styles/components.css";
 import "./styles/pages.css";
 import "./styles/effects.css";
+import "./styles/tools.css";
 
 createApp(App).use(router).mount("#app");

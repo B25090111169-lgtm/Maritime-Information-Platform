@@ -23,6 +23,8 @@ describe("路由与旧地址兼容", () => {
       ["/changelog/", "/changelog"],
       ["/about/", "/about"],
       ["/submit/", "/submit"],
+      ["/check/", "/check"],
+      ["/tools/fx/", "/tools/fx"],
     ]) {
       const slashed = router.resolve(withSlash);
       const bare = router.resolve(withoutSlash);

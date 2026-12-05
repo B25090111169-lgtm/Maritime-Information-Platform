@@ -76,6 +76,20 @@ const servedCountries = computed(() =>
               <span>{{ country.regulator }} · {{ country.mode }}</span>
             </li>
           </ul>
+          <RouterLink
+            class="button-link button-link--quiet port-page__check"
+            :to="{ path: '/check/', query: { ports: data.slug } }"
+            data-port-check
+          >
+            <AppIcon
+              name="list-checks"
+              :size="20"
+            />
+            以本港为候选开始核查
+          </RouterLink>
+          <p class="check-hint">
+            只带入港口，不预填进口国：进入后先确认货物最终在哪国进口。
+          </p>
         </section>
 
         <section

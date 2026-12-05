@@ -101,6 +101,12 @@ onMounted(async () => {
         >
           国别内容
         </RouterLink>
+        <RouterLink
+          to="/check/"
+          data-nav-check
+        >
+          出运核查
+        </RouterLink>
         <a
           :href="EXTERNAL.ports"
           target="_blank"

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// 页脚：保留来源规则、更新日志、提交入口与非官方提示。
+// 页脚：保留来源规则、更新日志、提交入口与非官方提示；“实用工具”放换汇比较（不进主导航）。
 </script>
 
 <template>
@@ -15,6 +15,15 @@
         </RouterLink>
         <RouterLink to="/submit/">
           提交
+        </RouterLink>
+      </nav>
+      <nav
+        aria-label="实用工具"
+        data-footer-tools
+      >
+        <span class="site-footer__label">实用工具</span>
+        <RouterLink to="/tools/fx/">
+          换汇比较（人民币→港币）
         </RouterLink>
       </nav>
     </div>
