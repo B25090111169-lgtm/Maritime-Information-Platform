@@ -43,7 +43,7 @@ const { data, status, error, reload } = useAsyncData((signal) => api.stats(signa
         </li>
       </ul>
       <p>
-        核查结论由固定规则加原文引用生成，不是 AI 推断；来源没有写明的事项保持“未知”，不替你补全。
+        核查结论由固定规则加原文引用生成；来源没有写明的事项保持“未知”，不替你补全。
       </p>
     </section>
 

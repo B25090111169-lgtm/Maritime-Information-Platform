@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// 出运核查：录入一票货 → 规则核查（非 AI）→ 三栏结论、目的国要求、两港共用与分港差异、暂缺事项、可复制清单。
+// 出运核查：录入一票货 → 规则核查→ 三栏结论、目的国要求、两港共用与分港差异、暂缺事项、可复制清单。
 // 条件全部写进 URL query，刷新、分享、返回都不丢；只读站内公开静态数据，不上传、不保存用户输入。
 import { computed, reactive, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
@@ -180,7 +180,7 @@ const taskCount = computed(() => {
   <main class="page-shell check-page">
     <header class="page-heading">
       <p class="eyebrow">
-        规则核查 · 非 AI
+        规则核查
       </p>
       <h1>出运核查</h1>
       <p>录入一票货，按站内公开条目逐条整理：现在能做什么、暂缓确认什么、谁来确认、要拿什么凭据。只在浏览器里计算，不上传、不保存你的业务信息。</p>
@@ -446,7 +446,7 @@ const taskCount = computed(() => {
             </div>
           </div>
           <p class="check-verdict__note">
-            本页是规则核查，不是 AI，也不是官方意见；结论只依据站内条目，每条都可点开原文核对。
+            本页是规则核查，不是官方意见；结论只依据站内条目，每条都可点开原文核对。
           </p>
         </section>
 
