@@ -23,15 +23,16 @@
 
 ## 0. 公开站点（GitHub Pages）
 
-- 地址：`https://<GitHub 用户名>.github.io/<仓库名>/`
+- 地址：`https://continentpass.com/`（自定义域名；未绑定时为 `https://<GitHub 用户名>.github.io/<仓库名>/`）
 - 推送到 `main` 后由 `.github/workflows/pages.yml` 自动构建发布，每天北京时间 00:10 也会自动重建一次（刷新“待复核”状态与“近 7 天变更”）。
 - 首次需要在仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。
+- 自定义域名在 **Settings → Pages → Custom domain** 填写（用 Actions 发布时不需要 CNAME 文件）；改动域名后重新运行一次 Deploy 工作流，让站点按新的根路径重建。
 
 构建流程：
 
 1. `backend/app/export_static.py` 用 `content_seed/` 建临时 SQLite，在进程内调用真实 FastAPI 路由，把结果写成 `frontend/public/data/*.json`（不提交到仓库）。
 2. 前端 `src/api/client.ts` 读这些 JSON；列表筛选、分页与全文搜索在浏览器内按后端同样的规则计算。
-3. Vite 以 `VITE_BASE=/<仓库名>/` 构建，构建结束把 `index.html` 复制为 `404.html`，深链接（如 `/e/xxx/`）由前端路由接管。
+3. 工作流用 `actions/configure-pages` 读取 Pages 设置决定 `VITE_BASE`：绑定自定义域名时为 `/`，否则为 `/<仓库名>/`。Vite 据此构建，构建结束把 `index.html` 复制为 `404.html`，深链接（如 `/e/xxx/`）由前端路由接管。
 4. 投稿页不再写数据库：校验后打开预填好的 GitHub Issue（仓库由 `VITE_GITHUB_REPO` 指定），维护者在 Issue 中处理。Issue 公开可见，因此表单不再收集联系方式。
 
 本地预览静态站：
@@ -41,6 +42,24 @@ cd frontend
 PYTHON=../backend/.venv/bin/python npm run export-data
 npm run build && npm run preview
 ```
+
+### 0.1 决策助手后端（Render）
+
+`/assistant/` 页面需要实时后端（检索 + 可选大模型整理），GitHub Pages 只能托管静态文件，因此后端单独部署在 Render，前端通过构建变量 `VITE_ASSISTANT_API_BASE` 调用它。其余页面仍是纯静态，不依赖该后端。
+
+1. 登录 <https://dashboard.render.com>，用 GitHub 授权访问本仓库。
+2. **New → Blueprint**，选本仓库，Render 会读取根目录 `render.yaml` 创建 `africa-decision-assistant` 服务（免费实例）。
+3. 可选：在服务的 **Environment** 里填 `DECISION_LLM_BASE_URL`、`DECISION_LLM_API_KEY`、`DECISION_LLM_MODEL`（OpenAI 兼容接口）。不填时自动降级为“纯检索模式”，照常返回原文依据。密钥只填在 Render，不要提交到仓库。
+4. 部署完成后复制服务地址（形如 `https://africa-decision-assistant.onrender.com`），打开 `<地址>/api/v1/health` 应返回 `{"data":{"status":"ok"}}`。
+5. 回到 GitHub 仓库 **Settings → Secrets and variables → Actions → Variables**，新建变量 `ASSISTANT_API_BASE`，值为上一步的地址（末尾不要带 `/`）。
+6. **Actions → Deploy to GitHub Pages → Run workflow** 重建一次站点。
+
+说明：
+
+- 跨域白名单在 `render.yaml` 的 `CORS_ORIGINS` 中，更换域名时同步修改。
+- 免费实例闲置约 15 分钟会休眠，首个请求需 30–60 秒唤醒，页面会提示“后端可能正在唤醒”。
+- Render 免费实例磁盘不持久：每次启动都会重新建库并从 `content_seed/` 导入已核验条目；助手只读不写，不受影响。
+- 未设置 `ASSISTANT_API_BASE` 时，`/assistant/` 页面会显示“暂未接入后端”，提交后给出明确提示，不会发出请求。
 
 ---
 

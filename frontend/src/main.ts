@@ -11,5 +11,6 @@ import "./styles/pages.css";
 import "./styles/effects.css";
 import "./styles/tools.css";
 import "./styles/member.css";
+import "./styles/assistant.css";
 
 createApp(App).use(router).mount("#app");

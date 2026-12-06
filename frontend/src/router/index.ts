@@ -11,6 +11,7 @@ import {
 
 export const ROUTE_NAMES = {
   home: "home",
+  assistant: "assistant",
   category: "category",
   entry: "entry",
   countries: "countries",
@@ -36,6 +37,11 @@ export const ROUTE_NAMES = {
 
 const routes: RouteRecordRaw[] = [
   { path: "/", name: ROUTE_NAMES.home, component: () => import("@/views/HomeView.vue") },
+  {
+    path: "/assistant/",
+    name: ROUTE_NAMES.assistant,
+    component: () => import("@/views/AssistantView.vue"),
+  },
   {
     path: "/c/:slug/",
     name: ROUTE_NAMES.category,

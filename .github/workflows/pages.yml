@@ -1,6 +1,7 @@
 # 构建静态站并发布到 GitHub Pages。
 # 1) 用 content_seed 建临时 SQLite，经真实 FastAPI 路由导出 JSON（frontend/public/data）
-# 2) 构建前端（子路径 /<仓库名>/），复制 404.html 作为前端路由回退
+# 2) 构建前端，复制 404.html 作为前端路由回退。站点根路径取自 Pages 设置：
+#    绑定了自定义域名（continentpass.com）时为 /，否则为 /<仓库名>/。
 # 每天北京时间 00:10 自动重建一次，让“待复核”状态和“近 7 天变更”按当天日期刷新。
 name: Deploy to GitHub Pages
 
@@ -64,11 +65,18 @@ jobs:
           npm run lint
           npm run test
 
+      # 读取 Pages 当前设置：base_path 在自定义域名下为空，在 github.io 下为 /<仓库名>
+      - id: pages
+        uses: actions/configure-pages@v5
+
       - name: Build
         working-directory: frontend
         env:
-          VITE_BASE: /${{ github.event.repository.name }}/
+          VITE_BASE: ${{ steps.pages.outputs.base_path }}/
           VITE_GITHUB_REPO: ${{ github.repository }}
+          # 决策助手后端地址（如 https://xxx.onrender.com），在仓库 Settings → Variables 里设置；
+          # 未设置时 /assistant/ 页面会提示“后端尚未接入”，其余页面不受影响
+          VITE_ASSISTANT_API_BASE: ${{ vars.ASSISTANT_API_BASE }}
         run: npm run build
 
       - uses: actions/upload-pages-artifact@v3

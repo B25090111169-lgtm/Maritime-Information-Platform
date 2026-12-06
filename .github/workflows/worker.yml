@@ -70,6 +70,7 @@ jobs:
           VITE_MEMBERSHIP: "1"
           VITE_AFDIAN_URL: ${{ vars.AFDIAN_URL }}
           VITE_GITHUB_REPO: ${{ github.repository }}
+          VITE_ASSISTANT_API_BASE: ${{ vars.ASSISTANT_API_BASE }}
         run: |
           npm ci
           npm run build

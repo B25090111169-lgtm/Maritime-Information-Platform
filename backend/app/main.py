@@ -8,8 +8,9 @@ from __future__ import annotations
 
 import logging
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from starlette.routing import Match
 
 from .api.errors import ApiError, install_error_handlers
 from .api.middleware import BodySizeLimitMiddleware, SecurityHeadersMiddleware
@@ -31,6 +32,9 @@ def create_app() -> FastAPI:
     app.state.rate_limiter = RateLimiter(
         settings.submission_rate_limit, settings.submission_rate_window_seconds
     )
+    app.state.decision_rate_limiter = RateLimiter(
+        settings.decision_rate_limit, settings.decision_rate_window_seconds
+    )
     app.state.settings = settings
     app.add_middleware(BodySizeLimitMiddleware, max_bytes=settings.submission_max_bytes)
     app.add_middleware(SecurityHeadersMiddleware)
@@ -44,8 +48,18 @@ def create_app() -> FastAPI:
     install_error_handlers(app)
     app.include_router(router)
 
-    @app.api_route("/api/{rest:path}", methods=["GET", "POST", "PUT", "PATCH", "DELETE"])
-    async def _api_fallback(rest: str):  # type: ignore[unused-argument]
+    @app.api_route(
+        "/api/{rest:path}",
+        methods=["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"],
+    )
+    async def _api_fallback(request: Request, rest: str):  # type: ignore[unused-argument]
+        current_route = request.scope.get("route")
+        for registered in request.app.routes:
+            if registered is current_route:
+                continue
+            match, _ = registered.matches(request.scope)
+            if match == Match.PARTIAL:
+                raise ApiError(405, "METHOD_NOT_ALLOWED", "请求方法不允许")
         raise ApiError(404, "NOT_FOUND", "接口不存在")
 
     return app

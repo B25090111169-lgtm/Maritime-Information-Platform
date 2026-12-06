@@ -1,0 +1,38 @@
+# Render Blueprint：决策助手后端（FastAPI）。
+# 前端仍由 GitHub Pages 托管，只有 /assistant/ 页面的提问请求会打到这里。
+# 免费实例闲置约 15 分钟后休眠，首个请求需 30–60 秒唤醒；磁盘不持久，
+# 因此每次启动都重新建库并从 content_seed 导入已核验条目（只读用途，无需持久化）。
+services:
+  - type: web
+    name: africa-decision-assistant
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements-dev.lock && pip install --no-deps -e .
+    startCommand: >-
+      mkdir -p var &&
+      alembic upgrade head &&
+      python -m app.cli import-content --source ../content_seed &&
+      uvicorn app.main:app --host 0.0.0.0 --port $PORT
+      --proxy-headers --forwarded-allow-ips='*'
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: APP_TIMEZONE
+        value: Asia/Shanghai
+      - key: DATABASE_URL
+        value: sqlite:///./var/render.sqlite3
+      # 只允许线上前端跨域调用；如更换域名需同步修改
+      - key: CORS_ORIGINS
+        value: https://continentpass.com,https://www.continentpass.com,https://b25090111169-lgtm.github.io
+      - key: DECISION_RATE_LIMIT
+        value: "20"
+      # 可选：配置后启用大模型整理；不配置时自动降级为纯检索模式，照常可用
+      - key: DECISION_LLM_BASE_URL
+        sync: false
+      - key: DECISION_LLM_API_KEY
+        sync: false
+      - key: DECISION_LLM_MODEL
+        sync: false
