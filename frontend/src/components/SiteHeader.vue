@@ -10,6 +10,10 @@ import AppIcon from "@/components/AppIcon.vue";
 import FlagIcon from "@/components/FlagIcon.vue";
 import { EXAMPLE_QUERY } from "@/check/engine";
 import { countryEnglish } from "@/data/countries";
+import { MEMBERSHIP_ENABLED } from "@/api/member";
+import { useSession } from "@/composables/session";
+
+const session = useSession();
 
 const catalog = ref<CatalogData | null>(null);
 const route = useRoute();
@@ -207,6 +211,14 @@ onMounted(async () => {
         <span class="site-header__brand-name">出海出运核查工具</span>
       </RouterLink>
       <div class="site-header__actions">
+        <RouterLink
+          v-if="MEMBERSHIP_ENABLED"
+          class="header-account"
+          :to="session.user.value ? '/account/' : '/login/'"
+          data-header-account
+        >
+          {{ session.user.value ? (session.user.value.membership.active ? "我的会员" : "我的账号") : "登录" }}
+        </RouterLink>
         <RouterLink
           class="header-cta"
           to="/submit/"
