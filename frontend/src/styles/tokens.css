@@ -1,7 +1,18 @@
+/* Anton（SIL OFL 1.1，许可见 src/assets/fonts/OFL-Anton.txt） */
+@font-face {
+  font-family: "Anton";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/anton-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F,
+    U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /* 设计令牌：编辑型咨询智库风格，只有浅色一套主题（不提供深浅色切换）。
  *
- * 色彩：深海蓝 #051C2C 承担页头与首屏的权威感；电光蓝 #2251FF 是唯一强调色（按钮、链接、箭头）；
- *        青蓝 #00A9F4 只用于导航激活下划线。警示只用橙与红。全站不用渐变。
+ * 色彩：取自 INTERCONTINENTAL PASS 海报——深海军蓝 #06184F 承担页头与首屏的权威感；电光蓝 #2251FF 是唯一强调色
+ *        （按钮、链接、箭头）。警示只用橙与红。渐变只用于首页海报封面（#06184F → #1238B8 → #2251FF → 白）。
  * 版式：0px 直角；衬线标题 + 无衬线正文；白与 #F0F0F0 浅灰交替的通栏分带；1px 细线分层。
  * 阴影：静止态无阴影，只在卡片外扩悬停（--shadow-md）与主按钮悬停时出现，见 effects.css。
  * 间距：8pt 网格，布局间距只用 --space-*（8 的倍数）。
@@ -9,6 +20,22 @@
 
 :root {
   color-scheme: light;
+
+  /* 海报封面：竖向渐变与标题光晕（取自海报原稿） */
+  --cover-gradient: linear-gradient(
+    180deg,
+    #06184f 0%,
+    #1238b8 22%,
+    #2251ff 70%,
+    #dce5ff 96%,
+    #ffffff 100%
+  );
+  --cover-glow: radial-gradient(
+    ellipse 33% 49.86% at 50% 44%,
+    rgb(61 107 255 / 0.95) 0%,
+    rgb(46 92 240 / 0.45) 55%,
+    rgb(34 81 255 / 0) 100%
+  );
 
   /* 8pt 间距 */
   --space-1: 8px;
@@ -23,10 +50,10 @@
   --card-gap: var(--space-2);
 
   /* 品牌深海蓝：页头、首屏、深色信息带 */
-  --navy-900: #051c2c;
-  --navy-1000: #031119;
-  --navy-800: #082644;
-  --navy-600: #1b455e;
+  --navy-900: #06184f;
+  --navy-1000: #040f36;
+  --navy-800: #0b2470;
+  --navy-600: #1238b8;
   --brand: var(--navy-900);
   --brand-hover: var(--navy-1000);
   --brand-tint: #f1f3fd;
@@ -100,6 +127,8 @@
   --font-body: "Geist Variable", "Geist", -apple-system, BlinkMacSystemFont, "PingFang SC",
     "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
   --font-meta: var(--font-body);
+  /* 品牌英文字标：Anton（SIL OFL 1.1，随站自托管，只含拉丁字符） */
+  --font-display: "Anton", "Impact", "Arial Narrow", sans-serif;
 
   /* 字号层级：字重 字号 / 行高 */
   --type-display: 600 32px / 44px var(--font-heading);

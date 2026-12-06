@@ -1,5 +1,7 @@
 <script setup lang="ts">
-// 首页：工具优先。纯色深海蓝首屏的主角是出运核查表单（选进口国、填品类、开始核查），
+// 首页：最上面是一比一复刻「INTERCONTINENTAL PASS / 洲际通」海报的全屏封面（深蓝→亮蓝→白渐变、
+// 带核查勾的像素格纹、压窄 Anton 大标题、底部重点国别直达）；往下是工具区。
+// 工具区：纯色深海蓝首屏的主角是出运核查表单（选进口国、填品类、开始核查），
 // 首屏底边是证据条（来源记录数、条目数、国家数，链到来源页）。
 // 之后白 / 灰分带交替：各国核心管控（白）→ 查条文（灰）→ 分类目录（白）→ 精选路径（灰）→ 近 7 天变更（白）→ 官方动态（灰，自动抓取）→ 最新核验（白），页面最底部是覆盖国家的跑马灯（英文名 + 国旗）。
 import { api } from "@/api/client";
@@ -7,7 +9,8 @@ import AsyncState from "@/components/AsyncState.vue";
 import RegisterTable from "@/components/RegisterTable.vue";
 import SearchBox from "@/components/SearchBox.vue";
 import { CHANGE_TYPE_LABELS } from "@/composables/review";
-import { computed, reactive } from "vue";
+import { computed, onBeforeUnmount, onMounted, reactive, ref } from "vue";
+import { drawPosterMosaic } from "@/composables/posterMosaic";
 import { useRouter } from "vue-router";
 import { useAsyncData } from "@/composables/useAsyncData";
 import AppIcon from "@/components/AppIcon.vue";
@@ -60,6 +63,57 @@ function startCheck(event: Event): void {
   void router.push({ path: "/check/", query });
 }
 
+// ---------- 海报封面 ----------
+const { data: catalog } = useAsyncData((signal) => api.catalog(signal));
+// 海报底部的国别顺序；目录里有的按此顺序展示，不足 6 个时按目录顺序补足
+const POSTER_ORDER = ["KE", "TZ", "NG", "ZA", "AO", "MZ"];
+const coverCountries = computed(() => {
+  const list = catalog.value?.countries ?? [];
+  const rank = (code: string): number => {
+    const index = POSTER_ORDER.indexOf(code.toUpperCase());
+    return index === -1 ? POSTER_ORDER.length : index;
+  };
+  return list
+    .map((country, index) => ({ country, index }))
+    .sort((a, b) => rank(a.country.code) - rank(b.country.code) || a.index - b.index)
+    .slice(0, 6)
+    .map(({ country }) => country);
+});
+
+const coverRef = ref<HTMLElement | null>(null);
+const mosaicRef = ref<HTMLCanvasElement | null>(null);
+
+function drawMosaic(): void {
+  const canvas = mosaicRef.value;
+  const stage = coverRef.value;
+  if (!canvas || !stage) return;
+  const width = stage.clientWidth;
+  const height = stage.clientHeight;
+  if (width <= 0 || height <= 0) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.floor(width * dpr);
+  canvas.height = Math.floor(height * dpr);
+  canvas.style.width = `${width}px`;
+  canvas.style.height = `${height}px`;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  drawPosterMosaic(ctx, width, height);
+}
+
+let resizeObserver: ResizeObserver | null = null;
+onMounted(() => {
+  drawMosaic();
+  if (typeof ResizeObserver !== "undefined" && coverRef.value) {
+    resizeObserver = new ResizeObserver(() => drawMosaic());
+    resizeObserver.observe(coverRef.value);
+  }
+});
+onBeforeUnmount(() => {
+  resizeObserver?.disconnect();
+  resizeObserver = null;
+});
+
 const recentChanges = computed(() => data.value?.recent_changes.slice(0, RECENT_LIMIT) ?? []);
 const moreChanges = computed(() =>
   Math.max(0, (data.value?.recent_changes.length ?? 0) - RECENT_LIMIT),
@@ -68,6 +122,62 @@ const moreChanges = computed(() =>
 
 <template>
   <main class="home-page">
+    <section
+      ref="coverRef"
+      class="cover-stage"
+      aria-label="INTERCONTINENTAL PASS 洲际通：非洲建材出海 · 合规与出运核查"
+      data-home-cover
+    >
+      <canvas
+        ref="mosaicRef"
+        class="cover-stage__mosaic"
+        aria-hidden="true"
+      />
+      <div
+        class="cover-stage__center"
+        aria-hidden="true"
+      >
+        <p class="cover-stage__title">
+          <span>INTERCONTINENTAL</span>
+          <span>PASS</span>
+        </p>
+        <p class="cover-stage__zh">
+          洲际通
+        </p>
+        <p class="cover-stage__subtitle">
+          非洲建材出海<span class="cover-stage__subtitle-sep">·</span>合规与出运核查
+        </p>
+      </div>
+      <div class="cover-stage__footer">
+        <nav
+          v-if="coverCountries.length"
+          class="cover-stage__countries"
+          aria-label="重点国别直达"
+          data-cover-countries
+        >
+          <template
+            v-for="(country, index) in coverCountries"
+            :key="country.code"
+          >
+            <span
+              v-if="index > 0"
+              class="cover-stage__dot"
+              aria-hidden="true"
+            >•</span>
+            <RouterLink
+              class="cover-stage__country-link"
+              :to="`/country/${country.code}/`"
+            >
+              {{ country.name }}
+            </RouterLink>
+          </template>
+        </nav>
+        <p class="cover-stage__domain">
+          CONTINENTPASS.COM
+        </p>
+      </div>
+    </section>
+
     <section
       class="home-hero"
       aria-labelledby="home-title"
