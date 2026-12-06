@@ -74,6 +74,9 @@ jobs:
         env:
           VITE_BASE: ${{ steps.pages.outputs.base_path }}/
           VITE_GITHUB_REPO: ${{ github.repository }}
+          # 决策助手后端地址（如 https://xxx.onrender.com），在仓库 Settings → Variables 里设置；
+          # 未设置时 /assistant/ 页面会提示“后端尚未接入”，其余页面不受影响
+          VITE_ASSISTANT_API_BASE: ${{ vars.ASSISTANT_API_BASE }}
         run: npm run build
 
       - uses: actions/upload-pages-artifact@v3

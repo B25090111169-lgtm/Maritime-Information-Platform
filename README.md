@@ -43,6 +43,24 @@ PYTHON=../backend/.venv/bin/python npm run export-data
 npm run build && npm run preview
 ```
 
+### 0.1 决策助手后端（Render）
+
+`/assistant/` 页面需要实时后端（检索 + 可选大模型整理），GitHub Pages 只能托管静态文件，因此后端单独部署在 Render，前端通过构建变量 `VITE_ASSISTANT_API_BASE` 调用它。其余页面仍是纯静态，不依赖该后端。
+
+1. 登录 <https://dashboard.render.com>，用 GitHub 授权访问本仓库。
+2. **New → Blueprint**，选本仓库，Render 会读取根目录 `render.yaml` 创建 `africa-decision-assistant` 服务（免费实例）。
+3. 可选：在服务的 **Environment** 里填 `DECISION_LLM_BASE_URL`、`DECISION_LLM_API_KEY`、`DECISION_LLM_MODEL`（OpenAI 兼容接口）。不填时自动降级为“纯检索模式”，照常返回原文依据。密钥只填在 Render，不要提交到仓库。
+4. 部署完成后复制服务地址（形如 `https://africa-decision-assistant.onrender.com`），打开 `<地址>/api/v1/health` 应返回 `{"data":{"status":"ok"}}`。
+5. 回到 GitHub 仓库 **Settings → Secrets and variables → Actions → Variables**，新建变量 `ASSISTANT_API_BASE`，值为上一步的地址（末尾不要带 `/`）。
+6. **Actions → Deploy to GitHub Pages → Run workflow** 重建一次站点。
+
+说明：
+
+- 跨域白名单在 `render.yaml` 的 `CORS_ORIGINS` 中，更换域名时同步修改。
+- 免费实例闲置约 15 分钟会休眠，首个请求需 30–60 秒唤醒，页面会提示“后端可能正在唤醒”。
+- Render 免费实例磁盘不持久：每次启动都会重新建库并从 `content_seed/` 导入已核验条目；助手只读不写，不受影响。
+- 未设置 `ASSISTANT_API_BASE` 时，`/assistant/` 页面会显示“暂未接入后端”，提交后给出明确提示，不会发出请求。
+
 ---
 
 ## 1. 环境要求

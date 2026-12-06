@@ -2,22 +2,30 @@
 
 from __future__ import annotations
 
+import logging
+import time
 from typing import Annotated, Literal
+from uuid import uuid4
 
 from fastapi import APIRouter, Depends, Query, Request
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from ..core.clock import Clock
+from ..core.config import Settings
 from ..repositories import content as repo
+from ..schemas.decision_assistant import DecisionAssistantRequest
 from ..services import content as content_service
 from ..services import search as search_service
+from ..services.decision_assistant import run_decision_assistant
+from ..services.decision_llm import DecisionLLMClient
 from ..services.normalize import QueryError
 from ..services.submissions import RateLimiter, SubmissionInvalid, create_submission
-from .deps import get_clock, get_session
+from .deps import get_clock, get_decision_llm_client, get_session, get_settings_dep
 from .errors import ApiError, error_response
 
 router = APIRouter(prefix="/api/v1")
+decision_logger = logging.getLogger("app.decision_assistant")
 
 
 @router.get("/health")
@@ -213,3 +221,48 @@ def submissions(
         session.rollback()
         raise ApiError(422, "VALIDATION_ERROR", "提交内容不合法", exc.fields) from exc
     return {"data": created}
+
+
+@router.post("/decision-assistant")
+def decision_assistant(
+    request: Request,
+    payload: DecisionAssistantRequest,
+    session: Annotated[Session, Depends(get_session)],
+    clock: Annotated[Clock, Depends(get_clock)],
+    settings: Annotated[Settings, Depends(get_settings_dep)],
+    llm_client: Annotated[DecisionLLMClient | None, Depends(get_decision_llm_client)],
+) -> dict:
+    limiter: RateLimiter = request.app.state.decision_rate_limiter
+    client_key = request.client.host if request.client else "unknown"
+    if not limiter.allow(client_key):
+        raise ApiError(429, "RATE_LIMITED", "决策请求过于频繁，请稍后再试")
+
+    if len(payload.question) > settings.decision_question_max_chars:
+        raise ApiError(
+            422,
+            "VALIDATION_ERROR",
+            "请求参数不合法",
+            {"question": f"问题长度不得超过 {settings.decision_question_max_chars} 字"},
+        )
+
+    request_id = uuid4().hex
+    started = time.perf_counter()
+    result = run_decision_assistant(
+        session=session,
+        clock=clock,
+        settings=settings,
+        payload=payload,
+        llm_client=llm_client,
+        request_id=request_id,
+    )
+    duration_ms = round((time.perf_counter() - started) * 1000, 2)
+    decision_logger.info(
+        "decision_assistant request_id=%s mode=%s duration_ms=%.2f candidate_count=%d status=%s degraded_reason=%s",
+        request_id,
+        payload.mode,
+        duration_ms,
+        result.meta.candidate_count,
+        result.status,
+        result.degraded_reason,
+    )
+    return {"data": result}

@@ -8,6 +8,8 @@ import type {
   ChangeRecord,
   CountryControl,
   CountryData,
+  DecisionAssistantData,
+  DecisionAssistantRequest,
   EntryCard,
   EntryDetail,
   EntryListData,
@@ -259,6 +261,59 @@ export function searchRows(rows: IndexRow[], tokens: string[]): IndexRow[] {
   return scored.map((item) => item.row);
 }
 
+// ---------------------------------------------------------------- 决策助手（唯一需要实时后端的接口）
+// 静态站无法回答问题：决策助手调用独立部署的后端（Render）。地址在构建时由
+// VITE_ASSISTANT_API_BASE 注入，例如 https://abm-assistant.onrender.com；
+// 未配置时开发环境走 Vite 代理（/api → 127.0.0.1:8000），线上构建则提示“尚未接入后端”。
+export const ASSISTANT_API_BASE = (
+  (import.meta.env.VITE_ASSISTANT_API_BASE as string | undefined) ?? ""
+)
+  .trim()
+  .replace(/\/+$/, "");
+
+export const ASSISTANT_AVAILABLE = Boolean(ASSISTANT_API_BASE) || !import.meta.env.PROD;
+
+async function postAssistant(
+  input: DecisionAssistantRequest,
+  signal?: AbortSignal,
+): Promise<DecisionAssistantData> {
+  if (!ASSISTANT_AVAILABLE) {
+    throw new ApiError(503, {
+      code: "ASSISTANT_NOT_CONFIGURED",
+      message: "决策助手后端尚未接入",
+      fields: {},
+    });
+  }
+  const response = await fetch(`${ASSISTANT_API_BASE}/api/v1/decision-assistant`, {
+    method: "POST",
+    headers: { accept: "application/json", "content-type": "application/json" },
+    body: JSON.stringify(input),
+    signal,
+  });
+  let payload: unknown = null;
+  try {
+    payload = await response.json();
+  } catch {
+    payload = null;
+  }
+  if (!response.ok) {
+    const body = (payload as { error?: ApiErrorBody } | null)?.error;
+    throw new ApiError(
+      response.status,
+      body ?? { code: "UNEXPECTED_ERROR", message: "决策助手请求失败", fields: {} },
+    );
+  }
+  const data = (payload as { data?: DecisionAssistantData } | null)?.data;
+  if (data === undefined) {
+    throw new ApiError(response.status, {
+      code: "UNEXPECTED_PAYLOAD",
+      message: "决策助手返回格式不正确",
+      fields: {},
+    });
+  }
+  return data;
+}
+
 const index = (signal?: AbortSignal) => loadJson<EntryIndex>("index.json", signal);
 
 function safeSegment(value: string): string {
@@ -347,4 +402,6 @@ export const api = {
     return paginate(rows, query.page, query.page_size);
   },
   stats: (signal?: AbortSignal) => loadJson<StatsData>("stats.json", signal),
+  decisionAssistant: (input: DecisionAssistantRequest, signal?: AbortSignal) =>
+    postAssistant(input, signal),
 };
