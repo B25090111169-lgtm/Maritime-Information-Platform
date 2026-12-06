@@ -24,7 +24,7 @@ function githubPagesFallback(): Plugin {
   };
 }
 
-// 数据来自构建时导出的 public/data/*.json；开发期如需对照原接口，仍可用 /api 代理。
+// 数据来自构建时导出的 public/data/*.json；/api 代理到本地会员后端（cd worker && npm run dev，默认 8787）。
 export default defineConfig({
   base,
   plugins: [vue(), githubPagesFallback()],
@@ -38,7 +38,7 @@ export default defineConfig({
     port: 5173,
     proxy: {
       "/api": {
-        target: "http://127.0.0.1:8000",
+        target: process.env.VITE_API_PROXY ?? "http://127.0.0.1:8787",
         changeOrigin: false,
       },
     },
