@@ -23,15 +23,16 @@
 
 ## 0. 公开站点（GitHub Pages）
 
-- 地址：`https://<GitHub 用户名>.github.io/<仓库名>/`
+- 地址：`https://continentpass.com/`（自定义域名；未绑定时为 `https://<GitHub 用户名>.github.io/<仓库名>/`）
 - 推送到 `main` 后由 `.github/workflows/pages.yml` 自动构建发布，每天北京时间 00:10 也会自动重建一次（刷新“待复核”状态与“近 7 天变更”）。
 - 首次需要在仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。
+- 自定义域名在 **Settings → Pages → Custom domain** 填写（用 Actions 发布时不需要 CNAME 文件）；改动域名后重新运行一次 Deploy 工作流，让站点按新的根路径重建。
 
 构建流程：
 
 1. `backend/app/export_static.py` 用 `content_seed/` 建临时 SQLite，在进程内调用真实 FastAPI 路由，把结果写成 `frontend/public/data/*.json`（不提交到仓库）。
 2. 前端 `src/api/client.ts` 读这些 JSON；列表筛选、分页与全文搜索在浏览器内按后端同样的规则计算。
-3. Vite 以 `VITE_BASE=/<仓库名>/` 构建，构建结束把 `index.html` 复制为 `404.html`，深链接（如 `/e/xxx/`）由前端路由接管。
+3. 工作流用 `actions/configure-pages` 读取 Pages 设置决定 `VITE_BASE`：绑定自定义域名时为 `/`，否则为 `/<仓库名>/`。Vite 据此构建，构建结束把 `index.html` 复制为 `404.html`，深链接（如 `/e/xxx/`）由前端路由接管。
 4. 投稿页不再写数据库：校验后打开预填好的 GitHub Issue（仓库由 `VITE_GITHUB_REPO` 指定），维护者在 Issue 中处理。Issue 公开可见，因此表单不再收集联系方式。
 
 本地预览静态站：
