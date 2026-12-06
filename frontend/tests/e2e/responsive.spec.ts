@@ -44,7 +44,7 @@ test("表单可用：标签关联、错误可定位、焦点可见", async ({ pa
   await expect(page.locator("#submit-entry")).toBeFocused();
 });
 
-test("只提供浅色主题：页头没有深浅色切换按钮", async ({ page }) => {
+test("只提供一套主题：页头没有深浅色切换按钮", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator(".site-header")).toBeVisible();
   await expect(page.locator("[data-theme-toggle]")).toHaveCount(0);

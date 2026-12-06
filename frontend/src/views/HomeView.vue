@@ -13,7 +13,15 @@ import { useAsyncData } from "@/composables/useAsyncData";
 import AppIcon from "@/components/AppIcon.vue";
 import CountryControlCards from "@/components/CountryControlCards.vue";
 import { EXAMPLE_QUERY } from "@/check/engine";
+
+// 首屏底部三步流程卡
+const HERO_STEPS: { icon: IconName; title: string; desc: string }[] = [
+  { icon: "globe", title: "选进口国和货物", desc: "填两项条件，港口、HS 编码、证书可选填。" },
+  { icon: "list-checks", title: "逐项核查", desc: "按官方原文核对认证、清关和港口要求。" },
+  { icon: "file-text", title: "拿结论与清单", desc: "看能否装船、待办事项，复制清单发给货代。" },
+];
 import FlagIcon from "@/components/FlagIcon.vue";
+import type { IconName } from "@/components/AppIcon.vue";
 import { countryChinese, countryEnglish } from "@/data/countries";
 import { fetchSummary, formatRunTime, homeItems, newItems } from "@/composables/policy";
 
@@ -72,97 +80,176 @@ const moreChanges = computed(() =>
       class="home-hero"
       aria-labelledby="home-title"
     >
+      <!-- 装饰：荧光绿手绘箭头与短线，纯装饰不进读屏 -->
+      <svg
+        class="home-hero__doodle home-hero__doodle--loop"
+        viewBox="0 0 160 120"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path d="M8 96c22 6 52-2 62-26 9-22-6-44-24-36-17 8-8 38 16 44 30 8 58-12 74-44" />
+        <path d="M120 30l18 4-6 18" />
+      </svg>
+      <svg
+        class="home-hero__doodle home-hero__doodle--hash"
+        viewBox="0 0 60 60"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path d="M20 6l-6 48M42 6l-6 48M6 22h48M4 40h48" />
+      </svg>
+
       <div class="home-hero__inner home-hero__layout">
         <div class="home-hero__copy">
           <p class="home-hero__eyebrow">
             跨境合规核查工具 · 首个品类：非洲建材
           </p>
           <h1 id="home-title">
-            <span>查一票货</span><span>能不能装船</span>
+            <span>查一票货</span><span>能不能<em>装船</em></span>
           </h1>
           <p class="home-hero__intro">
             选进口国、填品类，按官方原文逐项核对认证、清关和港口要求，当场给出结论、待办清单和每一条依据。
           </p>
-          <ul class="home-hero__steps">
-            <li><span aria-hidden="true">01</span>填两项条件</li>
-            <li><span aria-hidden="true">02</span>看结论与待办</li>
-            <li><span aria-hidden="true">03</span>复制清单发给货代</li>
-          </ul>
         </div>
 
-        <form
-          class="home-check"
-          aria-labelledby="home-check-title"
-          data-home-check-form
-          @submit="startCheck"
-        >
-          <div class="home-check__head">
-            <h2 id="home-check-title">
-              出运核查
-            </h2>
-            <span class="home-check__tag">规则核查 · 不上传输入</span>
-          </div>
-          <div class="form-field">
-            <label for="home-check-to">进口国</label>
-            <select
-              id="home-check-to"
-              v-model="checkForm.to"
-              data-home-check-field="to"
-            >
-              <option value="">
-                还没确定
-              </option>
-              <option
-                v-for="c in controls ?? []"
-                :key="c.code"
-                :value="c.code"
-              >
-                {{ c.name }}
-              </option>
-            </select>
-          </div>
-          <div class="form-field">
-            <label for="home-check-product">品类 / 产品</label>
-            <input
-              id="home-check-product"
-              v-model="checkForm.product"
-              list="home-check-products"
-              maxlength="60"
-              placeholder="如：瓷砖 600×600"
-              autocomplete="off"
-              data-home-check-field="product"
-            >
-            <datalist id="home-check-products">
-              <option
-                v-for="item in PRODUCT_SUGGESTIONS"
-                :key="item"
-                :value="item"
-              />
-            </datalist>
-          </div>
-          <button
-            class="home-check__submit"
-            type="submit"
-            data-home-check
+        <div class="home-check__wrap">
+          <!-- 旋转环形徽章：纯装饰 -->
+          <svg
+            class="home-hero__badge"
+            viewBox="0 0 200 200"
+            aria-hidden="true"
+            focusable="false"
           >
-            <AppIcon
-              name="list-checks"
-              :size="20"
+            <defs>
+              <path
+                id="home-badge-ring"
+                d="M100 100m-74 0a74 74 0 1 1 148 0a74 74 0 1 1 -148 0"
+              />
+            </defs>
+            <circle
+              cx="100"
+              cy="100"
+              r="98"
             />
-            开始核查
-          </button>
-          <div class="home-check__more">
-            <RouterLink
-              :to="{ path: '/check/', query: EXAMPLE_QUERY }"
-              data-home-check-example
+            <g class="home-hero__badge-ring">
+              <text>
+                <textPath href="#home-badge-ring">免费核查 · FREE CHECK · 不用注册 · NO SIGN-UP ·</textPath>
+              </text>
+            </g>
+            <path
+              class="home-hero__badge-arrow"
+              d="M70 120c10-26 22-40 30-30s-14 26-2 30 22-18 30-34m0 0l-14 4m14-4l2 14"
+            />
+          </svg>
+          <form
+            class="home-check"
+            aria-labelledby="home-check-title"
+            data-home-check-form
+            @submit="startCheck"
+          >
+            <div class="home-check__head">
+              <h2 id="home-check-title">
+                出运核查
+              </h2>
+              <span class="home-check__tag">规则核查 · 不上传输入</span>
+            </div>
+            <div class="form-field">
+              <label for="home-check-to">进口国</label>
+              <select
+                id="home-check-to"
+                v-model="checkForm.to"
+                data-home-check-field="to"
+              >
+                <option value="">
+                  还没确定
+                </option>
+                <option
+                  v-for="c in controls ?? []"
+                  :key="c.code"
+                  :value="c.code"
+                >
+                  {{ c.name }}
+                </option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="home-check-product">品类 / 产品</label>
+              <input
+                id="home-check-product"
+                v-model="checkForm.product"
+                list="home-check-products"
+                maxlength="60"
+                placeholder="如：瓷砖 600×600"
+                autocomplete="off"
+                data-home-check-field="product"
+              >
+              <datalist id="home-check-products">
+                <option
+                  v-for="item in PRODUCT_SUGGESTIONS"
+                  :key="item"
+                  :value="item"
+                />
+              </datalist>
+            </div>
+            <button
+              class="home-check__submit"
+              type="submit"
+              data-home-check
             >
-              看示例：瓷砖 → 乌干达
-            </RouterLink>
-            <RouterLink to="/check/">
-              更多条件（港口、HS、证书）
-            </RouterLink>
-          </div>
-        </form>
+              <AppIcon
+                name="list-checks"
+                :size="20"
+              />
+              开始核查
+            </button>
+            <div class="home-check__more">
+              <RouterLink
+                :to="{ path: '/check/', query: EXAMPLE_QUERY }"
+                data-home-check-example
+              >
+                看示例：瓷砖 → 乌干达
+              </RouterLink>
+              <RouterLink to="/check/">
+                更多条件（港口、HS、证书）
+              </RouterLink>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="home-steps-wrap">
+        <ol
+          class="home-steps"
+          aria-label="三步拿到结论"
+          data-home-steps
+        >
+          <li
+            v-for="(step, index) in HERO_STEPS"
+            :key="step.title"
+            class="home-step"
+          >
+            <span
+              class="home-step__icon"
+              aria-hidden="true"
+            >
+              <AppIcon
+                :name="step.icon"
+                :size="24"
+              />
+            </span>
+            <div class="home-step__text">
+              <p class="home-step__label">
+                STEP {{ index + 1 }}
+              </p>
+              <p class="home-step__title">
+                {{ step.title }}
+              </p>
+              <p class="home-step__desc">
+                {{ step.desc }}
+              </p>
+            </div>
+          </li>
+        </ol>
       </div>
 
       <div

@@ -406,7 +406,7 @@
 .home-hero .search-box button:hover:not(:disabled) {
   border-color: var(--electric);
   background: var(--electric);
-  color: #ffffff;
+  color: var(--accent-on-solid);
 }
 
 .home-hero .search-box button:hover:not(:disabled) {
@@ -529,7 +529,7 @@
   border: 1px solid var(--electric);
   border-radius: 0;
   background: var(--electric);
-  color: #ffffff;
+  color: var(--accent-on-solid);
   font: inherit;
   font-size: 17px;
   font-weight: 600;
@@ -1186,7 +1186,7 @@ textarea:focus-visible {
 .control-scroller__btn:hover:not(:disabled) {
   border-color: var(--electric);
   background: var(--electric);
-  color: #ffffff;
+  color: var(--accent-on-solid);
 }
 
 .control-scroller__btn:disabled {

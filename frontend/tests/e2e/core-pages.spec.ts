@@ -6,6 +6,8 @@ test("首页首屏以核查为主角，下方展示证据、分类、精选路�
   await expect(page.locator("[data-home-check-form]")).toBeVisible();
   await expect(page.locator("[data-home-source-count]")).toHaveText("87");
   await expect(page.locator("[data-home-evidence] a[href$='/sources/']")).toBeVisible();
+  // 首屏三步流程卡：选条件 → 核查 → 拿结论
+  await expect(page.locator("[data-home-steps] > li")).toHaveCount(3);
   await expect(page.locator(".category-index li")).toHaveCount(12);
   await expect(page.locator("[data-home-paths] article")).toHaveCount(3);
   await expect(page.locator("[data-home-changes]")).toContainText("不是对政策的实时监测");

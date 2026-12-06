@@ -1,9 +1,9 @@
-/* 设计令牌：编辑型咨询智库风格，只有浅色一套主题（不提供深浅色切换）。
+/* 设计令牌：宝蓝 + 荧光绿的海报风格，只有一套主题（不提供深浅色切换）。
  *
- * 色彩：深海蓝 #051C2C 承担页头与首屏的权威感；电光蓝 #2251FF 是唯一强调色（按钮、链接、箭头）；
- *        青蓝 #00A9F4 只用于导航激活下划线。警示只用橙与红。全站不用渐变。
- * 版式：0px 直角；衬线标题 + 无衬线正文；白与 #F0F0F0 浅灰交替的通栏分带；1px 细线分层。
- * 阴影：静止态无阴影，只在卡片外扩悬停（--shadow-md）与主按钮悬停时出现，见 effects.css。
+ * 色彩：整页饱和宝蓝 #1D3FE6 做底；荧光青柠绿 #C8FF3C 是唯一强调色（主按钮、徽章、图标底块、
+ *        手绘箭头、步骤小标题），绿底上一律配深藏青字 #0A1446；正文白字。警示用暖黄与浅红徽章。
+ * 版式：大圆角卡片（24px）、胶囊按钮与导航（999px）、白色细描边；悬浮卡片用毛玻璃。
+ * 字体：展示标题用压窄粗体 Anton（西文数字）+ 思源黑体 Heavy（中文）；正文无衬线。
  * 间距：8pt 网格，布局间距只用 --space-*（8 的倍数）。
  */
 
@@ -22,96 +22,108 @@
   --page-gutter: var(--space-2);
   --card-gap: var(--space-2);
 
-  /* 品牌深海蓝：页头、首屏、深色信息带 */
-  --navy-900: #051c2c;
-  --navy-1000: #031119;
-  --navy-800: #082644;
-  --navy-600: #1b455e;
-  --brand: var(--navy-900);
-  --brand-hover: var(--navy-1000);
-  --brand-tint: #f1f3fd;
+  /* 品牌宝蓝：整页底色；深一档用于交替分带与页脚 */
+  --royal: #1d3fe6;
+  --royal-deep: #1532c4;
+  --royal-ink: #0a1446;
+  --royal-light: #3456f2;
+  --navy-900: var(--royal);
+  --navy-1000: var(--royal-deep);
+  --navy-800: var(--royal-deep);
+  --navy-600: var(--royal-light);
+  --brand: var(--royal);
+  --brand-hover: var(--royal-deep);
+  --brand-tint: rgb(255 255 255 / 12%);
   --on-brand: #ffffff;
-  --on-brand-secondary: #c4ced6;
-  --on-brand-rule: rgb(255 255 255 / 18%);
+  --on-brand-secondary: rgb(255 255 255 / 80%);
+  --on-brand-rule: rgb(255 255 255 / 24%);
 
-  /* 电光蓝：主按钮、链接、箭头与强调块；青蓝只用于导航激活下划线 */
-  --electric: #2251ff;
-  --electric-hover: #1c44dc;
-  --electric-active: #1537ba;
-  --cyan-accent: #00a9f4;
+  /* 荧光青柠绿：唯一强调色，绿底上配深藏青字 */
+  --lime: #c8ff3c;
+  --lime-hover: #b6f01f;
+  --lime-ink: #0a1446;
+  --electric: var(--lime);
+  --electric-hover: var(--lime-hover);
+  --electric-active: #a3dc10;
+  --cyan-accent: var(--lime);
 
-  /* 表面：白与浅灰交替分带，卡片静止态完全扁平 */
-  --background: #ffffff;
-  --surface: #ffffff;
-  --surface-raised: #ffffff;
-  --surface-hover: #f1f3fd;
-  --surface-subtle: #f0f0f0;
+  /* 表面：宝蓝底上的半透明白（毛玻璃卡片）；需要不透明处用 *-solid */
+  --background: var(--royal);
+  --surface: rgb(255 255 255 / 8%);
+  --surface-raised: rgb(255 255 255 / 12%);
+  --surface-hover: rgb(255 255 255 / 16%);
+  --surface-subtle: rgb(4 16 90 / 18%);
   --surface-input: #ffffff;
-  --surface-solid: #ffffff;
-  --surface-raised-solid: #ffffff;
+  --surface-solid: #2447ee;
+  --surface-raised-solid: #2a4cf0;
+  --glass-blur: blur(16px) saturate(140%);
 
-  /* 前景：黑 / 深灰 / 中灰 */
-  --foreground: #000000;
-  --foreground-secondary: #333333;
-  --muted: #666666;
-  --accent: var(--electric);
-  --accent-hover: var(--electric-hover);
-  --accent-soft: #f1f3fd;
-  --accent-on-solid: #ffffff;
-  --solid-bg: var(--electric);
-  --solid-bg-hover: var(--electric-hover);
-  --warning: #b45309;
+  /* 前景：白 / 80% 白 / 72% 白；输入框内用深藏青 */
+  --foreground: #ffffff;
+  --foreground-secondary: rgb(255 255 255 / 86%);
+  --muted: rgb(255 255 255 / 74%);
+  --ink: var(--royal-ink);
+  --ink-muted: #4a5785;
+  --accent: var(--lime);
+  --accent-hover: #ffffff;
+  --accent-soft: rgb(200 255 60 / 16%);
+  --accent-on-solid: var(--lime-ink);
+  --solid-bg: var(--lime);
+  --solid-bg-hover: var(--lime-hover);
+  --warning: #ffd66b;
 
-  /* 线条：1px 细线分层；重点区块用黑色顶线；输入框轮廓 #b3b3b3 */
-  --rule: #e6e6e6;
-  --rule-strong: #d0d0d0;
-  --rule-black: #000000;
-  --border-strong: #b3b3b3;
-  --focus-ring: var(--electric);
+  /* 线条：白色细描边 */
+  --rule: rgb(255 255 255 / 20%);
+  --rule-strong: rgb(255 255 255 / 34%);
+  --rule-black: rgb(255 255 255 / 55%);
+  --border-strong: rgb(255 255 255 / 55%);
+  --stroke: rgb(255 255 255 / 62%);
+  --focus-ring: var(--lime);
 
-  /* 阴影：静止态一律无阴影，只在卡片外扩悬停与按钮悬停时出现 */
-  --shadow-sm: none;
-  --shadow-md: 0 16px 32px -1px rgb(5 28 44 / 20%), 0 0 1px 0 rgb(5 28 44 / 15%);
-  --shadow-btn-hover: 0 7px 14px 0 rgb(0 0 0 / 20%);
+  /* 阴影：深蓝投影，让毛玻璃卡片浮起 */
+  --shadow-sm: 0 8px 24px -8px rgb(4 12 80 / 35%);
+  --shadow-md: 0 24px 48px -12px rgb(4 12 80 / 50%);
+  --shadow-btn-hover: 0 10px 24px -6px rgb(200 255 60 / 45%);
 
-  /* 状态（颜色之外另配图标与文字）：有效 = 深海蓝，待复核 = 橙，已失效 = 红 */
-  --status-current: var(--navy-800);
-  --status-current-bg: #e8edf8;
-  --status-due: #8a4b08;
-  --status-due-bg: #fef4dc;
-  --status-expired: #9b1c1c;
-  --status-expired-bg: #fdecec;
-  --mark-bg: #ffe2bd;
-  --mark-fg: #000000;
+  /* 状态（颜色之外另配图标与文字）：有效 = 白描边，待复核 = 暖黄，已失效 = 浅红 */
+  --status-current: #ffffff;
+  --status-current-bg: rgb(255 255 255 / 16%);
+  --status-due: #3a2500;
+  --status-due-bg: #ffd66b;
+  --status-expired: #5c0b0b;
+  --status-expired-bg: #ffc2c2;
+  --mark-bg: var(--lime);
+  --mark-fg: var(--lime-ink);
 
-  --skeleton-base: #ebebeb;
+  --skeleton-base: rgb(255 255 255 / 14%);
 
-  /* 直角几何：全部 0；圆形图标仍可用 50% */
-  --radius-xs: 0px;
-  --radius-sm: 0px;
-  --radius-md: 0px;
-  --radius-lg: 0px;
-  --radius-pill: 0px;
+  /* 圆角几何：大卡片 24px，胶囊 999px */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
 
-  /* 字体：标题用衬线（Noto Serif SC 随站加载，离线时回退系统宋体 / Georgia），
-   * 正文与界面用无衬线（Geist 负责西文数字，中文走系统黑体）。 */
-  --font-heading: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", Georgia,
-    "Times New Roman", serif;
+  /* 字体：展示标题 Anton（西文与数字，压窄粗体）+ 思源黑体 900（中文）；
+   * 卡片与小标题用思源黑体 800；正文用 Geist + 系统黑体。 */
+  --font-display: "Anton", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-heading: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   --font-body: "Geist Variable", "Geist", -apple-system, BlinkMacSystemFont, "PingFang SC",
     "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
   --font-meta: var(--font-body);
 
   /* 字号层级：字重 字号 / 行高 */
-  --type-display: 600 32px / 44px var(--font-heading);
-  --type-title: 600 32px / 44px var(--font-heading);
-  --type-band: 600 28px / 40px var(--font-heading);
-  --type-section: 600 20px / 30px var(--font-heading);
-  --type-card: 600 18px / 28px var(--font-heading);
-  --type-data: 500 32px / 44px var(--font-body);
+  --type-display: 900 54px / 1.05 var(--font-display);
+  --type-title: 900 32px / 1.2 var(--font-heading);
+  --type-band: 900 28px / 1.2 var(--font-heading);
+  --type-section: 800 20px / 30px var(--font-heading);
+  --type-card: 800 18px / 28px var(--font-heading);
+  --type-data: 400 36px / 1.1 var(--font-display);
   --type-label: 400 14px / 24px var(--font-body);
-  --type-eyebrow: 600 12px / 20px var(--font-body);
+  --type-eyebrow: 800 13px / 20px var(--font-heading);
 
   --ease-editorial: cubic-bezier(0.2, 0, 0, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
 
   /* 登记簿列宽 */
   --register-columns: minmax(16rem, 2fr) minmax(5rem, 0.55fr) minmax(9rem, 0.9fr)
@@ -122,8 +134,8 @@
   :root {
     --page-gutter: var(--space-4);
     --card-gap: var(--space-3);
-    --type-display: 600 52px / 64px var(--font-heading);
-    --type-title: 600 40px / 52px var(--font-heading);
-    --type-band: 600 36px / 48px var(--font-heading);
+    --type-display: 900 88px / 0.98 var(--font-display);
+    --type-title: 900 44px / 1.15 var(--font-heading);
+    --type-band: 900 40px / 1.15 var(--font-heading);
   }
 }

@@ -238,16 +238,19 @@
 .assistant-banner--degraded {
   border-left-color: var(--status-due);
   background: var(--status-due-bg);
+  color: var(--status-due);
 }
 
 .assistant-banner--insufficient {
   border-left-color: var(--status-expired);
   background: var(--status-expired-bg);
+  color: var(--status-expired);
 }
 
 .assistant-banner--clarify {
   border-left-color: var(--status-due);
   background: var(--status-due-bg);
+  color: var(--status-due);
 }
 
 .assistant-banner__title {

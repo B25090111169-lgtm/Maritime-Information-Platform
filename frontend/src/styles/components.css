@@ -81,7 +81,7 @@
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-pill);
   background: var(--surface-input);
-  color: var(--foreground);
+  color: var(--ink);
   font-size: 16px;
 }
 
@@ -284,7 +284,7 @@
   border: 1px solid var(--status-due);
   border-radius: var(--radius-md);
   background: var(--status-due-bg);
-  color: var(--foreground);
+  color: var(--status-due);
   font-size: 14px;
   line-height: 24px;
 }
@@ -297,6 +297,7 @@
 .review-notice--expired {
   border-color: var(--status-expired);
   background: var(--status-expired-bg);
+  color: var(--status-expired);
 }
 
 .review-notice--expired .icon {
@@ -472,6 +473,7 @@
 .async-state--error {
   border-color: var(--status-expired);
   background: var(--status-expired-bg);
+  color: var(--status-expired);
 }
 
 .async-state--error h2 {
@@ -559,14 +561,14 @@
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
   background: var(--surface-input);
-  color: var(--foreground);
+  color: var(--ink);
   font-size: 16px;
 }
 
 .filter-form select option,
 .form-field select option {
-  background: var(--surface-raised-solid);
-  color: var(--foreground);
+  background: #ffffff;
+  color: var(--ink);
 }
 
 .filter-form button[data-clear-filters],
@@ -951,6 +953,7 @@
 .submit-result--pending {
   border-color: var(--status-due);
   background: var(--status-due-bg);
+  color: var(--status-due);
 }
 
 .link-button {

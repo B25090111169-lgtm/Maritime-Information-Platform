@@ -480,7 +480,7 @@
 .entry-toc a[aria-current="location"] {
   border-color: transparent;
   background: var(--solid-bg);
-  color: var(--on-brand);
+  color: var(--accent-on-solid);
   font-weight: 500;
 }
 

@@ -9,7 +9,7 @@
   padding: 0 var(--space-3);
   border-color: var(--electric);
   background: var(--electric);
-  color: #ffffff;
+  color: var(--accent-on-solid);
   font-size: 16px;
   font-weight: 600;
 }
@@ -17,7 +17,7 @@
 .home-hero__quick a.home-hero__check:hover {
   border-color: var(--electric-hover);
   background: var(--electric-hover);
-  color: #ffffff;
+  color: var(--accent-on-solid);
   box-shadow: var(--shadow-btn-hover);
 }
 
@@ -83,7 +83,7 @@
   width: 20px !important;
   min-height: 20px !important;
   height: 20px;
-  accent-color: var(--brand);
+  accent-color: var(--lime);
 }
 
 /* ---------- 表单 ---------- */
@@ -155,11 +155,11 @@
 .check-form__port input {
   width: 18px;
   height: 18px;
-  accent-color: var(--brand);
+  accent-color: var(--lime);
 }
 
 .check-form__port small {
-  color: var(--brand);
+  color: var(--foreground);
   font-size: 12px;
 }
 
@@ -182,6 +182,7 @@
   border: 1px solid var(--status-due);
   border-radius: var(--radius-lg);
   background: var(--status-due-bg);
+  color: var(--status-due);
 }
 
 .check-question h2 {
@@ -305,7 +306,7 @@
   padding: 0 var(--space-1);
   border-radius: var(--radius-xs);
   background: var(--brand-tint);
-  color: var(--brand);
+  color: var(--foreground);
   font-size: 12px;
   font-weight: 600;
   line-height: 22px;
@@ -448,7 +449,7 @@
     border: 0;
     border-radius: var(--radius-pill);
     background: transparent;
-    color: var(--brand);
+    color: var(--foreground);
     font-size: 14px;
     font-weight: 500;
     cursor: pointer;
@@ -528,7 +529,7 @@
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
   background: var(--surface-input);
-  color: var(--foreground);
+  color: var(--ink);
   font-size: 16px;
 }
 
@@ -555,10 +556,10 @@
   padding: var(--space-1) var(--space-2) max(var(--space-1), env(safe-area-inset-bottom));
   border: 1px solid var(--rule);
   border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-  background: rgb(255 255 255 / 92%);
+  background: rgb(21 50 196 / 88%);
   -webkit-backdrop-filter: var(--glass-blur, none);
   backdrop-filter: var(--glass-blur, none);
-  box-shadow: 0 -6px 20px rgb(15 27 61 / 8%);
+  box-shadow: 0 -10px 30px rgb(4 12 80 / 35%);
 }
 
 .check-copybar span {
@@ -629,7 +630,7 @@ body:has(.check-copybar) .back-to-top {
 }
 
 .fx-mode input {
-  accent-color: var(--brand);
+  accent-color: var(--lime);
 }
 
 .fx-channels {
@@ -665,7 +666,7 @@ body:has(.check-copybar) .back-to-top {
   padding: var(--space-2);
   border-radius: var(--radius-md);
   background: var(--brand-tint);
-  color: var(--brand);
+  color: var(--foreground);
 }
 
 .fx-best.is-attention {
@@ -748,7 +749,7 @@ body:has(.check-copybar) .back-to-top {
   padding: 0 var(--space-1);
   border-radius: var(--radius-xs);
   background: var(--brand-tint);
-  color: var(--brand);
+  color: var(--foreground);
 }
 
 .check-conditions .button-link {
@@ -825,7 +826,7 @@ body:has(.check-copybar) .back-to-top {
 
 .fx-bank__access.is-public {
   background: var(--brand-tint);
-  color: var(--brand);
+  color: var(--foreground);
 }
 
 .fx-bank__access.is-login {
@@ -884,6 +885,7 @@ body:has(.check-copybar) .back-to-top {
   background: var(--status-due-bg);
   font-size: 15px;
   line-height: 24px;
+  color: var(--status-due);
 }
 
 .updates-notice .icon {

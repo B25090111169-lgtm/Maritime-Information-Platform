@@ -1,0 +1,1067 @@
+/* 宝蓝 + 荧光绿视觉层（最后加载，覆盖 effects / tools / assistant 中的旧编辑型样式）。
+ * 规则：整页宝蓝底；唯一强调色荧光青柠绿，绿底一律配深藏青字；大圆角卡片 + 白色细描边；
+ * 悬浮卡片用毛玻璃；导航与按钮是胶囊形；展示标题用压窄粗体。
+ * 系统开启“减少动态效果”时关闭位移、旋转与渐入（base.css 同时关闭所有过渡）。 */
+
+/* =====================================================================
+ * 0. 基础
+ * ===================================================================== */
+body {
+  background: var(--royal);
+  color: var(--foreground);
+}
+
+::selection {
+  background: var(--lime);
+  color: var(--lime-ink);
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline-color: var(--lime);
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: 0;
+}
+
+/* 毛玻璃卡片：通用外观 */
+.control-card,
+.path-index article,
+.explore-index article,
+.port-index__item,
+.provider-card,
+.search-result,
+.fx-bank,
+.entry-card,
+.home-check,
+.home-step,
+.nav-menu__inner,
+.country-section,
+.async-state,
+.skeleton-card {
+  border-radius: var(--radius-lg);
+}
+
+.control-card,
+.path-index article,
+.explore-index article,
+.port-index__item,
+.provider-card,
+.search-result,
+.fx-bank {
+  border: 1.5px solid var(--stroke);
+  background: var(--surface);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  transition: transform 0.3s var(--ease-bounce), background-color 0.2s ease,
+    box-shadow 0.3s ease, border-color 0.2s ease;
+}
+
+/* 取消旧的“白纸外扩”悬停，改为卡片上浮 + 亮一档 */
+@media (hover: hover) and (min-width: 40rem) {
+  .path-index article::before,
+  .control-card::before,
+  .explore-index article::before,
+  .port-index__item::before,
+  .provider-card::before,
+  .search-result::before,
+  .fx-bank::before {
+    content: none;
+  }
+
+  .path-index article:hover,
+  .control-card:hover,
+  .explore-index article:hover,
+  .port-index__item:hover,
+  .provider-card:hover,
+  .search-result:hover,
+  .fx-bank:hover {
+    border-color: #ffffff;
+    background: var(--surface-hover);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-4px);
+  }
+}
+
+/* =====================================================================
+ * 1. 页头：宝蓝底、胶囊导航、白色细描边；激活项荧光绿
+ * ===================================================================== */
+.site-header {
+  border-bottom: 1px solid var(--on-brand-rule);
+  background: var(--royal);
+}
+
+.site-header__brand,
+.site-header__brand:hover {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.site-header__brand-mark {
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--lime);
+  color: var(--lime-ink);
+}
+
+.site-header__nav a::after {
+  content: none;
+}
+
+.site-header__nav a,
+.site-header__nav .nav-item > a {
+  border: 1.5px solid var(--on-brand-rule);
+  border-radius: var(--radius-pill);
+  color: #ffffff;
+  font-weight: 600;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.site-header__nav a:hover {
+  border-color: #ffffff;
+  background: rgb(255 255 255 / 10%);
+}
+
+.site-header__nav a.router-link-exact-active,
+.site-header__nav a.is-section-active,
+.site-header__nav a.router-link-exact-active:hover,
+.site-header__nav a.is-section-active:hover {
+  border-color: var(--lime);
+  background: var(--lime);
+  color: var(--lime-ink);
+  font-weight: 800;
+}
+
+.site-header__nav a.router-link-exact-active .icon,
+.site-header__nav a.is-section-active .icon {
+  color: var(--lime-ink);
+}
+
+.site-header__nav a[target="_blank"] .icon {
+  color: rgb(255 255 255 / 70%);
+}
+
+.nav-item__toggle {
+  border-radius: var(--radius-pill);
+  color: #ffffff;
+}
+
+.header-cta {
+  min-height: 44px;
+  padding-inline: var(--space-3);
+  border: 1.5px solid #ffffff;
+  border-radius: var(--radius-pill);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.header-cta:hover {
+  border-color: var(--lime);
+  background: var(--lime);
+  color: var(--lime-ink);
+}
+
+@media (min-width: 64rem) {
+  .site-header__nav {
+    gap: 4px;
+    align-items: center;
+  }
+
+  .site-header__nav a,
+  .site-header__nav .nav-item > a {
+    min-height: 34px;
+    padding-inline: 10px;
+    font-size: 14px;
+  }
+
+  .site-header__nav .nav-item > a {
+    padding-right: 10px;
+  }
+
+  .nav-item__toggle {
+    width: 24px;
+  }
+
+  .site-header__nav .nav-item {
+    align-items: center;
+    gap: 0;
+  }
+
+  .site-header__inner.site-header__top {
+    min-height: 76px;
+  }
+}
+
+/* 下拉菜单：毛玻璃面板 */
+.nav-menu {
+  border: 0;
+  background: transparent;
+}
+
+.nav-menu__inner {
+  border: 1.5px solid var(--stroke);
+  background: rgb(29 63 230 / 88%);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--shadow-md);
+}
+
+.nav-menu__list a {
+  border-radius: var(--radius-sm);
+}
+
+.nav-menu__list a:hover {
+  background: rgb(255 255 255 / 12%);
+}
+
+.nav-menu__list a > .icon,
+.nav-menu__list a:hover > .icon {
+  color: var(--lime);
+}
+
+.nav-menu__hint,
+.nav-menu__title {
+  color: var(--muted);
+}
+
+/* 国别快捷条 */
+.site-header__subbar {
+  border-top: 1px solid var(--on-brand-rule);
+  border-bottom: 0;
+  background: var(--royal-deep);
+}
+
+.country-nav a {
+  border: 1.5px solid var(--on-brand-rule);
+  border-radius: var(--radius-pill);
+  color: #ffffff;
+}
+
+.country-nav a:hover {
+  border-color: #ffffff;
+  background: rgb(255 255 255 / 10%);
+  color: #ffffff;
+}
+
+.country-nav a.router-link-active {
+  border-color: var(--lime);
+  background: var(--lime);
+  color: var(--lime-ink);
+}
+
+/* =====================================================================
+ * 2. 首屏：超大白色粗体叠排标题 + 荧光绿手绘箭头 + 旋转徽章 + 毛玻璃核查卡 + 三步流程
+ * ===================================================================== */
+.home-hero {
+  background: var(--royal);
+}
+
+.home-hero__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.home-hero__eyebrow {
+  padding: 6px 16px;
+  border: 1.5px solid var(--stroke);
+  border-radius: var(--radius-pill);
+  color: #ffffff;
+  font: 700 13px / 20px var(--font-heading);
+  letter-spacing: 0.04em;
+}
+
+.home-hero__eyebrow::before {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--lime);
+}
+
+.home-hero h1 {
+  display: flex;
+  flex-direction: column;
+  max-width: none;
+  margin: var(--space-2) 0 0;
+  color: #ffffff;
+  font: var(--type-display);
+  letter-spacing: -0.01em;
+}
+
+.home-hero h1 em {
+  position: relative;
+  color: var(--lime);
+  font-style: normal;
+}
+
+/* “装船”下方荧光绿手绘下划线 */
+.home-hero h1 em::after {
+  content: "";
+  position: absolute;
+  right: -2%;
+  bottom: -0.08em;
+  left: -2%;
+  height: 0.16em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' preserveAspectRatio='none'%3E%3Cpath d='M3 11C40 4 90 3 197 8' fill='none' stroke='%23c8ff3c' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+}
+
+.home-hero__intro {
+  color: var(--on-brand-secondary);
+  font-size: 17px;
+  line-height: 28px;
+}
+
+.home-hero__doodle {
+  position: absolute;
+  z-index: 0;
+  fill: none;
+  stroke: var(--lime);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.home-hero__doodle--loop {
+  display: none;
+}
+
+.home-hero__doodle--hash {
+  top: 12px;
+  right: 16px;
+  width: 32px;
+  stroke-width: 6;
+}
+
+/* 核查卡：毛玻璃悬浮 */
+.home-check__wrap {
+  position: relative;
+}
+
+.home-check {
+  border: 1.5px solid var(--stroke);
+  border-top: 1.5px solid var(--stroke);
+  background: rgb(255 255 255 / 14%);
+  color: #ffffff;
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--shadow-md);
+}
+
+.home-check__head h2 {
+  font: 900 22px / 30px var(--font-heading);
+}
+
+.home-check__tag {
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 14%);
+  color: #ffffff;
+}
+
+.home-check .form-field label {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.home-check__submit {
+  min-height: 56px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--lime);
+  color: var(--lime-ink);
+  font-weight: 800;
+  transition: transform 0.25s var(--ease-bounce), background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.home-check__submit:hover {
+  border: 0;
+  background: var(--lime-hover);
+  box-shadow: var(--shadow-btn-hover);
+  transform: translateY(-2px);
+}
+
+.home-check__more a {
+  color: #ffffff;
+  text-decoration-color: var(--lime);
+}
+
+.home-check__more a:hover {
+  color: var(--lime);
+}
+
+/* 旋转环形徽章 */
+.home-hero__badge {
+  position: absolute;
+  z-index: 2;
+  right: -6px;
+  bottom: -40px;
+  width: 96px;
+  height: 96px;
+  pointer-events: none;
+}
+
+.home-hero__badge circle {
+  fill: var(--lime);
+}
+
+.home-hero__badge text {
+  fill: var(--lime-ink);
+  font: 800 15px var(--font-heading);
+  letter-spacing: 2.4px;
+}
+
+.home-hero__badge-ring {
+  transform-origin: 100px 100px;
+  animation: badge-spin 18s linear infinite;
+}
+
+.home-hero__badge-arrow {
+  fill: none;
+  stroke: var(--lime-ink);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@keyframes badge-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero__badge-ring {
+    animation: none;
+  }
+}
+
+/* 三步流程卡 */
+.home-steps-wrap {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 88rem);
+  margin: 0 auto;
+  padding: 0 var(--page-gutter) var(--space-5);
+}
+
+.home-steps {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-step {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1.5px solid var(--stroke);
+  background: rgb(255 255 255 / 6%);
+  transition: transform 0.3s var(--ease-bounce), background-color 0.2s ease;
+}
+
+.home-step:hover {
+  background: rgb(255 255 255 / 12%);
+  transform: translateY(-4px);
+}
+
+.home-step__icon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-md);
+  background: var(--lime);
+  color: var(--lime-ink);
+}
+
+.home-step__icon .icon {
+  width: 28px;
+  height: 28px;
+  stroke-width: 2;
+}
+
+.home-step__text {
+  min-width: 0;
+}
+
+.home-step__label {
+  margin: 0;
+  color: var(--lime);
+  font: 400 15px / 20px var(--font-display);
+  letter-spacing: 0.08em;
+}
+
+.home-step__title {
+  margin: 2px 0 4px;
+  color: #ffffff;
+  font: 900 20px / 28px var(--font-heading);
+}
+
+.home-step__desc {
+  margin: 0;
+  color: var(--on-brand-secondary);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+/* 卡片之间的荧光绿箭头（手机竖排时朝下） */
+.home-step + .home-step::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--space-4) * -1);
+  left: 50%;
+  width: 32px;
+  height: 32px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 4v22M7 17l9 9 9-9' fill='none' stroke='%23c8ff3c' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  transform: translateX(-50%);
+}
+
+/* 证据条 */
+.home-hero__evidence {
+  border-top: 1px solid var(--on-brand-rule);
+  background: var(--royal-deep);
+}
+
+.home-hero__evidence-facts dd {
+  color: var(--lime);
+  font: 400 40px / 44px var(--font-display);
+}
+
+.home-hero__evidence-link {
+  padding: 8px 18px;
+  border: 1.5px solid #ffffff;
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+}
+
+.home-hero__evidence-link:hover {
+  border-color: var(--lime);
+  background: var(--lime);
+  color: var(--lime-ink);
+}
+
+@media (min-width: 40rem) {
+  .home-hero__badge {
+    right: auto;
+    bottom: -48px;
+    left: -64px;
+    width: 128px;
+    height: 128px;
+  }
+
+  .home-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+
+  .home-step + .home-step::before {
+    top: 50%;
+    left: calc(var(--space-6) / -2);
+    width: 36px;
+    height: 36px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 16h22M17 7l9 9-9 9' fill='none' stroke='%23c8ff3c' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    transform: translate(-50%, -50%);
+  }
+
+  /* 两端的荧光绿短线“闪光” */
+  .home-steps::before,
+  .home-steps::after {
+    content: "";
+    position: absolute;
+    top: 8px;
+    width: 40px;
+    height: 40px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M6 22h10M10 8l6 8M24 4v10' fill='none' stroke='%23c8ff3c' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+
+  .home-steps {
+    position: relative;
+  }
+
+  .home-steps::before {
+    left: -36px;
+    transform: rotate(-12deg);
+  }
+
+  .home-steps::after {
+    right: -36px;
+    transform: scaleX(-1) rotate(-12deg);
+  }
+
+  .home-steps-wrap {
+    padding-bottom: var(--space-8);
+  }
+}
+
+@media (min-width: 64rem) {
+
+  .home-hero__doodle--loop {
+    display: block;
+    top: 40px;
+    left: 40%;
+    width: 150px;
+  }
+
+  .home-hero__doodle--hash {
+    top: 84px;
+    right: auto;
+    left: calc(max(0px, 50% - 44rem) + 372px);
+    width: 44px;
+    transform: rotate(-8deg);
+  }
+
+  .home-hero__layout {
+    grid-template-columns: minmax(0, 1.25fr) minmax(22rem, 0.75fr);
+  }
+
+  .home-hero__badge {
+    bottom: 0;
+    left: -232px;
+    width: 136px;
+    height: 136px;
+  }
+
+  .home-check__wrap {
+    transform: rotate(1.5deg);
+    transition: transform 0.4s var(--ease-bounce);
+  }
+
+  .home-check__wrap:hover,
+  .home-check__wrap:focus-within {
+    transform: rotate(0deg);
+  }
+}
+
+@media (min-width: 90rem) {
+  .home-hero h1 {
+    font-size: 104px;
+  }
+}
+
+/* =====================================================================
+ * 3. 分带与分区标题
+ * ===================================================================== */
+.home-band {
+  background: transparent;
+}
+
+.home-band--subtle {
+  background: var(--royal-deep);
+}
+
+.home-band--ruled {
+  border-top: 1px solid var(--on-brand-rule);
+}
+
+.section-heading h2,
+.home-band .section-heading h2 {
+  color: #ffffff;
+  font: var(--type-band);
+}
+
+.section-heading__note,
+.eyebrow {
+  color: var(--lime);
+  font: var(--type-eyebrow);
+  letter-spacing: 0.06em;
+}
+
+.section-more {
+  color: #ffffff;
+  text-decoration-color: var(--lime);
+}
+
+.section-more:hover {
+  color: var(--lime);
+}
+
+.entry-meta-note,
+.home-updates__status {
+  color: var(--muted);
+}
+
+/* 分类目录：胶囊网格 */
+.category-index {
+  gap: var(--space-1);
+  border: 0;
+  background: transparent;
+}
+
+.category-index li {
+  border: 0;
+  background: transparent;
+}
+
+.category-index a {
+  border: 1.5px solid var(--stroke);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.category-index a .icon {
+  color: var(--lime);
+}
+
+.category-index a:hover {
+  border-color: var(--lime);
+  background: var(--lime);
+  color: var(--lime-ink);
+}
+
+.category-index a:hover .icon {
+  color: var(--lime-ink);
+}
+
+/* 精选路径 */
+.path-index article {
+  border-top: 1.5px solid var(--stroke);
+}
+
+.path-index h3 a,
+.explore-index h2 a,
+.change-list h3 a {
+  color: #ffffff;
+}
+
+.path-index h3 a .icon,
+.change-list h3 a .icon,
+.explore-index h2 a .icon {
+  color: var(--lime);
+}
+
+.path-index p {
+  color: var(--muted);
+}
+
+/* 变更列表 */
+.change-list > li {
+  border-color: var(--rule);
+}
+
+.change-list__meta time {
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 18px;
+  letter-spacing: 0.02em;
+}
+
+.change-list__meta span {
+  border-radius: var(--radius-pill);
+}
+
+.change-list h3 a:hover {
+  color: var(--lime);
+}
+
+/* 核心管控卡 */
+.control-card__name {
+  font-weight: 900;
+}
+
+.control-scroller__btn {
+  border: 1.5px solid #ffffff;
+  border-radius: 50%;
+  background: transparent;
+  color: #ffffff;
+}
+
+.control-scroller__btn:hover:not(:disabled) {
+  border-color: var(--lime);
+  background: var(--lime);
+  color: var(--lime-ink);
+}
+
+/* 登记簿 */
+.verification-register {
+  overflow: hidden;
+  border: 1.5px solid var(--stroke);
+  border-top: 1.5px solid var(--stroke);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.verification-register__header {
+  border-bottom: 1px solid var(--rule-strong);
+  background: rgb(4 16 90 / 22%);
+  color: var(--lime);
+}
+
+.entry-card {
+  border-radius: 0;
+}
+
+.entry-card__link:hover {
+  background: rgb(255 255 255 / 8%);
+}
+
+.entry-card__link:hover h2 {
+  color: var(--lime);
+}
+
+/* 底部国家跑马灯 */
+.country-marquee {
+  border-top: 1px solid var(--on-brand-rule);
+  background: var(--lime);
+  color: var(--lime-ink);
+}
+
+.country-marquee a,
+.country-marquee span {
+  color: var(--lime-ink);
+}
+
+/* =====================================================================
+ * 4. 表单与按钮：白色胶囊输入框（深藏青字），荧光绿胶囊主按钮
+ * ===================================================================== */
+input:not([type="checkbox"], [type="radio"], [type="range"]),
+select,
+textarea {
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-pill);
+  background-color: #ffffff;
+  color: var(--ink);
+}
+
+textarea {
+  border-radius: var(--radius-md);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--ink-muted);
+}
+
+select option,
+.form-field select option {
+  background: #ffffff;
+  color: var(--ink);
+}
+
+.form-field :is(input, select, textarea),
+.filter-form :is(input, select),
+.search-box input {
+  border-color: transparent;
+  background-color: #ffffff;
+  color: var(--ink);
+}
+
+.form-field :is(input, select) {
+  padding-inline: 20px;
+  border-radius: var(--radius-pill);
+}
+
+.search-box input::placeholder,
+.home-hero .search-box input::placeholder {
+  color: var(--ink-muted);
+}
+
+input:not([type="checkbox"], [type="radio"]):focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  border-color: var(--lime);
+  outline: 3px solid var(--lime);
+  outline-offset: 2px;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--lime);
+}
+
+label,
+.form-field label {
+  color: #ffffff;
+}
+
+.button-link,
+.search-box button,
+.submit-form button,
+.empty-state__clear,
+button.primary,
+.check-submit {
+  border-radius: var(--radius-pill);
+  font-weight: 800;
+}
+
+.button-link:not(.button-link--quiet),
+.search-box button,
+.submit-form button:not([data-copy-draft]),
+.empty-state__clear {
+  border-color: var(--lime);
+  background: var(--lime);
+  color: var(--lime-ink);
+}
+
+.button-link:not(.button-link--quiet):hover,
+.search-box button:hover:not(:disabled),
+.submit-form button:not([data-copy-draft]):hover:not(:disabled),
+.empty-state__clear:hover {
+  border-color: var(--lime-hover);
+  background: var(--lime-hover);
+  color: var(--lime-ink);
+}
+
+.button-link--quiet,
+.submit-form button[data-copy-draft] {
+  border: 1.5px solid #ffffff;
+  background: transparent;
+  color: #ffffff;
+}
+
+.button-link--quiet:hover,
+.submit-form button[data-copy-draft]:hover:not(:disabled) {
+  border-color: var(--lime);
+  background: transparent;
+  color: var(--lime);
+}
+
+.home-search__quick a {
+  border: 1.5px solid var(--stroke);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: #ffffff;
+}
+
+.home-search__quick a:hover {
+  border-color: var(--lime);
+  background: var(--lime);
+  color: var(--lime-ink);
+}
+
+/* =====================================================================
+ * 5. 页脚
+ * ===================================================================== */
+.site-footer {
+  border-top: 1px solid var(--on-brand-rule);
+  background: var(--royal-ink);
+}
+
+.site-footer__brand {
+  font-family: var(--font-heading);
+  font-weight: 900;
+}
+
+.site-footer a:hover {
+  color: var(--lime);
+}
+
+/* =====================================================================
+ * 6. 内容页：标题、引文、徽章
+ * ===================================================================== */
+.entry-header h1,
+.page-header h1,
+.page-title {
+  font: var(--type-title);
+}
+
+.entry-header .eyebrow a {
+  color: var(--lime);
+}
+
+.source-list > li,
+.source-list blockquote {
+  border-left-color: var(--lime);
+}
+
+mark {
+  border-radius: 4px;
+}
+
+.pitfall-list li::marker {
+  color: var(--lime);
+}
+
+/* =====================================================================
+ * 7. 工具页细节
+ * ===================================================================== */
+.fx-channel :is(input, select),
+.check-quote :is(input, select) {
+  padding-inline: 14px;
+}
+
+.fx-channel input.fx-channel__name {
+  border: 1.5px solid var(--stroke);
+  background-color: var(--lime);
+  color: var(--lime-ink);
+  font-weight: 800;
+}
+
+.fx-channel,
+.check-quote {
+  border-radius: var(--radius-lg);
+}
+
+/* 暖黄提示块：块内文字统一深色 */
+.check-question :is(h2, h3, p, li, strong, .icon),
+.updates-notice :is(h2, h3, p, li, strong, a),
+.fx-best.is-attention :is(p, strong, span) {
+  color: inherit;
+}
+
+.check-question .button-link--quiet {
+  border-color: var(--status-due);
+  color: var(--status-due);
+}
+
+.check-question .button-link--quiet:hover {
+  background: var(--status-due);
+  color: var(--status-due-bg);
+}
+
+/* 原先“深海蓝实色”的选中态与结论块：选中态换荧光绿，结论块换深一档宝蓝 + 绿边 */
+.updates-filter button {
+  border: 1.5px solid var(--stroke);
+  border-radius: var(--radius-pill);
+  background: transparent;
+}
+
+.updates-filter button:hover {
+  border-color: var(--lime);
+  color: var(--lime);
+}
+
+.updates-filter button[aria-pressed="true"],
+.check-segments button.is-active {
+  border-color: var(--lime);
+  background: var(--lime);
+  color: var(--lime-ink);
+}
+
+.updates-notice {
+  border: 0;
+  border-radius: var(--radius-md);
+}
+
+.assistant-headline-card {
+  border: 1.5px solid var(--lime);
+  border-radius: var(--radius-lg);
+  background: var(--royal-deep);
+  box-shadow: var(--shadow-md);
+}
+
+.assistant-headline-card .eyebrow {
+  color: var(--lime);
+}
+
+/* 给“装船”下的手绘线留出空间 */
+.home-hero__copy .home-hero__intro {
+  margin-top: var(--space-4);
+}

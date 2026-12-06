@@ -316,7 +316,7 @@ time {
 .site-header__nav a.router-link-exact-active:hover,
 .site-header__nav a.is-section-active:hover {
   background: var(--solid-bg);
-  color: var(--on-brand);
+  color: var(--accent-on-solid);
   font-weight: 500;
 }
 
