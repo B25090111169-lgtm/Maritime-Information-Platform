@@ -52,6 +52,10 @@ def install_error_handlers(app: FastAPI) -> None:
     async def _validation(_request: Request, exc: RequestValidationError) -> JSONResponse:
         fields: dict[str, str] = {}
         for item in exc.errors():
+            if item.get("type") == "json_invalid":
+                # loc 形如 ("body", 字符偏移)，偏移量对前端没有意义，统一归到 request
+                fields.setdefault("request", "请求体不是合法的 JSON")
+                continue
             name = _field_name(list(item.get("loc", [])))
             fields.setdefault(name, item.get("msg", "校验失败"))
         return error_response(422, "VALIDATION_ERROR", "请求参数不合法", fields)

@@ -306,3 +306,141 @@ export interface PolicyFeed {
   items: PolicyItem[];
   pages: PolicyPage[];
 }
+
+// 决策助手契约（与 backend/app/schemas/decision_assistant.py 严格对齐）
+export type DecisionMode = "single" | "compare" | "checklist";
+export type DecisionStatus =
+  | "answered"
+  | "needs_clarification"
+  | "retrieval_only"
+  | "insufficient_evidence";
+export type DegradedReason =
+  | "missing_api_key"
+  | "llm_timeout"
+  | "llm_upstream_error"
+  | "invalid_model_output"
+  | "citation_validation_failed";
+export type ConditionSource = "user" | "rule";
+export type PublicReviewState = "current" | "due" | "expired";
+export type ChecklistRequirementType =
+  | "official_required"
+  | "conditional"
+  | "recommended_verify";
+export type ComparisonCellStatus =
+  | "supported"
+  | "insufficient_data"
+  | "unverified_source"
+  | "due_review";
+export type ComparisonDimension =
+  | "适用范围"
+  | "装运前事项"
+  | "单证"
+  | "费用/周期"
+  | "待核实项";
+
+export interface DecisionConditionsInput {
+  destination_country?: string | null;
+  compare_countries?: string[];
+  transit_port?: string | null;
+  origin_country?: string | null;
+  product?: string | null;
+  shipment_stage?: string | null;
+  hs_code?: string | null;
+  certificate_status?: string | null;
+}
+
+export interface DecisionAssistantRequest {
+  mode: DecisionMode;
+  question: string;
+  conditions?: DecisionConditionsInput;
+}
+
+export interface KnownConditionItem {
+  key: string;
+  label: string;
+  value: string;
+  source: ConditionSource;
+}
+
+export interface ApplicabilityScope {
+  summary: string;
+  countries: Country[];
+  transit_notes: string[];
+  review_warnings: string[];
+  source_limitations: string[];
+  boundaries: string[];
+}
+
+export interface DecisionCitation {
+  entry_slug: string;
+  entry_title: string;
+  country_code: string;
+  source_id: number;
+  publisher: string;
+  title: string;
+  quote: string;
+  url: string;
+  published_at: string | null;
+  last_verified: string;
+  effective_from: string | null;
+  review_state: PublicReviewState;
+  unverified_source_note: string | null;
+}
+
+export interface DecisionFact {
+  statement: string;
+  country_code: string;
+  review_warning: string | null;
+  citations: DecisionCitation[];
+}
+
+export interface OpenQuestion {
+  key: string;
+  question: string;
+  why_it_matters: string;
+}
+
+export interface ChecklistItem {
+  order: number;
+  action: string;
+  owner: string;
+  evidence_needed: string;
+  blocks_next_step: string;
+  requirement_type: ChecklistRequirementType;
+  country_code: string;
+  citations: DecisionCitation[];
+}
+
+export interface ComparisonCell {
+  country_code: string;
+  country_name: string;
+  summary: string;
+  status: ComparisonCellStatus;
+  citations: DecisionCitation[];
+}
+
+export interface ComparisonRow {
+  dimension: ComparisonDimension;
+  cells: ComparisonCell[];
+}
+
+export interface DecisionMeta {
+  request_id: string;
+  candidate_count: number;
+  llm_used: boolean;
+  disclaimer: string;
+}
+
+export interface DecisionAssistantData {
+  mode: DecisionMode;
+  status: DecisionStatus;
+  degraded_reason: DegradedReason | null;
+  headline_recommendation: string;
+  known_conditions: KnownConditionItem[];
+  applicability_scope: ApplicabilityScope;
+  facts: DecisionFact[];
+  open_questions: OpenQuestion[];
+  checklist: ChecklistItem[];
+  comparison_rows: ComparisonRow[];
+  meta: DecisionMeta;
+}

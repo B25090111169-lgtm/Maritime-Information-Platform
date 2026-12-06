@@ -75,3 +75,18 @@ export function isSafeHttpsUrl(value: string): boolean {
     return false;
   }
 }
+
+/** 决策助手引文外链：允许 https/http，拒绝 javascript:、data: 及带凭据的地址。 */
+export function isSafeExternalUrl(value: string): boolean {
+  try {
+    const url = new URL(value);
+    return (
+      (url.protocol === "https:" || url.protocol === "http:") &&
+      Boolean(url.hostname) &&
+      !url.username &&
+      !url.password
+    );
+  } catch {
+    return false;
+  }
+}

@@ -223,6 +223,12 @@ onMounted(async () => {
         <RouterLink to="/">
           首页
         </RouterLink>
+        <RouterLink
+          to="/assistant/"
+          data-nav-assistant
+        >
+          决策助手
+        </RouterLink>
         <span
           class="nav-item"
           data-menu="country"
