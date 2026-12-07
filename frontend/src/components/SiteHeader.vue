@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// 页头：品牌、主导航、提交线索；下方是国别与路径快捷入口。
+// 页头：INTERCONTINENTAL PASS 字标、主导航、「开始核查」主按钮；首页透明覆盖在海报首屏上，内页为深海军蓝通栏。
 // 主导航里“国别内容”“出运核查”“办理路径”带下拉菜单：桌面端鼠标悬停展开，触屏和键盘点旁边的箭头展开。
 // 菜单面板放在导航条外面、页头底边下方通栏显示，手机上导航条横滑时也不会被裁掉。
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
@@ -93,6 +93,7 @@ const menus = computed<Record<MenuKey, Menu>>(() => ({
         to: { path: "/check/", query: { ...EXAMPLE_QUERY } },
       },
       { label: "换汇比较", hint: "人民币 → 港币，同一口径比较到账", to: "/tools/fx/" },
+      { label: "出海内容本地化", hint: "中文介绍改写成英 / 法 / 葡语产品页与社媒帖", to: "/tools/localize/" },
     ],
   },
   path: {
@@ -181,7 +182,7 @@ onMounted(async () => {
   <header
     ref="header"
     class="site-header"
-    :class="{ 'has-open-menu': openMenu }"
+    :class="{ 'has-open-menu': openMenu, 'site-header--overlay': isHome }"
     @mouseleave="scheduleClose"
     @mouseenter="cancelClose"
   >
@@ -189,26 +190,10 @@ onMounted(async () => {
       <RouterLink
         class="site-header__brand"
         to="/"
+        aria-label="INTERCONTINENTAL PASS 洲际通 首页"
       >
-        <span
-          class="site-header__brand-mark"
-          aria-hidden="true"
-        >
-          <!-- 品牌标记：错缝砌块，线性 1.6px，与图标体系一致 -->
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.6"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M3 19h18M3 14h18M3 9h18M3 9v10M21 9v10M9 14v5M15 14v5M12 9v5M7 9V5h10v4" />
-          </svg>
-        </span>
-        <span class="site-header__brand-name">出海出运核查工具</span>
+        <span class="site-header__brand-en">INTERCONTINENTAL PASS</span>
+        <span class="site-header__brand-zh">洲际通</span>
       </RouterLink>
       <div class="site-header__actions">
         <RouterLink
@@ -221,9 +206,10 @@ onMounted(async () => {
         </RouterLink>
         <RouterLink
           class="header-cta"
-          to="/submit/"
+          to="/check/"
+          data-header-cta
         >
-          提交线索
+          开始核查
         </RouterLink>
       </div>
       <nav

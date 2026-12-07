@@ -41,6 +41,12 @@ const { data, status, error, reload } = useAsyncData((signal) => api.stats(signa
           </RouterLink>
           ：把你拿到的几家报价放在同一口径下比较到账金额。
         </li>
+        <li>
+          <RouterLink to="/tools/localize/">
+            出海内容本地化
+          </RouterLink>
+          ：把中文产品介绍改写成目标国语言的产品页、社媒帖和 WhatsApp 短讯，并标出不合当地习惯的说法。
+        </li>
       </ul>
       <p>
         核查结论由固定规则加原文引用生成；来源没有写明的事项保持“未知”，不替你补全。

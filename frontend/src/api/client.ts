@@ -314,6 +314,48 @@ async function postAssistant(
   return data;
 }
 
+// 出海内容本地化的 AI 改写，同样走决策助手的后端；后端未配大模型密钥时返回 503。
+export interface LocalizeAiRequest {
+  country: string;
+  lang: "en" | "fr" | "pt";
+  format: "page" | "social" | "whatsapp";
+  source: string;
+  draft: string;
+}
+export interface LocalizeAiResult {
+  mode: "ai";
+  title: string;
+  body: string;
+  flags: { phrase: string; why: string; suggest: string }[];
+}
+
+export async function postLocalize(input: LocalizeAiRequest, signal?: AbortSignal): Promise<LocalizeAiResult> {
+  if (!ASSISTANT_AVAILABLE) {
+    throw new ApiError(503, { code: "LOCALIZE_AI_DISABLED", message: "AI 改写尚未接入后端", fields: {} });
+  }
+  const response = await fetch(`${ASSISTANT_API_BASE}/api/v1/localize`, {
+    method: "POST",
+    headers: { accept: "application/json", "content-type": "application/json" },
+    body: JSON.stringify(input),
+    signal,
+  });
+  let payload: unknown = null;
+  try {
+    payload = await response.json();
+  } catch {
+    payload = null;
+  }
+  if (!response.ok) {
+    const body = (payload as { error?: ApiErrorBody } | null)?.error;
+    throw new ApiError(response.status, body ?? { code: "UNEXPECTED_ERROR", message: "AI 改写请求失败", fields: {} });
+  }
+  const data = (payload as { data?: LocalizeAiResult } | null)?.data;
+  if (!data) {
+    throw new ApiError(response.status, { code: "UNEXPECTED_PAYLOAD", message: "AI 改写返回格式不正确", fields: {} });
+  }
+  return data;
+}
+
 const index = (signal?: AbortSignal) => loadJson<EntryIndex>("index.json", signal);
 
 function safeSegment(value: string): string {

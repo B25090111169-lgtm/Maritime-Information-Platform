@@ -12,5 +12,8 @@ import "./styles/effects.css";
 import "./styles/tools.css";
 import "./styles/member.css";
 import "./styles/assistant.css";
+import "./styles/poster.css";
+import "./styles/motion.css";
+import "./styles/risk.css";
 
 createApp(App).use(router).mount("#app");

@@ -32,6 +32,7 @@ export const ROUTE_NAMES = {
   login: "login",
   account: "account",
   admin: "admin",
+  localize: "localize",
   notFound: "not-found",
 } as const;
 
@@ -104,6 +105,11 @@ const routes: RouteRecordRaw[] = [
   { path: "/login/", name: ROUTE_NAMES.login, component: () => import("@/views/LoginView.vue") },
   { path: "/account/", name: ROUTE_NAMES.account, component: () => import("@/views/AccountView.vue") },
   { path: "/admin/", name: ROUTE_NAMES.admin, component: () => import("@/views/AdminView.vue") },
+  {
+    path: "/tools/localize/",
+    name: ROUTE_NAMES.localize,
+    component: () => import("@/views/LocalizeView.vue"),
+  },
   {
     path: "/:pathMatch(.*)*",
     name: ROUTE_NAMES.notFound,
