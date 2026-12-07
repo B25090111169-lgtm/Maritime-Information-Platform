@@ -1241,3 +1241,202 @@ body:has(.check-copybar) .back-to-top {
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }
+
+/* ---------------------------------------------------------------- 出海内容本地化 /tools/localize/ */
+.localize-layout {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+@media (min-width: 64rem) {
+  .localize-layout {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: start;
+  }
+  .localize-result {
+    position: sticky;
+    top: calc(var(--header-height, 72px) + var(--space-2));
+  }
+}
+.localize-form,
+.localize-result {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+.localize-form textarea,
+.localize-output {
+  width: 100%;
+  resize: vertical;
+  font: inherit;
+}
+.localize-form .link-button {
+  justify-self: start;
+  margin-top: var(--space-1);
+}
+.localize-form__row {
+  display: grid;
+  gap: var(--space-2);
+}
+@media (min-width: 40rem) {
+  .localize-form__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+  }
+}
+.localize-seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.localize-seg legend,
+.localize-points legend {
+  margin-bottom: var(--space-1);
+  font-size: 14px;
+  font-weight: 600;
+}
+.localize-seg label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-size: 14px;
+}
+.localize-seg input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.localize-seg label:focus-within {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.localize-seg label.is-active {
+  border-color: var(--electric);
+  background: var(--accent-soft);
+  color: var(--electric-active);
+  font-weight: 600;
+}
+.localize-seg--wide {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.localize-seg--wide label {
+  padding: var(--space-1) var(--space-2);
+}
+.localize-seg--wide span {
+  display: grid;
+  gap: 2px;
+}
+.localize-seg--wide small {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+}
+.localize-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.localize-chip {
+  min-height: 40px;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--foreground-secondary);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.localize-chip[aria-pressed="true"] {
+  border-color: var(--electric);
+  background: var(--electric);
+  color: #fff;
+}
+.localize-result__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+}
+.localize-result__head h2 {
+  margin: 0;
+  font-size: 20px;
+}
+.localize-badge {
+  padding: 2px var(--space-1);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-md);
+  color: var(--muted);
+  font-size: 12px;
+}
+.localize-badge.is-ai {
+  border-color: var(--electric);
+  color: var(--electric-active);
+}
+.localize-result__title {
+  margin: 0;
+  font-weight: 700;
+}
+.localize-output {
+  min-height: 280px;
+  padding: var(--space-2);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface-input);
+  line-height: 24px;
+}
+.localize-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+.localize-flags,
+.localize-tips {
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--rule);
+}
+.localize-flags h3,
+.localize-tips h3 {
+  margin: 0 0 var(--space-1);
+  font-size: 16px;
+}
+.localize-flags ul,
+.localize-tips ul {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding-left: 1.2em;
+  font-size: 14px;
+  line-height: 22px;
+}
+.localize-flags li {
+  display: grid;
+  gap: 2px;
+}
+.localize-flags__fix {
+  color: var(--muted);
+}
+.localize-flags--tone strong {
+  color: var(--warning);
+}
+@media (max-width: 40rem) {
+  .localize-seg--wide {
+    grid-template-columns: 1fr;
+  }
+}

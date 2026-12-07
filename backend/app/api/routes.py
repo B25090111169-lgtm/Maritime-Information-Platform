@@ -15,10 +15,12 @@ from ..core.clock import Clock
 from ..core.config import Settings
 from ..repositories import content as repo
 from ..schemas.decision_assistant import DecisionAssistantRequest
+from ..schemas.localize import LocalizeRequest
 from ..services import content as content_service
 from ..services import search as search_service
 from ..services.decision_assistant import run_decision_assistant
-from ..services.decision_llm import DecisionLLMClient
+from ..services.decision_llm import DecisionLLMClient, DecisionLLMError
+from ..services.localize import LocalizeOutputError, run_localize
 from ..services.normalize import QueryError
 from ..services.submissions import RateLimiter, SubmissionInvalid, create_submission
 from .deps import get_clock, get_decision_llm_client, get_session, get_settings_dep
@@ -265,4 +267,27 @@ def decision_assistant(
         result.status,
         result.degraded_reason,
     )
+    return {"data": result}
+
+
+@router.post("/localize")
+def localize(
+    request: Request,
+    payload: LocalizeRequest,
+    llm_client: Annotated[DecisionLLMClient | None, Depends(get_decision_llm_client)],
+) -> dict:
+    """AI rewrite for the content-localization tool. Texts are not logged or stored."""
+    if llm_client is None:
+        raise ApiError(503, "LOCALIZE_AI_DISABLED", "AI 改写尚未启用：后端未配置大模型密钥")
+    limiter: RateLimiter = request.app.state.decision_rate_limiter
+    client_key = request.client.host if request.client else "unknown"
+    if not limiter.allow(client_key):
+        raise ApiError(429, "RATE_LIMITED", "请求过于频繁，请稍后再试")
+    if not payload.source and not payload.draft:
+        raise ApiError(422, "VALIDATION_ERROR", "请求参数不合法", {"source": "请填写产品介绍"})
+    try:
+        result = run_localize(payload, llm_client)
+    except (DecisionLLMError, LocalizeOutputError) as exc:
+        decision_logger.warning("localize failed: %s", type(exc).__name__)
+        raise ApiError(502, "LOCALIZE_AI_FAILED", "AI 改写暂时失败，请稍后再试") from None
     return {"data": result}

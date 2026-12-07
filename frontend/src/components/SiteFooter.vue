@@ -34,6 +34,9 @@
         <RouterLink to="/tools/fx/">
           换汇比较（人民币→港币）
         </RouterLink>
+        <RouterLink to="/tools/localize/">
+          出海内容本地化
+        </RouterLink>
       </nav>
     </div>
   </footer>
