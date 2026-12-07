@@ -89,6 +89,7 @@ const menus = computed<Record<MenuKey, Menu>>(() => ({
         to: { path: "/check/", query: { ...EXAMPLE_QUERY } },
       },
       { label: "换汇比较", hint: "人民币 → 港币，同一口径比较到账", to: "/tools/fx/" },
+      { label: "出海内容本地化", hint: "中文介绍改写成英 / 法 / 葡语产品页与社媒帖", to: "/tools/localize/" },
     ],
   },
   path: {

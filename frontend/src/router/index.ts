@@ -29,6 +29,7 @@ export const ROUTE_NAMES = {
   submit: "submit",
   check: "check",
   fx: "fx",
+  localize: "localize",
   notFound: "not-found",
 } as const;
 
@@ -98,6 +99,11 @@ const routes: RouteRecordRaw[] = [
   { path: "/submit/", name: ROUTE_NAMES.submit, component: () => import("@/views/SubmitView.vue") },
   { path: "/check/", name: ROUTE_NAMES.check, component: () => import("@/views/CheckView.vue") },
   { path: "/tools/fx/", name: ROUTE_NAMES.fx, component: () => import("@/views/FxView.vue") },
+  {
+    path: "/tools/localize/",
+    name: ROUTE_NAMES.localize,
+    component: () => import("@/views/LocalizeView.vue"),
+  },
   {
     path: "/:pathMatch(.*)*",
     name: ROUTE_NAMES.notFound,
