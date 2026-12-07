@@ -1,0 +1,46 @@
+/* 高风险内容标红（2026-12-07）：
+ * 只标最高一级：管控卡与国别页的“注意”行、出运核查里的“暂缓确认”待办与“暂缓”结论、
+ * 文字里的“高风险”字样（RiskText.vue）。“待核实”等其余级别保持原来的橙色 / 蓝色。
+ * 红色 #b42318 在白底对比度约 6.5:1，在浅红底 #fef3f2 上约 6:1，满足 WCAG AA。 */
+:root {
+  --risk-high: #b42318;
+  --risk-high-bg: #fef3f2;
+}
+
+.risk-high {
+  color: var(--risk-high);
+  font-weight: 700;
+}
+
+/* 核心管控卡（首页）与国别页摘要：“注意”行整行标红 */
+.control-card.is-attention {
+  border-top-color: var(--risk-high);
+}
+
+.control-card__rows .is-attention dt,
+.control-card__rows .is-attention .control-card__inner-link {
+  color: var(--risk-high);
+  font-weight: 600;
+}
+
+/* 出运核查：暂缓确认的待办与“暂缓”结论 */
+.check-task[data-check-task="hold"] {
+  border-left-color: var(--risk-high);
+}
+
+.check-task__level--hold {
+  background: var(--risk-high-bg);
+  color: var(--risk-high);
+}
+
+.check-task[data-check-task="hold"] .check-task__head strong {
+  color: var(--risk-high);
+}
+
+.check-verdict[data-check-verdict="hold"] {
+  border-top-color: var(--risk-high);
+}
+
+.check-verdict[data-check-verdict="hold"] > h2 {
+  color: var(--risk-high);
+}

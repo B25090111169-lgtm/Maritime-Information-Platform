@@ -5,6 +5,7 @@
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import type { CountryControl, PortCard } from "@/api/types";
 import AppIcon from "@/components/AppIcon.vue";
+import RiskText from "@/components/RiskText.vue";
 
 const props = defineProps<{
   controls: CountryControl[];
@@ -75,13 +76,14 @@ const portNames = computed(
         <span class="control-card__mode">{{ country.mode }}</span>
       </div>
       <p class="control-card__regulator">
-        {{ country.regulator }}
+        <RiskText :text="country.regulator" />
       </p>
       <dl class="control-card__rows">
         <div
           v-for="row in country.controls"
           :key="row.label"
           :class="{ 'is-attention': row.label === '注意' }"
+          :data-risk-high="row.label === '注意' ? '' : undefined"
         >
           <dt>{{ row.label }}</dt>
           <dd>

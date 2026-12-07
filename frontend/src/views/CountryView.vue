@@ -6,6 +6,7 @@ import { useRoute } from "vue-router";
 import { api } from "@/api/client";
 import AsyncState from "@/components/AsyncState.vue";
 import AppIcon from "@/components/AppIcon.vue";
+import RiskText from "@/components/RiskText.vue";
 import RegisterTable from "@/components/RegisterTable.vue";
 import { useAsyncData } from "@/composables/useAsyncData";
 
@@ -58,13 +59,14 @@ const countryPorts = computed(() =>
           data-country-summary
         >
           <p class="country-summary__regulator">
-            {{ control.regulator }} · {{ control.mode }}
+            <RiskText :text="control.regulator" /> · {{ control.mode }}
           </p>
           <dl class="control-card__rows">
             <div
               v-for="row in control.controls"
               :key="row.label"
               :class="{ 'is-attention': row.label === '注意' }"
+              :data-risk-high="row.label === '注意' ? '' : undefined"
             >
               <dt>{{ row.label }}</dt>
               <dd>
