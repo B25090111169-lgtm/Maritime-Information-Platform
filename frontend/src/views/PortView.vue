@@ -4,6 +4,7 @@ import { computed } from "vue";
 import { useRoute } from "vue-router";
 import { api } from "@/api/client";
 import AppIcon from "@/components/AppIcon.vue";
+import RiskText from "@/components/RiskText.vue";
 import AsyncState from "@/components/AsyncState.vue";
 import RegisterTable from "@/components/RegisterTable.vue";
 import SourceList from "@/components/SourceList.vue";
@@ -73,7 +74,7 @@ const servedCountries = computed(() =>
               <RouterLink :to="`/country/${country.code}/`">
                 {{ country.name }}
               </RouterLink>
-              <span>{{ country.regulator }} · {{ country.mode }}</span>
+              <span><RiskText :text="country.regulator" /> · {{ country.mode }}</span>
             </li>
           </ul>
           <RouterLink
@@ -105,7 +106,7 @@ const servedCountries = computed(() =>
               :key="authority.name"
             >
               <dt>{{ authority.name }}</dt>
-              <dd>{{ authority.duty }}</dd>
+              <dd><RiskText :text="authority.duty" /></dd>
             </div>
           </dl>
         </section>
