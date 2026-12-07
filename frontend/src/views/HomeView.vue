@@ -19,6 +19,8 @@ import { EXAMPLE_QUERY } from "@/check/engine";
 import FlagIcon from "@/components/FlagIcon.vue";
 import { countryChinese, countryEnglish } from "@/data/countries";
 import { fetchSummary, formatRunTime, homeItems, newItems } from "@/composables/policy";
+import { useParallax } from "@/composables/useParallax";
+import { useBackgroundVideo } from "@/composables/useBackgroundVideo";
 
 const { data, status, error, reload } = useAsyncData((signal) => api.home(signal));
 
@@ -114,6 +116,18 @@ onBeforeUnmount(() => {
   resizeObserver = null;
 });
 
+// ---------- 视差滚动与工具区背景视频（地球夜景，静音循环） ----------
+const pageRef = ref<HTMLElement | null>(null);
+useParallax(pageRef);
+
+const MEDIA_BASE = `${import.meta.env.BASE_URL}media/`;
+const heroVideoPoster = `${MEDIA_BASE}home-earth-poster.jpg`;
+const heroVideoRef = ref<HTMLVideoElement | null>(null);
+useBackgroundVideo(heroVideoRef, {
+  small: `${MEDIA_BASE}home-earth-768.mp4`,
+  large: `${MEDIA_BASE}home-earth-1280.mp4`,
+});
+
 const recentChanges = computed(() => data.value?.recent_changes.slice(0, RECENT_LIMIT) ?? []);
 const moreChanges = computed(() =>
   Math.max(0, (data.value?.recent_changes.length ?? 0) - RECENT_LIMIT),
@@ -121,7 +135,10 @@ const moreChanges = computed(() =>
 </script>
 
 <template>
-  <main class="home-page">
+  <main
+    ref="pageRef"
+    class="home-page"
+  >
     <section
       ref="coverRef"
       class="cover-stage"
@@ -136,6 +153,8 @@ const moreChanges = computed(() =>
       <div
         class="cover-stage__center"
         aria-hidden="true"
+        data-parallax="0.42"
+        data-parallax-fade
       >
         <p class="cover-stage__title">
           <span>INTERCONTINENTAL</span>
@@ -179,9 +198,32 @@ const moreChanges = computed(() =>
     </section>
 
     <section
-      class="home-hero"
+      class="home-hero home-hero--video"
       aria-labelledby="home-title"
     >
+      <div
+        class="home-hero__media"
+        aria-hidden="true"
+        data-parallax="0.16"
+      >
+        <video
+          ref="heroVideoRef"
+          class="home-hero__video"
+          :poster="heroVideoPoster"
+          muted
+          loop
+          playsinline
+          disablepictureinpicture
+          disableremoteplayback
+          preload="none"
+          tabindex="-1"
+          data-home-video
+        />
+      </div>
+      <div
+        class="home-hero__scrim"
+        aria-hidden="true"
+      />
       <div class="home-hero__inner home-hero__layout">
         <div class="home-hero__copy">
           <p class="home-hero__eyebrow">

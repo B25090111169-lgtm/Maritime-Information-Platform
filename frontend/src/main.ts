@@ -12,5 +12,6 @@ import "./styles/effects.css";
 import "./styles/tools.css";
 import "./styles/assistant.css";
 import "./styles/poster.css";
+import "./styles/motion.css";
 
 createApp(App).use(router).mount("#app");
