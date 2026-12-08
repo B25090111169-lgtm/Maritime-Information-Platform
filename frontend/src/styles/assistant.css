@@ -872,6 +872,95 @@
   line-height: 24px;
 }
 
+/* 对话模式：提问方式切换、检索轨迹与逐轮记录 */
+.assistant-uimode {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.assistant-uimode .field-hint {
+  flex: 1 1 18rem;
+  margin: 0;
+}
+
+.assistant-pill-btn.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.assistant-tab:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.agent-conversation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.agent-turn {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.agent-turn__user {
+  margin: 0;
+  padding: var(--space-2);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--accent);
+  background: var(--surface-subtle);
+  white-space: pre-wrap;
+}
+
+.agent-turn__status {
+  margin: 0;
+}
+
+.agent-steps {
+  padding: var(--space-2);
+  border: 1px solid var(--rule);
+  background: var(--surface);
+}
+
+.agent-steps__heading {
+  margin: 0 0 var(--space-2);
+  font-size: 0.9375rem;
+}
+
+.agent-steps__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.agent-steps__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.agent-steps__index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .assistant-tab,
   .assistant-card,

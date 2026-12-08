@@ -50,7 +50,7 @@ npm run build && npm run preview
 1. 登录 <https://dashboard.render.com>，用 GitHub 授权访问本仓库。
 2. **New → Blueprint**，选本仓库，Render 会读取根目录 `render.yaml` 创建 `africa-decision-assistant` 服务（免费实例）。
 3. 可选：在服务的 **Environment** 里填 `DECISION_LLM_BASE_URL`、`DECISION_LLM_API_KEY`、`DECISION_LLM_MODEL`（OpenAI 兼容接口）。不填时自动降级为“纯检索模式”，照常返回原文依据。密钥只填在 Render，不要提交到仓库。
-4. 部署完成后复制服务地址（形如 `https://africa-decision-assistant.onrender.com`），打开 `<地址>/api/v1/health` 应返回 `{"data":{"status":"ok"}}`。
+4. 部署完成后复制服务地址（形如 `https://africa-decision-assistant.onrender.com`），打开 `<地址>/api/v1/health` 应返回 `{"data":{"status":"ok","agent":{...}}}`（`agent` 只报告能力开关，不探活模型）。
 5. 回到 GitHub 仓库 **Settings → Secrets and variables → Actions → Variables**，新建变量 `ASSISTANT_API_BASE`，值为上一步的地址（末尾不要带 `/`）。
 6. **Actions → Deploy to GitHub Pages → Run workflow** 重建一次站点。
 
@@ -60,6 +60,63 @@ npm run build && npm run preview
 - 免费实例闲置约 15 分钟会休眠，首个请求需 30–60 秒唤醒，页面会提示“后端可能正在唤醒”。
 - Render 免费实例磁盘不持久：每次启动都会重新建库并从 `content_seed/` 导入已核验条目；助手只读不写，不受影响。
 - 未设置 `ASSISTANT_API_BASE` 时，`/assistant/` 页面会显示“暂未接入后端”，提交后给出明确提示，不会发出请求。
+
+### 0.2 决策助手对话模式（多轮，默认关闭）
+
+`/assistant/` 除表单模式外还有一个多轮对话模式（`POST /api/v1/decision-agent`）。它只替换“检索哪些条目”这一步：候选条目由模型分多轮用两个工具（`search_entries`、`get_entry`）决定，结论仍由与表单模式同一份 Stage 4 + Stage 5 代码生成，因此禁语、金额落地、引用归属与降级路径完全一致，返回的 `data` 也与表单模式同构。
+
+| 变量 | 位置 | 说明 |
+| --- | --- | --- |
+| `DECISION_AGENT_ENABLED` | Render | 后端总开关，默认 `false`；关闭时该接口返回 503 |
+| `AGENT_STATE_SECRET` | Render | 多轮状态令牌的 HMAC 密钥，`render.yaml` 首次创建时自动生成；缺失时接口返回 503。改动会让在途会话令牌失效 |
+| `AGENT_MAX_STEPS` / `AGENT_MAX_LLM_CALLS` | Render | 单轮规划上限（默认 5 / 3，硬上限 8 / 5）；超预算直接用现有台账作答 |
+| `AGENT_LLM_TIMEOUT_SECONDS` | Render | 对话模式专用超时（默认 8 秒），与表单模式的 15 秒互不影响 |
+| `AGENT_RATE_LIMIT` | Render | 对话模式独立限频（默认 6 次 / 分钟），超出返回 429 |
+| `AGENT_ENABLED` | GitHub Actions Variables | 前端开关，设为 `true` 才在 `/assistant/` 显示“对话模式”按钮 |
+
+说明：
+
+- **会话状态不落库**：每轮返回一个压缩并签名的 `state` 令牌，下一轮原样回传。令牌里存 `(entry_slug, source_url)` 而非自增 `source_id`——Render 每次启动都会重建 SQLite 并重新分配 id，存 id 会在重启后静默指向另一条引文。令牌被篡改、过期（7 天）或版本不符时按新会话处理，不会报错。
+- **灰度顺序**：先只把 Render 的 `DECISION_AGENT_ENABLED` 置为 `true`，用 curl 打真实问题看 `status` / `steps` / 延迟；确认无误后再设置仓库变量 `AGENT_ENABLED=true` 并重跑 Deploy 工作流。
+- **回滚**：清空 `AGENT_ENABLED` 重建前端即可回到纯表单模式，后端代码不用动。
+- **本版不做**：双国比较（需要成对候选，schema 直接拒绝 `mode=compare`，返回 422）。
+
+### 0.3 知乎需求发现与登录（默认关闭）
+
+`/zhihu/` 页用知乎开放平台的热榜与站内搜索发现出海从业者真实在问的问题，用来决定下一条知识库条目写什么；可选的知乎 OAuth 登录只用于显示身份。
+
+**两套凭证互不替代**，这是最容易出错的地方：
+
+| 凭证 | 来源 | 用途 |
+| --- | --- | --- |
+| **Access Secret** | 知乎开放平台个人中心 | 热榜、站内搜索、回答摘要。请求头 `Authorization: Bearer <secret>` + `X-Request-Timestamp`（秒级，每次请求现算） |
+| **App ID / App Key** | 开放平台应用 | 只用于 OAuth 换 token，**不能调业务接口** |
+
+登录后并不能用用户身份调热榜——热榜只认 Access Secret，与是否登录无关。
+
+| 变量 | 位置 | 说明 |
+| --- | --- | --- |
+| `ZHIHU_ENABLED` | Render | 总开关，默认 `false`；关闭时 `/api/v1/zhihu/*` 返回 503 |
+| `ZHIHU_ACCESS_SECRET` | Render | 缺失时接口返回 503 并给出明确文案，**不返回空列表**——空列表会被读成“知乎上没人讨论” |
+| `ZHIHU_RATE_LIMIT` | Render | 知乎代理独立限频（默认 30 次 / 分钟），与决策接口互不影响 |
+| `ZHIHU_OAUTH_ENABLED` | Render | 登录独立开关；只做需求发现时保持 `false` |
+| `ZHIHU_OAUTH_APP_ID` / `ZHIHU_OAUTH_APP_KEY` | Render | OAuth 应用凭证 |
+| `ZHIHU_OAUTH_REDIRECT_URI` | Render | 必须指向**后端**地址；平台登记值要逐字一致（协议、域名、端口、路径、尾斜杠） |
+| `ZHIHU_SESSION_SECRET` | Render | 本站会话 cookie 的签名密钥，`render.yaml` 首次创建时自动生成 |
+| `ZHIHU_BASE_URL` / `ZHIHU_OAUTH_*_URL` | Render（可选） | 端点可覆盖：平台改路径时属于改配置，不必改代码 |
+
+说明：
+
+- **浏览器永不直连知乎**。静态站没有任何能安全存放密钥的位置，所以热榜、搜索、回答摘要全部走后端只读代理 `/api/v1/zhihu/*`；也不对知乎域名开 CORS。
+- **热榜有缓存**。它是全站共享数据，后端做了 5 分钟进程内缓存；没有缓存的话每次页面访问都会消耗一次每日额度。搜索按关键词缓存 2 分钟。
+- **`question_url` 有域名白名单**。只接受 `https` 的 `zhihu.com/question/<数字>` 与 `zhuanlan.zhihu.com/p/<数字>`，否则这个代理会变成任意 URL 的 SSRF 跳板，非白名单返回 422。
+- **额度耗尽不重试**。业务码 `30001`/`30002` 映射成 429，`20001` 映射成 502；重试只会更快烧完每日额度。
+- **access token 用完即弃**。回调时用它读一次资料就丢弃，任何地方都不持久化；本站会话 cookie 只装昵称、头像和过期时间（HttpOnly + SameSite=Lax，HTTPS 下加 Secure），所以签名就够，不需要加密。
+- **CSRF 只能做到部分防护**。知乎回调不回传 `state`，无法做标准校验；这里用一次性 nonce cookie 挡住跨站静默触发，但挡不住攻击者自行构造完整授权链接。**不要对外宣称“已做 CSRF 防护”。**
+- **`uid` 是字符串**。知乎 uid 是 int64，超出 JS 安全整数范围，后端在边界处转成字符串再返回。
+- **授权有效期约 1 小时**，文档未提供 refresh token，过期需重新授权；前端显示剩余时间，不静默降级。
+
+**不能越的边界**：知乎是用户生成内容，**不是官方来源**。所以知乎内容不写入 `content_seed/`、不成为 `DecisionCitation`、不放松任何禁语拦截。决策 Agent 的 `zhihu_demand` 工具固定返回 `added=0`，即不写入证据台账，因此 finalize 阶段**无法**引用它；它的输出只用于判断某个问题是否为普遍痛点。一旦混入，“金额必须能在原文找到同一串”的护栏就会失效——知乎回答里的数字看起来同样“有出处”。
 
 ---
 
@@ -84,6 +141,9 @@ frontend/
   vitest.config.ts
 backend/
   app/{api,core,db,models,repositories,schemas,services}/
+  app/services/decision_pipeline.py  # 单次问答管线的公开门面（对话模式复用它）
+  app/services/agent/                # 对话模式：台账 / 状态令牌 / 工具 / 循环
+  app/services/zhihu*.py             # 知乎：HTTP 客户端 / 缓存与白名单 / OAuth 会话
   app/main.py          # FastAPI 应用工厂
   app/cli.py           # 维护 CLI：导入内容、查看/处理投稿
   alembic/             # 显式建表、外键与索引迁移
@@ -211,7 +271,7 @@ cd frontend && npm run test && npm run typecheck && npm run lint && npm run buil
 cd frontend && npm run test:e2e
 ```
 
-覆盖要点：空库迁移；重复导入计数不变；无效日期 / 重复 slug / 错误外键 / 草稿引用 / 步骤乱序 / 非 HTTPS 的受控失败且不部分改写；`--dry-run` 不写库；草稿不泄露、失效标记、到期当天为待复核；`q=PVoC`、连续中文短语、大小写、`%`/`_` 字面值、高亮安全、筛选 AND、分页总数；纠错预填、HTTPS 校验、非公开条目不可关联、过大请求 413、限频 429、重启后仍可由 CLI 查到；390×844 与 1440×1000 视口、键盘可达与错误定位。
+覆盖要点：对话模式的台账去重与投影、状态令牌往返/篡改/过期、工具参数校验、规划失败与工具异常不中断会话、步数与模型调用预算、追问去重、仅失效条目与无公开条目回到“证据不足”、禁语与无出处金额仍被拦截、503/429/422 三条路径；知乎鉴权头与时间戳每次重算、参数越界被截断、业务码到 HTTP 的映射、热榜缓存只打一次上游、未配置时报 503 而非空列表、`question_url` 白名单拒绝 SSRF、翻页只认 `NextOffset`、nonce 与会话 cookie 的篡改/过期、int64 uid 转字符串不丢精度、access token 不出现在 cookie 与响应里、知乎内容不进证据台账；空库迁移；重复导入计数不变；无效日期 / 重复 slug / 错误外键 / 草稿引用 / 步骤乱序 / 非 HTTPS 的受控失败且不部分改写；`--dry-run` 不写库；草稿不泄露、失效标记、到期当天为待复核；`q=PVoC`、连续中文短语、大小写、`%`/`_` 字面值、高亮安全、筛选 AND、分页总数；纠错预填、HTTPS 校验、非公开条目不可关联、过大请求 413、限频 429、重启后仍可由 CLI 查到；390×844 与 1440×1000 视口、键盘可达与错误定位。
 
 ---
 

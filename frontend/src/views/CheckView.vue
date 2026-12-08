@@ -21,6 +21,8 @@ import {
 } from "@/check/engine";
 import { compareQuotes, emptyQuote, type QuoteInput } from "@/check/quotes";
 import { useAsyncData } from "@/composables/useAsyncData";
+import { countryName as localCountryName } from "@/data/countries";
+import { t } from "@/i18n";
 
 const route = useRoute();
 const router = useRouter();
@@ -148,7 +150,7 @@ const copyState = ref<"idle" | "done" | "failed">("idle");
 async function copyChecklist() {
   if (!result.value) return;
   const origin = `${window.location.origin}${import.meta.env.BASE_URL}`.replace(/\/$/, "");
-  const text = `${checklistText(result.value, origin)}\n\n本次核查链接：${window.location.href}`;
+  const text = `${checklistText(result.value, origin)}\n\n${t("check.copyLink")}${window.location.href}`;
   try {
     await navigator.clipboard.writeText(text);
     copyState.value = "done";
@@ -168,7 +170,10 @@ async function copyChecklist() {
 }
 
 const portName = (slug: string) => data.value?.portCards.find((p) => p.slug === slug)?.name ?? slug;
-const countryName = (code: string) => data.value?.controls.find((c) => c.code === code)?.name ?? code;
+const countryName = (code: string) =>
+  localCountryName(code, data.value?.controls.find((c) => c.code === code)?.name);
+// 出口地默认值是中文“中国”，外文界面显示译名
+const fromLabel = (from: string) => (from === "中国" ? t("check.defaultFrom") : from);
 const taskCount = computed(() => {
   const r = result.value;
   if (!r) return 0;
@@ -180,10 +185,10 @@ const taskCount = computed(() => {
   <main class="page-shell check-page">
     <header class="page-heading">
       <p class="eyebrow">
-        规则核查
+        {{ t("check.eyebrow") }}
       </p>
-      <h1>出运核查</h1>
-      <p>录入一票货，按站内公开条目逐条整理：现在能做什么、暂缓确认什么、谁来确认、要拿什么凭据。只在浏览器里计算，不上传、不保存你的业务信息。</p>
+      <h1>{{ t("check.title") }}</h1>
+      <p>{{ t("check.intro") }}</p>
     </header>
 
     <div
@@ -192,13 +197,13 @@ const taskCount = computed(() => {
       data-check-conditions
     >
       <p>
-        <strong>本次条件</strong>
-        <span>{{ input.from }} → {{ input.to ? countryName(input.to) : "进口国未定" }}</span>
-        <span>{{ input.product || "产品未填" }}</span>
-        <span>HS {{ input.hs || "不知道" }}</span>
-        <span>{{ STAGE_LABELS[input.stage] }}</span>
-        <span>证书：{{ CERT_LABELS[input.cert] }}</span>
-        <span>候选港：{{ result?.ports.map((p) => p.name).join("、") || "未选" }}</span>
+        <strong>{{ t("check.conditions") }}</strong>
+        <span>{{ fromLabel(input.from) }} → {{ input.to ? countryName(input.to) : t("check.toUnknown") }}</span>
+        <span>{{ input.product || t("check.productEmpty") }}</span>
+        <span>HS {{ input.hs || t("check.hsUnknown") }}</span>
+        <span>{{ t(`check.stage.${input.stage}`) }}</span>
+        <span>{{ t("check.certPrefix") }}{{ t(`check.cert.${input.cert}`) }}</span>
+        <span>{{ t("check.portsPrefix") }}{{ result?.ports.map((p) => p.name).join(t("check.listSep")) || t("check.portsNone") }}</span>
       </p>
       <button
         type="button"
@@ -212,7 +217,7 @@ const taskCount = computed(() => {
           name="pencil"
           :size="16"
         />
-        {{ formOpen ? "收起" : "修改条件" }}
+        {{ formOpen ? t("check.collapse") : t("check.edit") }}
       </button>
     </div>
     <form
@@ -224,7 +229,7 @@ const taskCount = computed(() => {
     >
       <div class="check-form__grid">
         <div class="form-field">
-          <label for="check-to">最终进口国</label>
+          <label for="check-to">{{ t("check.fieldTo") }}</label>
           <select
             id="check-to"
             v-model="form.to"
@@ -232,19 +237,19 @@ const taskCount = computed(() => {
             @change="onCountryChange"
           >
             <option :value="null">
-              未确定
+              {{ t("check.toUndecided") }}
             </option>
             <option
               v-for="c in data?.controls ?? []"
               :key="c.code"
               :value="c.code"
             >
-              {{ c.name }}
+              {{ countryName(c.code) }}
             </option>
           </select>
         </div>
         <div class="form-field">
-          <label for="check-from">出口地</label>
+          <label for="check-from">{{ t("check.fieldFrom") }}</label>
           <input
             id="check-from"
             v-model="form.from"
@@ -252,67 +257,67 @@ const taskCount = computed(() => {
           >
         </div>
         <div class="form-field">
-          <label for="check-product">产品名称 / 规格</label>
+          <label for="check-product">{{ t("check.fieldProduct") }}</label>
           <input
             id="check-product"
             v-model="form.product"
             maxlength="60"
-            placeholder="如：瓷砖 600×600"
+            :placeholder="t('check.productPlaceholder')"
             data-check-field="product"
           >
         </div>
         <div class="form-field">
-          <label for="check-stage">当前阶段</label>
+          <label for="check-stage">{{ t("check.fieldStage") }}</label>
           <select
             id="check-stage"
             v-model="form.stage"
           >
             <option
-              v-for="(label, key) in STAGE_LABELS"
+              v-for="(_label, key) in STAGE_LABELS"
               :key="key"
               :value="key"
             >
-              {{ label }}
+              {{ t(`check.stage.${key}`) }}
             </option>
           </select>
         </div>
         <div class="form-field">
-          <label for="check-hs">HS 编码（选填）</label>
+          <label for="check-hs">{{ t("check.fieldHs") }}</label>
           <input
             id="check-hs"
             v-model="form.hs"
             inputmode="numeric"
             maxlength="12"
             :disabled="hsUnknown"
-            placeholder="如：6907"
+            :placeholder="t('check.hsPlaceholder')"
           >
           <label class="check-form__inline">
             <input
               v-model="hsUnknown"
               type="checkbox"
             >
-            不知道
+            {{ t("check.hsDontKnow") }}
           </label>
         </div>
         <div class="form-field">
-          <label for="check-cert">证书状态（选填）</label>
+          <label for="check-cert">{{ t("check.fieldCert") }}</label>
           <select
             id="check-cert"
             v-model="form.cert"
             data-check-field="cert"
           >
             <option
-              v-for="(label, key) in CERT_LABELS"
+              v-for="(_label, key) in CERT_LABELS"
               :key="key"
               :value="key"
             >
-              {{ label }}
+              {{ t(`check.cert.${key}`) }}
             </option>
           </select>
         </div>
       </div>
       <fieldset class="check-form__ports">
-        <legend>候选港口（可多选，系统不替你锁定）</legend>
+        <legend>{{ t("check.portsLegend") }}</legend>
         <label
           v-for="port in data?.portCards ?? []"
           :key="port.slug"
@@ -325,7 +330,7 @@ const taskCount = computed(() => {
             @change="togglePort(port.slug, ($event.target as HTMLInputElement).checked)"
           >
           <span>{{ port.name }}</span>
-          <small v-if="form.to && port.serves.includes(form.to)">覆盖{{ countryName(form.to) }}</small>
+          <small v-if="form.to && port.serves.includes(form.to)">{{ t("check.portCovers", { country: countryName(form.to) }) }}</small>
         </label>
       </fieldset>
       <div class="check-form__actions">
@@ -338,7 +343,7 @@ const taskCount = computed(() => {
             name="list-checks"
             :size="20"
           />
-          开始核查
+          {{ t("check.submit") }}
         </button>
         <button
           type="button"
@@ -346,7 +351,7 @@ const taskCount = computed(() => {
           data-check-example
           @click="loadExample"
         >
-          示例：瓷砖 → 乌干达
+          {{ t("check.example") }}
         </button>
         <button
           v-if="hasQuery"
@@ -354,7 +359,7 @@ const taskCount = computed(() => {
           class="link-button"
           @click="reset"
         >
-          清空条件
+          {{ t("check.reset") }}
         </button>
       </div>
     </form>
@@ -363,7 +368,7 @@ const taskCount = computed(() => {
       v-if="hasQuery"
       :status="status"
       :error="error"
-      loading-text="正在读取站内数据并核查…"
+      :loading-text="t('check.loading')"
       @retry="reload"
     >
       <div
@@ -409,7 +414,7 @@ const taskCount = computed(() => {
           </h2>
           <div class="check-verdict__cols">
             <div>
-              <h3>现在可以推进</h3>
+              <h3>{{ t("check.verdictNow") }}</h3>
               <ul>
                 <li
                   v-for="item in result.verdict.now"
@@ -420,7 +425,7 @@ const taskCount = computed(() => {
               </ul>
             </div>
             <div>
-              <h3>暂缓确认</h3>
+              <h3>{{ t("check.verdictHold") }}</h3>
               <ul v-if="result.verdict.hold.length > 0">
                 <li
                   v-for="item in result.verdict.hold"
@@ -430,11 +435,11 @@ const taskCount = computed(() => {
                 </li>
               </ul>
               <p v-else>
-                在问题确认前，不对装船作任何确认。
+                {{ t("check.verdictHoldEmpty") }}
               </p>
             </div>
             <div>
-              <h3>原因</h3>
+              <h3>{{ t("check.verdictReasons") }}</h3>
               <ul>
                 <li
                   v-for="item in result.verdict.reasons"
@@ -446,7 +451,7 @@ const taskCount = computed(() => {
             </div>
           </div>
           <p class="check-verdict__note">
-            本页是规则核查，不是官方意见；结论只依据站内条目，每条都可点开原文核对。
+            {{ t("check.verdictNote") }}
           </p>
         </section>
 
@@ -457,11 +462,11 @@ const taskCount = computed(() => {
           aria-labelledby="check-dest"
         >
           <h2 id="check-dest">
-            最终进口国要求 · {{ result.destName }}
+            {{ t("check.destTitle", { country: result.input.to ? countryName(result.input.to) : result.destName }) }}
           </h2>
           <CheckTaskList
             :tasks="result.destTasks"
-            empty-text="站内没有该国的管控数据。数据缺失不等于没有要求，请向进口商与当地代理核实。"
+            :empty-text="t('check.destEmpty')"
           />
         </section>
 
@@ -472,34 +477,34 @@ const taskCount = computed(() => {
           aria-labelledby="check-ports"
         >
           <h2 id="check-ports">
-            {{ result.comparable.length > 1 ? "两港过境与交接条件" : "港口交接条件" }}
+            {{ result.comparable.length > 1 ? t("check.portsTitleTwo") : t("check.portsTitleOne") }}
           </h2>
           <p
             v-if="result.portsPrefilled"
             class="check-hint"
           >
-            候选港口按站内该国常用港口预填，可在上方表单修改。
+            {{ t("check.portsPrefilled") }}
           </p>
           <p
             v-if="result.comparable.length === 1"
             class="check-hint"
             data-check-single-port
           >
-            单港结果：只有{{ result.comparable[0]!.name }}覆盖{{ result.destName }}，不做双港对比。
+            {{ t("check.singlePort", { port: result.comparable[0]!.name, country: result.input.to ? countryName(result.input.to) : (result.destName ?? "") }) }}
           </p>
           <p
             v-for="port in excludedPorts"
             :key="port.slug"
             class="check-hint check-hint--attention"
           >
-            {{ port.name }}的站内资料不覆盖{{ result.destName }}，未纳入对照。
+            {{ t("check.excludedPort", { port: port.name, country: result.input.to ? countryName(result.input.to) : (result.destName ?? "") }) }}
           </p>
 
           <div
             v-if="segmentKeys.length > 0"
             class="check-segments"
             role="tablist"
-            aria-label="切换港口"
+            :aria-label="t('check.segmentsAria')"
           >
             <button
               v-for="key in segmentKeys"
@@ -511,7 +516,7 @@ const taskCount = computed(() => {
               :data-check-segment="key"
               @click="segment = key"
             >
-              {{ key === "common" ? "共用" : portName(key) }}
+              {{ key === "common" ? t("check.segmentCommon") : portName(key) }}
             </button>
           </div>
 
@@ -525,10 +530,10 @@ const taskCount = computed(() => {
               :class="{ 'is-active': segment === 'common' }"
               data-check-panel="common"
             >
-              <h3>两港共用（只列一次）</h3>
+              <h3>{{ t("check.commonTitle") }}</h3>
               <CheckTaskList
                 :tasks="result.commonTasks"
-                empty-text="站内资料里没有两港完全相同的事项。"
+                :empty-text="t('check.commonEmpty')"
               />
             </section>
             <section
@@ -540,7 +545,7 @@ const taskCount = computed(() => {
             >
               <h3>
                 {{ port.name }}
-                <small>{{ port.transit ? `过境 ${countryName(port.country)}` : "本国港口" }}</small>
+                <small>{{ port.transit ? t("check.transit", { country: countryName(port.country) }) : t("check.domestic") }}</small>
               </h3>
               <CheckTaskList :tasks="port.tasks" />
             </section>
@@ -554,10 +559,10 @@ const taskCount = computed(() => {
           aria-labelledby="check-gaps"
         >
           <h2 id="check-gaps">
-            暂缺的价格、船期与陆运
+            {{ t("check.gapsTitle") }}
           </h2>
           <p class="check-hint">
-            站内没有运价和船期数据，以下事项须向货代或承运人问清；未拿到可比报价前，不判断哪条更便宜或更快。
+            {{ t("check.gapsHint") }}
           </p>
           <CheckTaskList :tasks="result.gapTasks" />
 
@@ -565,7 +570,7 @@ const taskCount = computed(() => {
             class="check-quotes"
             data-check-quotes
           >
-            <summary>录入货代报价与船期（只在本页计算，不保存）</summary>
+            <summary>{{ t("check.quotesSummary") }}</summary>
             <div class="check-quotes__grid">
               <fieldset
                 v-for="q in quotes"
@@ -573,35 +578,35 @@ const taskCount = computed(() => {
                 class="check-quote"
               >
                 <legend>{{ q.portName }}</legend>
-                <label>总价<input
+                <label>{{ t("check.qAmount") }}<input
                   v-model="q.amount"
                   inputmode="decimal"
                   :data-quote-amount="q.port"
                 ></label>
-                <label>币种<input
+                <label>{{ t("check.qCurrency") }}<input
                   v-model="q.currency"
                   maxlength="3"
                 ></label>
-                <label>箱型<input v-model="q.container"></label>
-                <label>数量<input
+                <label>{{ t("check.qContainer") }}<input v-model="q.container"></label>
+                <label>{{ t("check.qQuantity") }}<input
                   v-model="q.quantity"
                   inputmode="numeric"
                 ></label>
-                <label>起运地<input v-model="q.origin"></label>
-                <label>交货地<input v-model="q.destination"></label>
-                <label class="check-quote__wide">费用包含项<input
+                <label>{{ t("check.qOrigin") }}<input v-model="q.origin"></label>
+                <label>{{ t("check.qDestination") }}<input v-model="q.destination"></label>
+                <label class="check-quote__wide">{{ t("check.qIncludes") }}<input
                   v-model="q.includes"
-                  placeholder="如：海运费 + 港杂 + 陆运到坎帕拉"
+                  :placeholder="t('check.qIncludesPlaceholder')"
                 ></label>
-                <label>有效期至<input
+                <label>{{ t("check.qValidUntil") }}<input
                   v-model="q.validUntil"
                   type="date"
                 ></label>
-                <label>全程天数<input
+                <label>{{ t("check.qDays") }}<input
                   v-model="q.days"
                   inputmode="numeric"
                 ></label>
-                <label class="check-quote__wide">时效起止<input v-model="q.daysSpan"></label>
+                <label class="check-quote__wide">{{ t("check.qDaysSpan") }}<input v-model="q.daysSpan"></label>
               </fieldset>
             </div>
             <div
@@ -610,13 +615,13 @@ const taskCount = computed(() => {
               data-check-quote-result
             >
               <p v-if="quoteCompare.cheapest">
-                按录入口径，<strong>{{ quoteCompare.cheapest }}</strong>总价更低。
+                {{ t("check.cheapestA") }}<strong>{{ quoteCompare.cheapest }}</strong>{{ t("check.cheapestB") }}
               </p>
               <p v-if="quoteCompare.fastest">
-                按录入口径，<strong>{{ quoteCompare.fastest }}</strong>全程更短。
+                {{ t("check.fastestA") }}<strong>{{ quoteCompare.fastest }}</strong>{{ t("check.fastestB") }}
               </p>
               <template v-if="quoteCompare.reasons.length > 0">
-                <p>暂不比较，只并排展示。原因：</p>
+                <p>{{ t("check.noCompare") }}</p>
                 <ul>
                   <li
                     v-for="reason in quoteCompare.reasons"
@@ -628,11 +633,11 @@ const taskCount = computed(() => {
               </template>
               <p v-if="quoteCompare.currencies.length > 1">
                 <RouterLink to="/tools/fx/">
-                  报价币种不同？用换汇比较工具按同一时点折算
+                  {{ t("check.fxLink") }}
                 </RouterLink>
               </p>
               <p class="check-hint">
-                数据来源：用户录入。
+                {{ t("check.dataSource") }}
               </p>
             </div>
           </details>
@@ -642,7 +647,7 @@ const taskCount = computed(() => {
           class="check-copybar"
           data-check-copybar
         >
-          <span>{{ taskCount }} 项待办 · 含依据链接</span>
+          <span>{{ t("check.tasks", { n: taskCount }) }}</span>
           <button
             type="button"
             class="button-link"
@@ -653,12 +658,12 @@ const taskCount = computed(() => {
               :name="copyState === 'done' ? 'check' : 'file-text'"
               :size="20"
             />
-            {{ copyState === "done" ? "已复制" : copyState === "failed" ? "复制失败，请手动选择" : "复制清单" }}
+            {{ copyState === "done" ? t("check.copied") : copyState === "failed" ? t("check.copyFailed") : t("check.copy") }}
           </button>
           <span
             class="visually-hidden"
             aria-live="polite"
-          >{{ copyState === "done" ? "清单已复制到剪贴板" : "" }}</span>
+          >{{ copyState === "done" ? t("check.copiedLive") : "" }}</span>
         </div>
       </div>
     </AsyncState>
@@ -666,11 +671,11 @@ const taskCount = computed(() => {
       v-else
       class="check-intro"
     >
-      <h2>可以这样用</h2>
+      <h2>{{ t("check.introTitle") }}</h2>
       <ul>
-        <li>点“示例：瓷砖 → 乌干达”，看蒙巴萨与达累斯萨拉姆两港的共用事项和分港差异。</li>
-        <li>从国别页或港口页进入时，条件会自动带入，仍可在上方修改。</li>
-        <li>结果页可一键复制清单，发给进口商、货代或同事；链接里带着全部条件。</li>
+        <li>{{ t("check.intro1") }}</li>
+        <li>{{ t("check.intro2") }}</li>
+        <li>{{ t("check.intro3") }}</li>
       </ul>
     </section>
   </main>

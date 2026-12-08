@@ -17,7 +17,8 @@ import AppIcon from "@/components/AppIcon.vue";
 import CountryControlCards from "@/components/CountryControlCards.vue";
 import { EXAMPLE_QUERY } from "@/check/engine";
 import FlagIcon from "@/components/FlagIcon.vue";
-import { countryChinese, countryEnglish } from "@/data/countries";
+import { countryLatin, countryName } from "@/data/countries";
+import { locale, t } from "@/i18n";
 import { fetchSummary, formatRunTime, homeItems, newItems } from "@/composables/policy";
 import { useParallax } from "@/composables/useParallax";
 import { useBackgroundVideo } from "@/composables/useBackgroundVideo";
@@ -25,12 +26,12 @@ import { useBackgroundVideo } from "@/composables/useBackgroundVideo";
 const { data, status, error, reload } = useAsyncData((signal) => api.home(signal));
 
 // 搜索框下方的常用查询：直达最常被问到的认证条目与港口页
-const QUICK_LINKS = [
-  { label: "尼日利亚 SONCAP", to: "/e/nigeria-soncap-building-materials/" },
-  { label: "肯尼亚 PVoC", to: "/e/kenya-pvoc-building-materials/" },
-  { label: "加纳进口检验", to: "/e/ghana-building-materials-conformity/" },
-  { label: "蒙巴萨港", to: "/port/mombasa/" },
-];
+const QUICK_LINKS = computed(() => [
+  { label: t("home.quickSoncap"), to: "/e/nigeria-soncap-building-materials/" },
+  { label: t("home.quickPvoc"), to: "/e/kenya-pvoc-building-materials/" },
+  { label: t("home.quickGhana"), to: "/e/ghana-building-materials-conformity/" },
+  { label: t("home.quickMombasa"), to: "/port/mombasa/" },
+]);
 
 // 首屏“各国核心管控”：读取失败时整块不显示，不影响下方内容
 const { data: controls } = useAsyncData((signal) => api.controls(signal));
@@ -42,7 +43,11 @@ const policyItems = computed(() => (policy.value ? homeItems(policy.value, 5) : 
 const policyNewCount = computed(() => (policy.value ? newItems(policy.value).length : 0));
 const policyStatus = computed(() => {
   const { ok, total } = fetchSummary(policy.value?.sources ?? []);
-  return `最近一次抓取 ${formatRunTime(policy.value?.generatedAt ?? null)}（北京时间），${total} 个机构通知页抓到 ${ok} 个。`;
+  return t("home.updatesStatus", {
+    time: formatRunTime(policy.value?.generatedAt ?? null),
+    total,
+    ok,
+  });
 });
 
 // 变更记录与“最新核验条目”多半是同一批条目，首页只放最近 3 条，其余去更新日志看
@@ -53,7 +58,14 @@ const { data: stats } = useAsyncData((signal) => api.stats(signal));
 
 // 首屏核查表单：只收进口国与品类，其余条件（港口、阶段、HS、证书）到核查页再补
 const router = useRouter();
-const PRODUCT_SUGGESTIONS = ["瓷砖", "卫浴洁具", "钢材", "铝型材", "玻璃", "水泥"];
+// 品类建议随界面语言切换（规则引擎只把品类当作文本写进待办，不按品类名匹配）
+const PRODUCT_SUGGESTIONS = computed(() => t("home.products").split(","));
+// 非中文界面在封面下方提示：法规条目与核查结论仍为中文
+const langNotice = computed(() =>
+  locale.value === "zh"
+    ? ""
+    : t("notice.partial", { lang: t(locale.value === "en" ? "lang.enName" : "lang.ptName") }),
+);
 const checkForm = reactive({ to: "", product: "" });
 
 function startCheck(event: Event): void {
@@ -142,7 +154,7 @@ const moreChanges = computed(() =>
     <section
       ref="coverRef"
       class="cover-stage"
-      aria-label="INTERCONTINENTAL PASS 洲际通：非洲建材出海 · 合规与出运核查"
+      :aria-label="t('home.coverAria')"
       data-home-cover
     >
       <canvas
@@ -164,14 +176,14 @@ const moreChanges = computed(() =>
           洲际通
         </p>
         <p class="cover-stage__subtitle">
-          非洲建材出海<span class="cover-stage__subtitle-sep">·</span>合规与出运核查
+          {{ t("home.coverSubtitleA") }}<span class="cover-stage__subtitle-sep">·</span>{{ t("home.coverSubtitleB") }}
         </p>
       </div>
       <div class="cover-stage__footer">
         <nav
           v-if="coverCountries.length"
           class="cover-stage__countries"
-          aria-label="重点国别直达"
+          :aria-label="t('home.coverCountriesAria')"
           data-cover-countries
         >
           <template
@@ -187,7 +199,7 @@ const moreChanges = computed(() =>
               class="cover-stage__country-link"
               :to="`/country/${country.code}/`"
             >
-              {{ country.name }}
+              {{ countryName(country.code, country.name) }}
             </RouterLink>
           </template>
         </nav>
@@ -196,6 +208,15 @@ const moreChanges = computed(() =>
         </p>
       </div>
     </section>
+
+    <p
+      v-if="langNotice"
+      class="lang-notice lang-notice--partial"
+      role="note"
+      data-lang-notice="partial"
+    >
+      <span class="lang-notice__inner">{{ langNotice }}</span>
+    </p>
 
     <section
       class="home-hero home-hero--video"
@@ -227,18 +248,18 @@ const moreChanges = computed(() =>
       <div class="home-hero__inner home-hero__layout">
         <div class="home-hero__copy">
           <p class="home-hero__eyebrow">
-            跨境合规核查工具 · 首个品类：非洲建材
+            {{ t("home.eyebrow") }}
           </p>
           <h1 id="home-title">
-            <span>查一票货</span><span>能不能装船</span>
+            <span>{{ t("home.titleA") }}</span><span>{{ t("home.titleB") }}</span>
           </h1>
           <p class="home-hero__intro">
-            选进口国、填品类，按官方原文逐项核对认证、清关和港口要求，当场给出结论、待办清单和每一条依据。
+            {{ t("home.intro") }}
           </p>
           <ul class="home-hero__steps">
-            <li><span aria-hidden="true">01</span>填两项条件</li>
-            <li><span aria-hidden="true">02</span>看结论与待办</li>
-            <li><span aria-hidden="true">03</span>复制清单发给货代</li>
+            <li><span aria-hidden="true">01</span>{{ t("home.step1") }}</li>
+            <li><span aria-hidden="true">02</span>{{ t("home.step2") }}</li>
+            <li><span aria-hidden="true">03</span>{{ t("home.step3") }}</li>
           </ul>
         </div>
 
@@ -250,37 +271,37 @@ const moreChanges = computed(() =>
         >
           <div class="home-check__head">
             <h2 id="home-check-title">
-              出运核查
+              {{ t("home.checkTitle") }}
             </h2>
-            <span class="home-check__tag">规则核查 · 不上传输入</span>
+            <span class="home-check__tag">{{ t("home.checkTag") }}</span>
           </div>
           <div class="form-field">
-            <label for="home-check-to">进口国</label>
+            <label for="home-check-to">{{ t("home.fieldTo") }}</label>
             <select
               id="home-check-to"
               v-model="checkForm.to"
               data-home-check-field="to"
             >
               <option value="">
-                还没确定
+                {{ t("home.toUnknown") }}
               </option>
               <option
                 v-for="c in controls ?? []"
                 :key="c.code"
                 :value="c.code"
               >
-                {{ c.name }}
+                {{ countryName(c.code, c.name) }}
               </option>
             </select>
           </div>
           <div class="form-field">
-            <label for="home-check-product">品类 / 产品</label>
+            <label for="home-check-product">{{ t("home.fieldProduct") }}</label>
             <input
               id="home-check-product"
               v-model="checkForm.product"
               list="home-check-products"
               maxlength="60"
-              placeholder="如：瓷砖 600×600"
+              :placeholder="t('home.productPlaceholder')"
               autocomplete="off"
               data-home-check-field="product"
             >
@@ -301,17 +322,17 @@ const moreChanges = computed(() =>
               name="list-checks"
               :size="20"
             />
-            开始核查
+            {{ t("home.submit") }}
           </button>
           <div class="home-check__more">
             <RouterLink
               :to="{ path: '/check/', query: EXAMPLE_QUERY }"
               data-home-check-example
             >
-              看示例：瓷砖 → 乌干达
+              {{ t("home.example") }}
             </RouterLink>
             <RouterLink to="/check/">
-              更多条件（港口、HS、证书）
+              {{ t("home.more") }}
             </RouterLink>
           </div>
         </form>
@@ -327,28 +348,28 @@ const moreChanges = computed(() =>
             class="home-hero__evidence-facts"
           >
             <div>
-              <dt>官方来源记录</dt>
+              <dt>{{ t("home.factSources") }}</dt>
               <dd data-home-source-count>
                 {{ stats.source_count }}
               </dd>
             </div>
             <div>
-              <dt>核查条目</dt>
+              <dt>{{ t("home.factEntries") }}</dt>
               <dd>{{ stats.public_entry_count }}</dd>
             </div>
             <div v-if="controls && controls.length > 0">
-              <dt>覆盖进口国</dt>
+              <dt>{{ t("home.factCountries") }}</dt>
               <dd>{{ controls.length }}</dd>
             </div>
           </dl>
           <p class="home-hero__evidence-text">
-            每个结论都回到官方原文：逐条附原文引用和核验日期，来源没写的不推断。
+            {{ t("home.evidenceText") }}
           </p>
           <RouterLink
             class="home-hero__evidence-link"
             to="/sources/"
           >
-            查看全部来源
+            {{ t("home.evidenceLink") }}
             <AppIcon
               name="arrow-right"
               :size="16"
@@ -366,10 +387,10 @@ const moreChanges = computed(() =>
       <div class="page-shell">
         <div class="section-heading">
           <h2 id="controls-title">
-            各国核心管控
+            {{ t("home.controlsTitle") }}
           </h2>
           <p class="section-heading__note">
-            核查用到的规则底稿
+            {{ t("home.controlsNote") }}
           </p>
         </div>
         <CountryControlCards
@@ -387,16 +408,16 @@ const moreChanges = computed(() =>
       <div class="page-shell">
         <div class="section-heading">
           <h2 id="search-title">
-            只想查某条规定
+            {{ t("home.searchTitle") }}
           </h2>
           <p class="section-heading__note">
-            检索条文与来源
+            {{ t("home.searchNote") }}
           </p>
         </div>
         <SearchBox />
         <nav
           class="home-search__quick"
-          aria-label="常用查询"
+          :aria-label="t('home.quickAria')"
         >
           <RouterLink
             v-for="link in QUICK_LINKS"
@@ -406,10 +427,10 @@ const moreChanges = computed(() =>
             {{ link.label }}
           </RouterLink>
           <RouterLink to="/tools/fx/">
-            换汇比较（人民币→港币）
+            {{ t("home.quickFx") }}
           </RouterLink>
           <RouterLink to="/tools/localize/">
-            出海内容本地化
+            {{ t("home.quickLocalize") }}
           </RouterLink>
         </nav>
       </div>
@@ -428,10 +449,10 @@ const moreChanges = computed(() =>
           <div class="page-shell">
             <div class="section-heading">
               <h2 id="category-title">
-                分类目录
+                {{ t("home.categoryTitle") }}
               </h2>
               <p class="section-heading__note">
-                按事项浏览
+                {{ t("home.categoryNote") }}
               </p>
             </div>
             <ul class="category-index">
@@ -459,10 +480,10 @@ const moreChanges = computed(() =>
           <div class="page-shell">
             <div class="section-heading">
               <h2 id="path-title">
-                精选路径
+                {{ t("home.pathTitle") }}
               </h2>
               <p class="section-heading__note">
-                按办理顺序浏览
+                {{ t("home.pathNote") }}
               </p>
             </div>
             <div class="path-index">
@@ -493,14 +514,14 @@ const moreChanges = computed(() =>
           <div class="page-shell">
             <div class="section-heading">
               <h2 id="changes-title">
-                近 7 天政策变更
+                {{ t("home.changesTitle") }}
               </h2>
               <p class="section-heading__note">
-                内容更新记录
+                {{ t("home.changesNote") }}
               </p>
             </div>
             <p class="entry-meta-note">
-              此处只统计本站内容的变更记录，不是对政策的实时监测；各国官方新通知见下方“官方动态”（每日自动抓取，待核实），请以主管机构发布为准。
+              {{ t("home.changesDisclaimer") }}
             </p>
             <ol
               v-if="recentChanges.length > 0"
@@ -529,13 +550,13 @@ const moreChanges = computed(() =>
               </li>
             </ol>
             <p v-else>
-              近 7 天没有已记录的内容变更。
+              {{ t("home.changesEmpty") }}
             </p>
             <RouterLink
               class="section-more"
               to="/changelog/"
             >
-              {{ moreChanges > 0 ? `查看全部更新日志（另有 ${moreChanges} 条）` : "查看全部更新日志" }}
+              {{ moreChanges > 0 ? t("home.changesAllMore", { n: moreChanges }) : t("home.changesAll") }}
               <AppIcon
                 name="arrow-right"
                 :size="16"
@@ -553,16 +574,16 @@ const moreChanges = computed(() =>
           <div class="page-shell">
             <div class="section-heading">
               <h2 id="updates-title">
-                官方动态
+                {{ t("home.updatesTitle") }}
               </h2>
               <p class="section-heading__note">
-                每日自动抓取 · 待核实
+                {{ t("home.updatesNote") }}
               </p>
             </div>
             <p class="home-updates__status">
               {{ policyStatus }}
-              <strong v-if="policyNewCount > 0">有 {{ policyNewCount }} 条新通知待核对。</strong>
-              以下为官方页面原标题，未经人工核实。
+              <strong v-if="policyNewCount > 0">{{ t("home.updatesNew", { n: policyNewCount }) }}</strong>
+              {{ t("home.updatesRaw") }}
             </p>
             <ol class="change-list">
               <li
@@ -570,8 +591,8 @@ const moreChanges = computed(() =>
                 :key="item.id"
               >
                 <div class="change-list__meta">
-                  <time :datetime="item.publishedAt ?? item.firstSeen">{{ item.publishedAt ?? `${item.firstSeen} 记录` }}</time>
-                  <span>{{ item.baseline ? countryChinese(item.country) : "新发现" }}</span>
+                  <time :datetime="item.publishedAt ?? item.firstSeen">{{ item.publishedAt ?? t("home.updatesRecorded", { date: item.firstSeen }) }}</time>
+                  <span>{{ item.baseline ? countryName(item.country) : t("home.updatesNewFound") }}</span>
                 </div>
                 <div>
                   <h3>
@@ -595,7 +616,7 @@ const moreChanges = computed(() =>
               class="section-more"
               to="/updates/"
             >
-              查看全部官方动态与抓取状态
+              {{ t("home.updatesAll") }}
               <AppIcon
                 name="arrow-right"
                 :size="16"
@@ -611,10 +632,10 @@ const moreChanges = computed(() =>
           <div class="page-shell">
             <div class="section-heading">
               <h2 id="latest-title">
-                最新核验条目
+                {{ t("home.latestTitle") }}
               </h2>
               <p class="section-heading__note">
-                按核验日期排序
+                {{ t("home.latestNote") }}
               </p>
             </div>
             <div data-home-latest>
@@ -627,7 +648,7 @@ const moreChanges = computed(() =>
     <section
       v-if="controls && controls.length > 0"
       class="country-marquee"
-      aria-label="覆盖国家"
+      :aria-label="t('home.marqueeAria')"
       data-country-marquee
     >
       <div class="country-marquee__track">
@@ -649,7 +670,7 @@ const moreChanges = computed(() =>
                 :code="c.code"
                 :width="45"
               />
-              <span lang="en">{{ countryEnglish(c.code) }}</span>
+              <span :lang="locale === 'pt' ? 'pt' : 'en'">{{ countryLatin(c.code) }}</span>
             </RouterLink>
           </li>
         </ul>

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 // 搜索框：提交后把关键词写入 /search/?q=，空关键词不发起检索。
 import AppIcon from "@/components/AppIcon.vue";
+import { t } from "@/i18n";
 import { ref, watch } from "vue";
 import { useRouter } from "vue-router";
 
@@ -29,14 +30,14 @@ function submit(event: Event): void {
     role="search"
     @submit="submit"
   >
-    <label for="site-search">搜索条文与来源</label>
+    <label for="site-search">{{ t("search.label") }}</label>
     <div class="search-box__controls">
       <input
         id="site-search"
         v-model="query"
         type="search"
         name="q"
-        placeholder="输入产品、国家或办理事项"
+        :placeholder="t('search.placeholder')"
         autocomplete="off"
       >
       <button
@@ -47,7 +48,7 @@ function submit(event: Event): void {
           name="search"
           :size="20"
         />
-        <span>搜索</span>
+        <span>{{ t("search.submit") }}</span>
       </button>
     </div>
   </form>

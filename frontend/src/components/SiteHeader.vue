@@ -9,7 +9,9 @@ import type { CatalogData } from "@/api/types";
 import AppIcon from "@/components/AppIcon.vue";
 import FlagIcon from "@/components/FlagIcon.vue";
 import { EXAMPLE_QUERY } from "@/check/engine";
-import { countryEnglish } from "@/data/countries";
+import { countryEnglish, countryName } from "@/data/countries";
+import LanguageSwitch from "@/components/LanguageSwitch.vue";
+import { locale, t } from "@/i18n";
 import { MEMBERSHIP_ENABLED } from "@/api/member";
 import { useSession } from "@/composables/session";
 
@@ -66,40 +68,41 @@ interface Menu {
   all?: { label: string; to: string };
 }
 
-const MENU_LABELS: Record<MenuKey, string> = {
-  country: "国别内容",
-  check: "出运核查",
-  path: "办理路径",
-};
+const MENU_LABELS = computed<Record<MenuKey, string>>(() => ({
+  country: t("header.nav.country"),
+  check: t("header.nav.check"),
+  path: t("header.nav.path"),
+}));
 
 const menus = computed<Record<MenuKey, Menu>>(() => ({
   country: {
-    title: "按进口国查看要求",
+    title: t("header.menu.countryTitle"),
     items: (catalog.value?.countries ?? []).map((c) => ({
-      label: c.name,
-      hint: countryEnglish(c.code),
+      label: countryName(c.code, c.name),
+      hint: locale.value === "zh" ? countryEnglish(c.code) : c.name,
       to: `/country/${c.code}/`,
       flag: c.code,
     })),
-    all: { label: "全部国别与核心管控", to: "/country/" },
+    all: { label: t("header.menu.countryAll"), to: "/country/" },
   },
   check: {
-    title: "工具",
+    title: t("header.menu.checkTitle"),
     items: [
-      { label: "开始出运核查", hint: "选进口国和品类，得到结论与待办", to: "/check/" },
+      { label: t("header.menu.checkStart"), hint: t("header.menu.checkStartHint"), to: "/check/" },
       {
-        label: "看示例：瓷砖 → 乌干达",
-        hint: "两港对照、复制清单",
+        label: t("header.menu.checkExample"),
+        hint: t("header.menu.checkExampleHint"),
         to: { path: "/check/", query: { ...EXAMPLE_QUERY } },
       },
-      { label: "换汇比较", hint: "人民币 → 港币，同一口径比较到账", to: "/tools/fx/" },
-      { label: "出海内容本地化", hint: "中文介绍改写成英 / 法 / 葡语产品页与社媒帖", to: "/tools/localize/" },
+      { label: t("header.menu.fx"), hint: t("header.menu.fxHint"), to: "/tools/fx/" },
+      { label: t("header.menu.localize"), hint: t("header.menu.localizeHint"), to: "/tools/localize/" },
+      { label: t("header.menu.zhihu"), hint: t("header.menu.zhihuHint"), to: "/zhihu/" },
     ],
   },
   path: {
-    title: "按办理顺序浏览",
+    title: t("header.menu.pathTitle"),
     items: (catalog.value?.paths ?? []).map((p) => ({ label: p.title, to: `/p/${p.slug}/` })),
-    all: { label: "全部办理路径", to: "/p/" },
+    all: { label: t("header.menu.pathAll"), to: "/p/" },
   },
 }));
 
@@ -190,42 +193,35 @@ onMounted(async () => {
       <RouterLink
         class="site-header__brand"
         to="/"
-        aria-label="INTERCONTINENTAL PASS 洲际通 首页"
+        :aria-label="t('header.brandAria')"
       >
         <span class="site-header__brand-en">INTERCONTINENTAL PASS</span>
         <span class="site-header__brand-zh">洲际通</span>
       </RouterLink>
       <div class="site-header__actions">
         <RouterLink
-          v-if="MEMBERSHIP_ENABLED"
-          class="header-account"
-          :to="session.user.value ? '/account/' : '/login/'"
-          data-header-account
-        >
-          {{ session.user.value ? (session.user.value.membership.active ? "我的会员" : "我的账号") : "登录" }}
-        </RouterLink>
-        <RouterLink
           class="header-cta"
           to="/check/"
           data-header-cta
         >
-          开始核查
+          {{ t("header.cta") }}
         </RouterLink>
+        <LanguageSwitch />
       </div>
       <nav
         ref="mainNav"
         class="site-header__nav"
-        aria-label="主导航"
+        :aria-label="t('header.navAria')"
         @mouseover="onNavHover"
       >
         <RouterLink to="/">
-          首页
+          {{ t("header.nav.home") }}
         </RouterLink>
         <RouterLink
           to="/assistant/"
           data-nav-assistant
         >
-          决策助手
+          {{ t("header.nav.assistant") }}
         </RouterLink>
         <span
           class="nav-item"
@@ -236,7 +232,7 @@ onMounted(async () => {
             to="/country/"
             :class="{ 'is-section-active': inCountry }"
           >
-            国别内容
+            {{ t("header.nav.country") }}
           </RouterLink>
           <button
             type="button"
@@ -250,7 +246,7 @@ onMounted(async () => {
               name="chevron-down"
               :size="16"
             />
-            <span class="visually-hidden">展开{{ MENU_LABELS.country }}菜单</span>
+            <span class="visually-hidden">{{ t("header.expandMenu", { name: MENU_LABELS.country }) }}</span>
           </button>
         </span>
         <span
@@ -262,7 +258,7 @@ onMounted(async () => {
             to="/check/"
             data-nav-check
           >
-            出运核查
+            {{ t("header.nav.check") }}
           </RouterLink>
           <button
             type="button"
@@ -276,20 +272,26 @@ onMounted(async () => {
               name="chevron-down"
               :size="16"
             />
-            <span class="visually-hidden">展开{{ MENU_LABELS.check }}菜单</span>
+            <span class="visually-hidden">{{ t("header.expandMenu", { name: MENU_LABELS.check }) }}</span>
           </button>
         </span>
         <RouterLink
           to="/tools/fx/"
           data-nav-fx
         >
-          换汇比较
+          {{ t("header.nav.fx") }}
         </RouterLink>
         <RouterLink
           to="/updates/"
           data-nav-updates
         >
-          官方动态
+          {{ t("header.nav.updates") }}
+        </RouterLink>
+        <RouterLink
+          to="/zhihu/"
+          data-nav-zhihu
+        >
+          {{ t("header.nav.zhihu") }}
         </RouterLink>
         <a
           :href="EXTERNAL.ports"
@@ -297,12 +299,12 @@ onMounted(async () => {
           rel="noopener noreferrer"
           data-external-nav="ports"
         >
-          港口
+          {{ t("header.nav.ports") }}
           <AppIcon
             name="external-link"
             :size="16"
           />
-          <span class="visually-hidden">（在新窗口打开 TrackiPi 全球港口列表）</span>
+          <span class="visually-hidden">{{ t("header.nav.portsHidden") }}</span>
         </a>
         <a
           :href="EXTERNAL.shipping"
@@ -310,12 +312,12 @@ onMounted(async () => {
           rel="noopener noreferrer"
           data-external-nav="shipping"
         >
-          航运信息
+          {{ t("header.nav.shipping") }}
           <AppIcon
             name="external-link"
             :size="16"
           />
-          <span class="visually-hidden">（在新窗口打开 HiFleet 船舶与航线信息）</span>
+          <span class="visually-hidden">{{ t("header.nav.shippingHidden") }}</span>
         </a>
         <span
           class="nav-item"
@@ -326,7 +328,7 @@ onMounted(async () => {
             to="/p/"
             :class="{ 'is-section-active': inPath }"
           >
-            办理路径
+            {{ t("header.nav.path") }}
           </RouterLink>
           <button
             type="button"
@@ -340,17 +342,29 @@ onMounted(async () => {
               name="chevron-down"
               :size="16"
             />
-            <span class="visually-hidden">展开{{ MENU_LABELS.path }}菜单</span>
+            <span class="visually-hidden">{{ t("header.expandMenu", { name: MENU_LABELS.path }) }}</span>
           </button>
         </span>
         <RouterLink to="/providers/">
-          服务商
+          {{ t("header.nav.providers") }}
         </RouterLink>
         <RouterLink to="/search/">
-          搜索
+          {{ t("header.nav.search") }}
         </RouterLink>
         <RouterLink to="/about/">
-          关于
+          {{ t("header.nav.about") }}
+        </RouterLink>
+        <RouterLink
+          v-if="MEMBERSHIP_ENABLED"
+          class="header-account"
+          :to="session.user.value ? '/account/' : '/login/'"
+          data-header-account
+        >
+          {{
+            session.user.value
+              ? t(session.user.value.membership.active ? "header.myMembership" : "header.myAccount")
+              : t("header.login")
+          }}
         </RouterLink>
       </nav>
     </div>
@@ -413,7 +427,7 @@ onMounted(async () => {
       <nav
         ref="quickNav"
         class="country-nav"
-        aria-label="国别与路径快捷入口"
+        :aria-label="t('header.subbarAria')"
       >
         <span
           class="country-nav__label"
@@ -421,13 +435,13 @@ onMounted(async () => {
         ><AppIcon
           name="globe"
           :size="16"
-        />国别</span>
+        />{{ t("header.subbarCountry") }}</span>
         <RouterLink
           v-for="country in catalog.countries"
           :key="country.code"
           :to="`/country/${country.code}/`"
         >
-          {{ country.name }}
+          {{ countryName(country.code, country.name) }}
         </RouterLink>
         <span
           class="country-nav__label country-nav__label--sep"
@@ -435,7 +449,7 @@ onMounted(async () => {
         ><AppIcon
           name="route"
           :size="16"
-        />路径</span>
+        />{{ t("header.subbarPath") }}</span>
         <RouterLink
           v-for="path in catalog.paths"
           :key="path.slug"
