@@ -1,0 +1,154 @@
+/* 语言切换（页头「开始核查」下方）与翻译范围提示条。本文件在 motion.css 之后加载。 */
+
+/* 页头右侧：开始核查在上，语言切换在下，两者同宽 */
+.site-header__actions {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 9px;
+  min-width: 7.5rem;
+}
+
+.header-cta,
+.site-header--overlay .header-cta {
+  justify-content: center;
+  width: auto;
+}
+
+/* 嵌套圆角：内层按钮 6px + 间距 3px + 描边 1px = 外框 10px，内外圆弧同心 */
+.lang-switch {
+  --lang-inner-radius: 6px;
+  --lang-gap: 3px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+  padding: var(--lang-gap);
+  border: 1px solid rgb(255 255 255 / 55%);
+  border-radius: calc(var(--lang-inner-radius) + var(--lang-gap) + 1px);
+  background: rgb(5 20 60 / 18%);
+}
+
+.lang-switch__option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 20px;
+  margin: 0;
+  padding: 0 4px;
+  border: 0;
+  border-radius: var(--lang-inner-radius);
+  background: transparent;
+  color: rgb(255 255 255 / 82%);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.lang-switch__option:hover {
+  background: rgb(255 255 255 / 16%);
+  color: #ffffff;
+}
+
+.lang-switch__option.is-active {
+  background: #ffffff;
+  color: var(--poster-blue, #2251ff);
+}
+
+.lang-switch__option:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 1px;
+}
+
+/* 桌面：页头一行 72px 内放下“按钮 30 + 间距 8 + 语言框 26”，上下各留 4px 给按钮外描边 */
+@media (min-width: 64rem) {
+  .site-header__actions {
+    gap: 8px;
+    padding-block: 4px;
+  }
+
+  .header-cta,
+  .site-header--overlay .header-cta {
+    height: 30px;
+    min-height: 30px;
+  }
+}
+
+/* 手机：触控目标加高 */
+@media (max-width: 63.99rem) {
+  .site-header__actions {
+    gap: 10px;
+    min-width: 8.5rem;
+  }
+
+  .lang-switch__option {
+    min-height: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lang-switch__option {
+    transition: none;
+  }
+}
+
+/* ---------- 翻译范围提示条（非中文界面） ---------- */
+.lang-notice {
+  margin: 0;
+  border-bottom: 1px solid #c9d6ff;
+  background: #eef2ff;
+  color: #1c2b5a;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.lang-notice__inner {
+  display: block;
+  width: min(100%, 88rem);
+  margin-inline: auto;
+  padding: 10px var(--page-gutter, 1rem);
+}
+
+.lang-notice--untranslated {
+  border-bottom-color: #f2d49b;
+  background: #fff7e6;
+  color: #5a3d00;
+}
+
+/* ---------- 外文界面的桌面导航 ----------
+   英文 / 葡语标签比中文长：字号略小、间距收紧；空间仍不够时导航条横滑，不压到字标和右侧按钮 */
+@media (min-width: 64rem) {
+  html:not([lang="zh-CN"]) .site-header__top {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  html:not([lang="zh-CN"]) .site-header__top > .site-header__nav {
+    justify-self: center;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  html:not([lang="zh-CN"]) .site-header__top > .site-header__nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  html:not([lang="zh-CN"]) .site-header__nav a {
+    padding-inline: 9px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  html:not([lang="zh-CN"]) .site-header__nav a::after {
+    right: 9px;
+    left: 9px;
+  }
+
+  /* 首页透明页头的分隔线停在右侧按钮组左边，不从语言切换框中间穿过 */
+  .site-header--overlay .site-header__top::after {
+    inset-inline-end: calc(var(--poster-gutter) + 9rem);
+  }
+}

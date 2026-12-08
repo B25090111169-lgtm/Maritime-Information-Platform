@@ -3,10 +3,10 @@
 import type { Task } from "@/check/engine";
 import AppIcon from "@/components/AppIcon.vue";
 import ReviewBadge from "@/components/ReviewBadge.vue";
+import { t } from "@/i18n";
 
 defineProps<{ tasks: Task[]; emptyText?: string }>();
 
-const LEVEL_LABELS = { now: "现在可做", hold: "暂缓确认", verify: "待核实" } as const;
 </script>
 
 <template>
@@ -25,20 +25,20 @@ const LEVEL_LABELS = { now: "现在可做", hold: "暂缓确认", verify: "待�
         <span
           class="check-task__level"
           :class="`check-task__level--${task.level}`"
-        >{{ LEVEL_LABELS[task.level] }}</span>
+        >{{ t(`check.level.${task.level}`) }}</span>
         <strong>{{ task.text }}</strong>
       </p>
       <dl class="check-task__meta">
         <div>
-          <dt>谁来确认</dt>
+          <dt>{{ t("check.taskWho") }}</dt>
           <dd>{{ task.owner }}</dd>
         </div>
         <div>
-          <dt>完成凭据</dt>
+          <dt>{{ t("check.taskProof") }}</dt>
           <dd>{{ task.proof }}</dd>
         </div>
         <div>
-          <dt>影响</dt>
+          <dt>{{ t("check.taskImpact") }}</dt>
           <dd>{{ task.next }}</dd>
         </div>
       </dl>
@@ -66,7 +66,7 @@ const LEVEL_LABELS = { now: "现在可做", hold: "暂缓确认", verify: "待�
           <span
             v-else-if="ev.lastVerified"
             class="metadata"
-          >核验日期 {{ ev.lastVerified }}</span>
+          >{{ t("check.taskVerified", { date: ev.lastVerified }) }}</span>
           <span
             v-if="ev.note"
             class="check-task__note"
@@ -75,9 +75,9 @@ const LEVEL_LABELS = { now: "现在可做", hold: "暂缓确认", verify: "待�
             v-if="ev.source || ev.scope"
             class="check-task__source"
           >
-            <summary>原文与适用范围</summary>
+            <summary>{{ t("check.taskSourceSummary") }}</summary>
             <p v-if="ev.scope">
-              <strong>适用范围：</strong>{{ ev.scope }}
+              <strong>{{ t("check.taskScope") }}</strong>{{ ev.scope }}
             </p>
             <blockquote v-if="ev.source">
               <p>{{ ev.source.quote }}</p>
@@ -103,6 +103,6 @@ const LEVEL_LABELS = { now: "现在可做", hold: "暂缓确认", verify: "待�
     v-else
     class="check-empty"
   >
-    {{ emptyText ?? "暂无事项。" }}
+    {{ emptyText ?? t("check.taskEmpty") }}
   </p>
 </template>
