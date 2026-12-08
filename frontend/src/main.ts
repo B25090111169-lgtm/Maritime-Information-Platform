@@ -14,5 +14,6 @@ import "./styles/assistant.css";
 import "./styles/poster.css";
 import "./styles/motion.css";
 import "./styles/risk.css";
+import "./styles/i18n.css";
 
 createApp(App).use(router).mount("#app");

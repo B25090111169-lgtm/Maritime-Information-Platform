@@ -1,6 +1,7 @@
 <script setup lang="ts">
 // 站内 404：SPA 页面级未找到，与 API 的 HTTP 404 分开。
 import AppIcon from "@/components/AppIcon.vue";
+import { t } from "@/i18n";
 </script>
 
 <template>
@@ -8,14 +9,14 @@ import AppIcon from "@/components/AppIcon.vue";
     <p class="eyebrow">
       404
     </p>
-    <h1>页面未找到</h1>
-    <p>该地址没有对应的公开内容，可能已变更或尚未发布。</p>
+    <h1>{{ t("notFound.title") }}</h1>
+    <p>{{ t("notFound.text") }}</p>
     <p class="async-state__actions">
       <RouterLink
         class="button-link"
         to="/"
       >
-        返回首页
+        {{ t("notFound.home") }}
       </RouterLink>
       <RouterLink
         class="button-link button-link--quiet"
@@ -25,7 +26,7 @@ import AppIcon from "@/components/AppIcon.vue";
           name="search"
           :size="20"
         />
-        去搜索
+        {{ t("notFound.search") }}
       </RouterLink>
     </p>
   </main>
