@@ -210,7 +210,9 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     source = Path(args.source).resolve()
     out = Path(args.out).resolve()
-    with tempfile.TemporaryDirectory(prefix="abm-export-") as workdir:
+    with tempfile.TemporaryDirectory(
+        prefix="abm-export-", ignore_cleanup_errors=True
+    ) as workdir:
         _prepare_database(source, Path(workdir))
         meta = export(source, out)
     print(f"已导出静态数据到 {out}：{json.dumps(meta, ensure_ascii=False)}")

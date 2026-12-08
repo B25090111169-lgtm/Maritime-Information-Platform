@@ -8,6 +8,8 @@ import type {
   ChangeRecord,
   CountryControl,
   CountryData,
+  DecisionAgentRequest,
+  DecisionAgentTurn,
   DecisionAssistantData,
   DecisionAssistantRequest,
   EntryCard,
@@ -26,6 +28,12 @@ import type {
   SearchHit,
   SourceRecordWithEntry,
   StatsData,
+  ZhihuAnswerPage,
+  ZhihuHotList,
+  ZhihuQuota,
+  ZhihuRecommendResult,
+  ZhihuSearchResult,
+  ZhihuSessionState,
 } from "./types";
 
 /** 静态数据根目录，跟随 Vite 的 base（GitHub Pages 子路径）。 */
@@ -273,10 +281,23 @@ export const ASSISTANT_API_BASE = (
 
 export const ASSISTANT_AVAILABLE = Boolean(ASSISTANT_API_BASE) || !import.meta.env.PROD;
 
-async function postAssistant(
-  input: DecisionAssistantRequest,
+// 对话模式由独立的构建开关控制：后端 DECISION_AGENT_ENABLED 与前端
+// VITE_AGENT_ENABLED 分开灰度，关闭时 /assistant/ 与纯表单模式完全一致。
+export const AGENT_ENABLED =
+  ASSISTANT_AVAILABLE &&
+  ["1", "true", "yes", "on"].includes(
+    ((import.meta.env.VITE_AGENT_ENABLED as string | undefined) ?? "").trim().toLowerCase(),
+  );
+
+// 知乎接口与决策助手共用这个后端：静态站没有任何能安全存放 Access Secret
+// 的位置，所以浏览器只打自己的 /api/v1/*，密钥只存在于后端环境变量。
+// credentials: "include" 是知乎登录所必需的——会话在 HttpOnly cookie 里。
+async function callAssistant<T>(
+  method: "GET" | "POST",
+  path: string,
+  input: unknown,
   signal?: AbortSignal,
-): Promise<DecisionAssistantData> {
+): Promise<T> {
   if (!ASSISTANT_AVAILABLE) {
     throw new ApiError(503, {
       code: "ASSISTANT_NOT_CONFIGURED",
@@ -284,10 +305,14 @@ async function postAssistant(
       fields: {},
     });
   }
-  const response = await fetch(`${ASSISTANT_API_BASE}/api/v1/decision-assistant`, {
-    method: "POST",
-    headers: { accept: "application/json", "content-type": "application/json" },
-    body: JSON.stringify(input),
+  const response = await fetch(`${ASSISTANT_API_BASE}${path}`, {
+    method,
+    headers:
+      method === "POST"
+        ? { accept: "application/json", "content-type": "application/json" }
+        : { accept: "application/json" },
+    body: method === "POST" ? JSON.stringify(input) : undefined,
+    credentials: "include",
     signal,
   });
   let payload: unknown = null;
@@ -300,19 +325,29 @@ async function postAssistant(
     const body = (payload as { error?: ApiErrorBody } | null)?.error;
     throw new ApiError(
       response.status,
-      body ?? { code: "UNEXPECTED_ERROR", message: "决策助手请求失败", fields: {} },
+      body ?? { code: "UNEXPECTED_ERROR", message: "请求失败", fields: {} },
     );
   }
-  const data = (payload as { data?: DecisionAssistantData } | null)?.data;
+  // 204 无正文（例如退出登录）属于成功，不能当成格式错误。
+  if (response.status === 204) {
+    return null as T;
+  }
+  const data = (payload as { data?: T } | null)?.data;
   if (data === undefined) {
     throw new ApiError(response.status, {
       code: "UNEXPECTED_PAYLOAD",
-      message: "决策助手返回格式不正确",
+      message: "后端返回格式不正确",
       fields: {},
     });
   }
   return data;
 }
+
+const postAssistant = <T>(path: string, input: unknown, signal?: AbortSignal) =>
+  callAssistant<T>("POST", path, input, signal);
+
+const getAssistant = <T>(path: string, signal?: AbortSignal) =>
+  callAssistant<T>("GET", path, undefined, signal);
 
 // 出海内容本地化的 AI 改写，同样走决策助手的后端；后端未配大模型密钥时返回 503。
 export interface LocalizeAiRequest {
@@ -445,5 +480,37 @@ export const api = {
   },
   stats: (signal?: AbortSignal) => loadJson<StatsData>("stats.json", signal),
   decisionAssistant: (input: DecisionAssistantRequest, signal?: AbortSignal) =>
-    postAssistant(input, signal),
+    postAssistant<DecisionAssistantData>("/api/v1/decision-assistant", input, signal),
+  /** 对话模式：一次请求返回检索步骤 + 与表单模式同构的结果 + 下一轮状态令牌。 */
+  decisionAgent: (input: DecisionAgentRequest, signal?: AbortSignal) =>
+    postAssistant<DecisionAgentTurn>("/api/v1/decision-agent", input, signal),
+  /** 知乎热榜：全站共享数据，后端已做缓存。 */
+  zhihuHot: (limit = 10, signal?: AbortSignal) =>
+    getAssistant<ZhihuHotList>(`/api/v1/zhihu/hot?limit=${encodeURIComponent(String(limit))}`, signal),
+  /** 知乎站内搜索：按关键词发现真实在问的问题。 */
+  zhihuQuestions: (query: string, count = 5, signal?: AbortSignal) =>
+    getAssistant<ZhihuSearchResult>(
+      `/api/v1/zhihu/questions?q=${encodeURIComponent(query)}&count=${encodeURIComponent(String(count))}`,
+      signal,
+    ),
+  /** 知乎问题推荐：平台按主题给出的待回答问题，需求发现的主路径。 */
+  zhihuRecommend: (query: string, count = 5, signal?: AbortSignal) =>
+    getAssistant<ZhihuRecommendResult>(
+      `/api/v1/zhihu/recommend?q=${encodeURIComponent(query)}&count=${encodeURIComponent(String(count))}`,
+      signal,
+    ),
+  /** 知乎开放 API 剩余额度；该查询本身不消耗业务额度。 */
+  zhihuQuota: (signal?: AbortSignal) => getAssistant<ZhihuQuota>("/api/v1/zhihu/quota", signal),
+  /** 某个问题下的回答摘要；翻页必须回传 next_offset。 */
+  zhihuAnswers: (questionUrl: string, offset = 0, signal?: AbortSignal) =>
+    getAssistant<ZhihuAnswerPage>(
+      `/api/v1/zhihu/answers?question_url=${encodeURIComponent(questionUrl)}&offset=${encodeURIComponent(String(offset))}`,
+      signal,
+    ),
+  zhihuSession: (signal?: AbortSignal) =>
+    getAssistant<ZhihuSessionState>("/api/v1/auth/zhihu/me", signal),
+  zhihuLogout: (signal?: AbortSignal) =>
+    postAssistant<null>("/api/v1/auth/zhihu/logout", null, signal),
+  /** 登录必须整页跳转：授权与回调都发生在后端域名上。 */
+  zhihuLoginUrl: () => `${ASSISTANT_API_BASE}/api/v1/auth/zhihu/start`,
 };

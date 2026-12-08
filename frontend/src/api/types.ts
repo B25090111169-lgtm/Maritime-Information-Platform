@@ -355,6 +355,26 @@ export interface DecisionAssistantRequest {
   conditions?: DecisionConditionsInput;
 }
 
+/** 对话模式：v1 不支持双国比较（需要成对候选，留待 compare 模式稳定后再加）。 */
+export type AgentMode = "single" | "checklist";
+export type AgentTurnStatus = "answered" | "needs_input" | "insufficient_evidence" | "refused";
+
+export interface DecisionAgentRequest {
+  message: string;
+  /** 上一轮返回的签名状态令牌；首轮为空。 */
+  state?: string | null;
+  mode?: AgentMode;
+  conditions?: DecisionConditionsInput;
+}
+
+export interface AgentStep {
+  index: number;
+  tool: string;
+  added: number;
+  total: number;
+  note: string | null;
+}
+
 export interface KnownConditionItem {
   key: string;
   label: string;
@@ -443,4 +463,114 @@ export interface DecisionAssistantData {
   checklist: ChecklistItem[];
   comparison_rows: ComparisonRow[];
   meta: DecisionMeta;
+}
+
+// ---------------------------------------------------------------- 知乎（社区信号，非官方来源）
+// is_official 恒为 false：知乎是用户生成内容，只用于发现需求与话题，
+// 不能作为合规依据，也不会出现在任何 DecisionCitation 里。
+
+export interface ZhihuHotItem {
+  title: string;
+  url: string;
+  summary: string;
+  thumbnail_url: string | null;
+  is_official: boolean;
+}
+
+export interface ZhihuHotList {
+  items: ZhihuHotItem[];
+  source: string;
+  is_official_source: boolean;
+  cached: boolean;
+  /** 每日额度耗尽时返回的过期缓存，仍可阅读但可能不是最新。 */
+  stale: boolean;
+}
+
+export interface ZhihuSearchItem {
+  title: string;
+  url: string;
+  content_type: string | null;
+  excerpt: string;
+  author_name: string | null;
+  vote_up_count: number | null;
+  comment_count: number | null;
+  is_official: boolean;
+}
+
+export interface ZhihuSearchResult {
+  query: string;
+  items: ZhihuSearchItem[];
+  source: string;
+  is_official_source: boolean;
+  cached: boolean;
+  stale: boolean;
+}
+
+/** 问题推荐：平台按主题给出的「值得回答的问题」，与站内搜索是不同接口。 */
+export interface ZhihuRecommendItem {
+  title: string;
+  url: string;
+  is_official: boolean;
+}
+
+export interface ZhihuRecommendResult {
+  query: string;
+  items: ZhihuRecommendItem[];
+  source: string;
+  is_official_source: boolean;
+  cached: boolean;
+  stale: boolean;
+}
+
+export interface ZhihuQuotaGroup {
+  api_id: string | null;
+  name: string | null;
+  total: number | null;
+  used: number | null;
+  remaining: number | null;
+}
+
+export interface ZhihuQuota {
+  groups: ZhihuQuotaGroup[];
+  cached: boolean;
+}
+
+export interface ZhihuAnswerItem {
+  summary: string;
+  url: string | null;
+  content_type: string | null;
+  content_token: string | null;
+  is_official: boolean;
+}
+
+export interface ZhihuAnswerPage {
+  items: ZhihuAnswerItem[];
+  /** 翻页只能用这个值；按返回条数自算偏移会跳过被过滤的回答。 */
+  next_offset: number | null;
+  is_end: boolean;
+  source: string;
+  is_official_source: boolean;
+}
+
+export interface ZhihuSessionUser {
+  /** 字符串：知乎 uid 是 int64，数字形式会在 JSON.parse 丢精度。 */
+  uid: string;
+  name: string;
+  avatar_url: string | null;
+  expires_at: number;
+}
+
+export interface ZhihuSessionState {
+  authenticated: boolean;
+  login_available: boolean;
+  user: ZhihuSessionUser | null;
+}
+
+export interface DecisionAgentTurn {
+  status: AgentTurnStatus;
+  /** 下一轮要原样回传的签名状态令牌。 */
+  state: string | null;
+  steps: AgentStep[];
+  /** 与表单模式完全相同的结果结构，因此结果区组件可直接复用。 */
+  data: DecisionAssistantData;
 }

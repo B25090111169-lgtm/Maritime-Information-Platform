@@ -21,7 +21,19 @@ def _data(response) -> dict:
 
 
 def test_health_ok(client: TestClient) -> None:
-    assert _data(client.get("/api/v1/health")) == {"status": "ok"}
+    data = _data(client.get("/api/v1/health"))
+    assert data["status"] == "ok"
+    # Capability flags only; health never probes the upstream model or Zhihu.
+    assert data["agent"] == {
+        "enabled": False,
+        "llm_configured": False,
+        "state_secret_configured": False,
+    }
+    assert data["zhihu"] == {
+        "enabled": False,
+        "content_configured": False,
+        "oauth_configured": False,
+    }
 
 
 def test_home_carries_every_dynamic_block(seeded_client: TestClient) -> None:

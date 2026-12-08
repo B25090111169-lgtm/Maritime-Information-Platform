@@ -90,6 +90,7 @@ const menus = computed<Record<MenuKey, Menu>>(() => ({
       },
       { label: "换汇比较", hint: "人民币 → 港币，同一口径比较到账", to: "/tools/fx/" },
       { label: "出海内容本地化", hint: "中文介绍改写成英 / 法 / 葡语产品页与社媒帖", to: "/tools/localize/" },
+      { label: "需求发现", hint: "从知乎热榜与社区讨论看真实在问什么（非官方来源）", to: "/zhihu/" },
     ],
   },
   path: {
@@ -278,6 +279,12 @@ onMounted(async () => {
           data-nav-updates
         >
           官方动态
+        </RouterLink>
+        <RouterLink
+          to="/zhihu/"
+          data-nav-zhihu
+        >
+          需求发现
         </RouterLink>
         <a
           :href="EXTERNAL.ports"
