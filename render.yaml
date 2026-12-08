@@ -36,3 +36,43 @@ services:
         sync: false
       - key: DECISION_LLM_MODEL
         sync: false
+      # 对话模式（/api/v1/decision-agent）：默认关闭，灰度时先在 Render 置为 true，
+      # 前端的 AGENT_ENABLED 变量仍可独立保持关闭，便于用 curl 先打真实问题看日志。
+      - key: DECISION_AGENT_ENABLED
+        value: "false"
+      - key: AGENT_MAX_STEPS
+        value: "5"
+      - key: AGENT_MAX_LLM_CALLS
+        value: "3"
+      - key: AGENT_LLM_TIMEOUT_SECONDS
+        value: "8"
+      - key: AGENT_RATE_LIMIT
+        value: "6"
+      # 多轮状态令牌的签名密钥：首次创建时自动生成。改动它会让所有在途会话令牌
+      # 立刻失效（下一轮按新会话处理），不要手工修改。
+      - key: AGENT_STATE_SECRET
+        generateValue: true
+      # 知乎开放平台：热榜/搜索用 Access Secret，OAuth 登录用 App ID/Key，两套互不替代。
+      # 密钥只填在 Render，绝不提交到仓库，也绝不出现在前端包或日志里。
+      - key: ZHIHU_ENABLED
+        value: "false"
+      - key: ZHIHU_ACCESS_SECRET
+        sync: false
+      - key: ZHIHU_RATE_LIMIT
+        value: "30"
+      # 登录是独立开关：只做热榜与需求发现时保持 false 即可
+      - key: ZHIHU_OAUTH_ENABLED
+        value: "false"
+      - key: ZHIHU_OAUTH_APP_ID
+        sync: false
+      - key: ZHIHU_OAUTH_APP_KEY
+        sync: false
+      # 回调必须打到后端：Pages 上的 /api/* 会被 404.html 接管，回调到不了后端。
+      # 这个值不是秘密，写死可以避免部署时漏填；赛事/平台登记的必须与它逐字一致。
+      - key: ZHIHU_OAUTH_REDIRECT_URI
+        value: https://africa-decision-assistant.onrender.com/api/v1/auth/zhihu/callback
+      - key: ZHIHU_OAUTH_SUCCESS_REDIRECT
+        value: https://continentpass.com/zhihu/?login=ok
+      # 本站会话 cookie 的签名密钥，首次创建时自动生成；改动会让已登录用户掉线
+      - key: ZHIHU_SESSION_SECRET
+        generateValue: true

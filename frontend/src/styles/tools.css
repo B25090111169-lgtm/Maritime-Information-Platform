@@ -1440,3 +1440,148 @@ body:has(.check-copybar) .back-to-top {
     grid-template-columns: 1fr;
   }
 }
+
+/* 知乎需求发现页：社区信号与官方依据在视觉上必须可区分 */
+.zhihu-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.zhihu-boundary {
+  max-width: 52rem;
+}
+
+.zhihu-session {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border: 1px solid var(--rule);
+  background: var(--surface);
+}
+
+.zhihu-session__avatar {
+  border-radius: var(--radius-pill);
+  object-fit: cover;
+}
+
+.zhihu-session__meta {
+  flex: 1 1 14rem;
+}
+
+.zhihu-session__name {
+  margin: 0;
+  font-weight: 600;
+}
+
+.zhihu-session .field-hint {
+  flex: 1 1 18rem;
+  margin: 0;
+}
+
+.zhihu-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.zhihu-search-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.zhihu-search-form input {
+  flex: 1 1 18rem;
+  min-height: 48px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--rule-strong);
+  background: var(--surface);
+  color: var(--foreground);
+}
+
+.zhihu-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.zhihu-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zhihu-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.4rem;
+  padding: var(--space-2);
+  border: 1px solid var(--rule);
+  /* 与官方证据卡刻意不同的左边框色，避免两类内容被看成同一等级 */
+  border-left: 3px solid var(--foreground-secondary);
+  background: var(--surface);
+}
+
+.zhihu-card__title {
+  font-weight: 600;
+}
+
+.zhihu-card__excerpt {
+  margin: 0;
+  color: var(--foreground-secondary);
+}
+
+.zhihu-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.zhihu-card__tag {
+  padding: 0 0.4rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-pill);
+}
+
+.zhihu-answers__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.zhihu-subheading {
+  margin: var(--space-2) 0 0;
+  font-size: 1rem;
+}
+
+.zhihu-quota {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zhihu-quota__item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+}
+
+.zhihu-quota__name {
+  font-size: 0.875rem;
+}

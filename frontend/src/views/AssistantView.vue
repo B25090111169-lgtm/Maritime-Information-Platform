@@ -2,12 +2,14 @@
 // AI 建材出海决策助手页面：三种模式（单票决策/双国比较/装运前清单）、动态国别目录、
 // 示例场景快捷填充、商秘提醒、条件补充重算、结构化结果与可展开原文证据卡。
 import { computed, nextTick, onUnmounted, ref } from "vue";
-import { ApiError, ASSISTANT_AVAILABLE, api } from "@/api/client";
+import { AGENT_ENABLED, ApiError, ASSISTANT_AVAILABLE, api } from "@/api/client";
 import type {
+  AgentMode,
   DecisionAssistantData,
   DecisionConditionsInput,
   DecisionMode,
 } from "@/api/types";
+import AgentStepsTimeline from "@/components/AgentStepsTimeline.vue";
 import AssistantChecklistSection from "@/components/AssistantChecklistSection.vue";
 import AssistantCompareTable from "@/components/AssistantCompareTable.vue";
 import AssistantConditionsPanel, {
@@ -16,6 +18,7 @@ import AssistantConditionsPanel, {
 import AssistantFactsSection from "@/components/AssistantFactsSection.vue";
 import AssistantOverview from "@/components/AssistantOverview.vue";
 import { useCatalog } from "@/composables/useCatalog";
+import { useDecisionAgent } from "@/composables/useDecisionAgent";
 
 const MAX_QUESTION_CHARS = 2000;
 
@@ -103,6 +106,7 @@ onUnmounted(() => {
   activeController?.abort();
   activeController = null;
   clearSlowWake();
+  abortConversation();
 });
 
 const questionLength = computed(() => question.value.length);
@@ -305,6 +309,67 @@ function handleSubmit(event: Event): void {
 function handleJumpToCondition(key: string): void {
   void conditionsPanelRef.value?.focusField(key);
 }
+
+// ---------------------------------------------------------------- 对话模式
+// 开关由构建变量 VITE_AGENT_ENABLED 控制：未开启时本页与纯表单模式完全一致。
+const uiMode = ref<"form" | "chat">("form");
+const {
+  messages: chatMessages,
+  loading: chatLoading,
+  slowWake: chatSlowWake,
+  errorState: chatError,
+  stateToken: chatState,
+  send: sendAgentMessage,
+  retry: retryAgentMessage,
+  reset: resetConversation,
+  abort: abortConversation,
+} = useDecisionAgent();
+const chatInput = ref("");
+const chatInputRef = ref<HTMLTextAreaElement | null>(null);
+// 对话模式只支持单票决策与装运前清单：双国比较需要成对候选，留待后续版本。
+const agentMode = computed<AgentMode>(() => (mode.value === "checklist" ? "checklist" : "single"));
+const compareDisabledInChat = computed(() => uiMode.value === "chat");
+
+function selectUiMode(next: "form" | "chat"): void {
+  if (next === uiMode.value) return;
+  uiMode.value = next;
+  cancelInFlightAndReset();
+  if (next === "chat") {
+    if (mode.value === "compare") mode.value = "single";
+    void nextTick(() => chatInputRef.value?.focus());
+  } else {
+    abortConversation();
+  }
+}
+
+function sendChat(): void {
+  const text = chatInput.value.trim();
+  if (!text || chatLoading.value) return;
+  chatInput.value = "";
+  void sendAgentMessage(text, { mode: agentMode.value });
+}
+
+function handleChatSubmit(event: Event): void {
+  event.preventDefault();
+  sendChat();
+}
+
+function retryChat(): void {
+  void retryAgentMessage({ mode: agentMode.value });
+}
+
+function startNewConversation(): void {
+  resetConversation();
+  chatInput.value = "";
+  void nextTick(() => chatInputRef.value?.focus());
+}
+
+const CHAT_STATUS_LABELS: Record<string, string> = {
+  answered: "已按原文依据给出核查结果",
+  needs_input: "需要补充条件后继续",
+  insufficient_evidence: "知识库证据不足",
+  refused: "超出首版范围",
+};
 </script>
 
 <template>
@@ -339,6 +404,8 @@ function handleJumpToCondition(key: string): void {
           :aria-selected="mode === tab.value"
           :tabindex="mode === tab.value ? 0 : -1"
           :data-mode-tab="tab.value"
+          :disabled="compareDisabledInChat && tab.value === 'compare'"
+          :title="compareDisabledInChat && tab.value === 'compare' ? '对话模式暂不支持双国比较，请切回表单模式' : undefined"
           @click="selectMode(tab.value)"
           @keydown="handleTabKeydown($event, tabIndex)"
         >
@@ -348,6 +415,37 @@ function handleJumpToCondition(key: string): void {
       <p class="field-hint assistant-mode-desc">
         {{ activeModeDesc }}
       </p>
+
+      <div
+        v-if="AGENT_ENABLED"
+        class="assistant-uimode"
+        role="group"
+        aria-label="提问方式切换"
+      >
+        <button
+          type="button"
+          class="assistant-pill-btn"
+          :class="{ 'is-active': uiMode === 'form' }"
+          :aria-pressed="uiMode === 'form'"
+          data-uimode-form
+          @click="selectUiMode('form')"
+        >
+          表单模式
+        </button>
+        <button
+          type="button"
+          class="assistant-pill-btn"
+          :class="{ 'is-active': uiMode === 'chat' }"
+          :aria-pressed="uiMode === 'chat'"
+          data-uimode-chat
+          @click="selectUiMode('chat')"
+        >
+          对话模式
+        </button>
+        <span class="field-hint">
+          对话模式会多轮追问缺失条件，并显示每一轮的检索轨迹；结论与依据的呈现方式与表单模式一致。
+        </span>
+      </div>
 
       <p
         v-if="!ASSISTANT_AVAILABLE"
@@ -386,6 +484,7 @@ function handleJumpToCondition(key: string): void {
       </div>
 
       <form
+        v-if="uiMode === 'form'"
         class="assistant-form"
         novalidate
         @submit="handleSubmit"
@@ -452,8 +551,71 @@ function handleJumpToCondition(key: string): void {
         </div>
       </form>
 
+      <form
+        v-else
+        class="assistant-form agent-chat-form"
+        novalidate
+        @submit="handleChatSubmit"
+      >
+        <div class="form-field">
+          <label for="agent-message">对话提问</label>
+          <textarea
+            id="agent-message"
+            ref="chatInputRef"
+            v-model="chatInput"
+            name="message"
+            rows="3"
+            :maxlength="MAX_QUESTION_CHARS"
+            placeholder="例如：瓷砖出口肯尼亚，现在到了订舱阶段，需要先办哪些手续？"
+          />
+          <p class="field-hint">
+            可以分多轮补充条件；助手只按知识库中已公开的官方条目作答，缺条件时会先追问。
+          </p>
+        </div>
+        <div class="assistant-submit-row">
+          <button
+            type="submit"
+            class="button-link"
+            data-agent-send
+            :disabled="chatLoading"
+          >
+            {{ chatLoading ? "正在检索知识库…" : "发送" }}
+          </button>
+          <button
+            type="button"
+            data-agent-reset
+            :disabled="chatMessages.length === 0 && !chatState"
+            @click="startNewConversation"
+          >
+            新对话
+          </button>
+        </div>
+      </form>
+
       <div
-        v-if="errorState"
+        v-if="uiMode === 'chat' && chatError"
+        class="async-state async-state--error assistant-error"
+        :data-agent-error="chatError.kind"
+        role="alert"
+      >
+        <h2>对话未能完成</h2>
+        <p>{{ chatError.message }}</p>
+        <div
+          v-if="chatError.kind === 'service_unavailable' || chatError.kind === 'network'"
+          class="async-state__actions"
+        >
+          <button
+            type="button"
+            data-agent-retry
+            @click="retryChat"
+          >
+            重试发送
+          </button>
+        </div>
+      </div>
+
+      <div
+        v-if="uiMode === 'form' && errorState"
         class="async-state async-state--error assistant-error"
         :data-assistant-error="errorState.kind"
         role="alert"
@@ -485,8 +647,82 @@ function handleJumpToCondition(key: string): void {
       </div>
     </section>
 
+    <section
+      v-if="uiMode === 'chat'"
+      class="agent-conversation"
+      data-agent-conversation
+      aria-label="对话记录"
+    >
+      <p
+        v-if="chatMessages.length === 0 && !chatLoading"
+        class="field-hint"
+        data-agent-empty
+      >
+        还没有对话。描述你的出货场景后发送，助手会先检索知识库，再按官方原文逐条核对。
+      </p>
+
+      <article
+        v-for="message in chatMessages"
+        :key="message.id"
+        class="agent-turn"
+        :class="`agent-turn--${message.role}`"
+        :data-agent-role="message.role"
+      >
+        <p
+          v-if="message.role === 'user'"
+          class="agent-turn__user"
+        >
+          {{ message.text }}
+        </p>
+
+        <template v-else-if="message.turn">
+          <p
+            class="metadata agent-turn__status"
+            :data-agent-status="message.turn.status"
+          >
+            {{ CHAT_STATUS_LABELS[message.turn.status] ?? message.turn.status }}
+          </p>
+          <AgentStepsTimeline :steps="message.turn.steps" />
+          <div class="assistant-results">
+            <AssistantOverview
+              :data="message.turn.data"
+              @jump-to-condition="handleJumpToCondition"
+            />
+            <AssistantChecklistSection :items="message.turn.data.checklist" />
+            <AssistantFactsSection :facts="message.turn.data.facts" />
+          </div>
+        </template>
+      </article>
+
+      <div
+        v-if="chatLoading"
+        class="skeleton-card"
+        data-agent-loading
+        role="status"
+        aria-live="polite"
+      >
+        <p class="skeleton-card__label">
+          正在检索知识库并核验原文依据…
+        </p>
+        <p
+          v-if="chatSlowWake"
+          class="assistant-service-note"
+          data-agent-slow-wake
+        >
+          后端服务可能正在从休眠中唤醒，首次请求最长约需 1 分钟，请勿重复发送。
+        </p>
+        <div
+          class="skeleton-lines"
+          aria-hidden="true"
+        >
+          <div class="skeleton-bar skeleton-bar--title" />
+          <div class="skeleton-bar skeleton-bar--wide" />
+        </div>
+      </div>
+    </section>
+
     <div
-      v-if="loading && !result"
+      v-if="uiMode === 'form' && loading && !result"
       class="skeleton-card"
       data-assistant-loading
       role="status"
@@ -522,7 +758,7 @@ function handleJumpToCondition(key: string): void {
     </p>
 
     <section
-      v-if="result"
+      v-if="uiMode === 'form' && result"
       ref="resultsRef"
       class="assistant-results"
       :class="{ 'is-stale': loading }"

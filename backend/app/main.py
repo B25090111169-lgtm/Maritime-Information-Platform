@@ -35,6 +35,16 @@ def create_app() -> FastAPI:
     app.state.decision_rate_limiter = RateLimiter(
         settings.decision_rate_limit, settings.decision_rate_window_seconds
     )
+    # The agent spends several model calls per request, so it gets its own,
+    # tighter bucket instead of sharing the single-shot one.
+    app.state.agent_rate_limiter = RateLimiter(
+        settings.agent_rate_limit, settings.agent_rate_window_seconds
+    )
+    # Zhihu's daily quota is shared by every visitor, so the proxy needs its
+    # own bucket on top of the response cache.
+    app.state.zhihu_rate_limiter = RateLimiter(
+        settings.zhihu_rate_limit, settings.zhihu_rate_window_seconds
+    )
     app.state.settings = settings
     app.add_middleware(BodySizeLimitMiddleware, max_bytes=settings.submission_max_bytes)
     app.add_middleware(SecurityHeadersMiddleware)
@@ -44,6 +54,10 @@ def create_app() -> FastAPI:
             allow_origins=list(settings.cors_origins),
             allow_methods=["GET", "POST"],
             allow_headers=["content-type"],
+            # The Zhihu login session lives in a cookie, so the browser must be
+            # allowed to send it. Safe only because the origin list is explicit;
+            # credentials with a wildcard origin is rejected by browsers anyway.
+            allow_credentials=True,
         )
     install_error_handlers(app)
     app.include_router(router)

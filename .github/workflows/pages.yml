@@ -77,6 +77,9 @@ jobs:
           # 决策助手后端地址（如 https://xxx.onrender.com），在仓库 Settings → Variables 里设置；
           # 未设置时 /assistant/ 页面会提示“后端尚未接入”，其余页面不受影响
           VITE_ASSISTANT_API_BASE: ${{ vars.ASSISTANT_API_BASE }}
+          # 决策助手对话模式开关：设为 true 才在 /assistant/ 显示“对话模式”；
+          # 留空时该页与纯表单模式完全一致，后端开关也可独立先行
+          VITE_AGENT_ENABLED: ${{ vars.AGENT_ENABLED }}
         run: npm run build
 
       - uses: actions/upload-pages-artifact@v3

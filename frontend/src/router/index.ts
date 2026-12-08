@@ -30,6 +30,7 @@ export const ROUTE_NAMES = {
   check: "check",
   fx: "fx",
   localize: "localize",
+  zhihu: "zhihu",
   notFound: "not-found",
 } as const;
 
@@ -103,6 +104,11 @@ const routes: RouteRecordRaw[] = [
     path: "/tools/localize/",
     name: ROUTE_NAMES.localize,
     component: () => import("@/views/LocalizeView.vue"),
+  },
+  {
+    path: "/zhihu/",
+    name: ROUTE_NAMES.zhihu,
+    component: () => import("@/views/ZhihuView.vue"),
   },
   {
     path: "/:pathMatch(.*)*",
