@@ -15,5 +15,10 @@ import "./styles/poster.css";
 import "./styles/motion.css";
 import "./styles/risk.css";
 import "./styles/i18n.css";
+import "./styles/intro.css";
+import { startPassIntro } from "./intro/passIntro";
+
+// 开场通行证撕开动效：先盖上遮罩再挂载应用，二者并行，不阻塞首屏
+startPassIntro();
 
 createApp(App).use(router).mount("#app");
