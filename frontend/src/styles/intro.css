@@ -1,0 +1,312 @@
+/* 开场动效：通行证沿锯齿撕线撕成上下两半（逻辑见 src/intro/passIntro.ts）。
+ * 桌面时间线（共 1.16s）：0.04s 起撕线虚线描出、剪刀划过、CLEARED 印章盖下 → 0.44s 起上下两半分离（0.72s）。
+ * 窄屏简化版（共 0.72s）：只描撕线 → 0.22s 起两半直线分离（0.5s），无剪刀、旋转与阴影。
+ * 只动 transform / opacity；遮罩在撕开开始后不再拦截点击。 */
+
+.pass-intro {
+  --intro-tear-delay: 0.44s;
+  --intro-tear-duration: 0.72s;
+  position: fixed;
+  z-index: 2147483000;
+  inset: 0;
+  overflow: hidden;
+  cursor: pointer;
+  pointer-events: auto;
+  animation: pass-intro-release 0s linear var(--intro-tear-delay) forwards;
+  contain: strict;
+  user-select: none;
+}
+
+.pass-intro--lite {
+  --intro-tear-delay: 0.22s;
+  --intro-tear-duration: 0.5s;
+}
+
+@keyframes pass-intro-release {
+  to {
+    cursor: auto;
+    pointer-events: none;
+  }
+}
+
+/* ---------- 两半 ---------- */
+.pass-intro__half {
+  position: absolute;
+  inset: 0;
+  animation: var(--intro-tear-duration) cubic-bezier(0.6, 0, 0.25, 1) var(--intro-tear-delay) both;
+  will-change: transform;
+}
+
+.pass-intro__half--top {
+  transform-origin: 0% 50%;
+  animation-name: pass-intro-top;
+}
+
+.pass-intro__half--bottom {
+  transform-origin: 100% 50%;
+  animation-name: pass-intro-bottom;
+}
+
+/* 撕开的纸边投影：投影放在外层，clip-path 在内层，避免被裁掉 */
+.pass-intro:not(.pass-intro--lite) .pass-intro__half {
+  filter: drop-shadow(0 0 18px rgb(4 15 54 / 45%));
+}
+
+.pass-intro__clip {
+  position: absolute;
+  inset: 0;
+}
+
+@keyframes pass-intro-top {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0);
+  }
+
+  12% {
+    transform: translate3d(0, -6px, 0) rotate(-0.6deg);
+  }
+
+  100% {
+    transform: translate3d(0, -108%, 0) rotate(-3deg);
+  }
+}
+
+@keyframes pass-intro-bottom {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0);
+  }
+
+  12% {
+    transform: translate3d(0, 6px, 0) rotate(0.5deg);
+  }
+
+  100% {
+    transform: translate3d(0, 108%, 0) rotate(2.4deg);
+  }
+}
+
+.pass-intro--lite .pass-intro__half--top {
+  animation-name: pass-intro-top-lite;
+}
+
+.pass-intro--lite .pass-intro__half--bottom {
+  animation-name: pass-intro-bottom-lite;
+}
+
+@keyframes pass-intro-top-lite {
+  to {
+    transform: translate3d(0, -104%, 0);
+  }
+}
+
+@keyframes pass-intro-bottom-lite {
+  to {
+    transform: translate3d(0, 104%, 0);
+  }
+}
+
+/* ---------- 通行证票面（上下两半各一份完全相同的票面） ---------- */
+.pass-intro__card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse 42% 46% at 50% 50%, rgb(61 107 255 / 70%) 0%, rgb(34 81 255 / 0) 100%),
+    linear-gradient(180deg, #06184f 0%, #0b2470 30%, #1238b8 62%, #2251ff 100%);
+  background-color: #06184f;
+  color: #ffffff;
+}
+
+/* 核查勾方格纹理：96px 单元内 16 个小方格，部分带勾 */
+.pass-intro__mosaic {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cg fill='none' stroke='%23fff'%3E%3Cg stroke-opacity='.13'%3E%3Crect x='3.5' y='3.5' width='17' height='17'/%3E%3Crect x='27.5' y='3.5' width='17' height='17'/%3E%3Crect x='51.5' y='3.5' width='17' height='17'/%3E%3Crect x='75.5' y='3.5' width='17' height='17'/%3E%3Crect x='3.5' y='27.5' width='17' height='17'/%3E%3Crect x='27.5' y='27.5' width='17' height='17'/%3E%3Crect x='51.5' y='27.5' width='17' height='17'/%3E%3Crect x='75.5' y='27.5' width='17' height='17'/%3E%3Crect x='3.5' y='51.5' width='17' height='17'/%3E%3Crect x='27.5' y='51.5' width='17' height='17'/%3E%3Crect x='51.5' y='51.5' width='17' height='17'/%3E%3Crect x='75.5' y='51.5' width='17' height='17'/%3E%3Crect x='3.5' y='75.5' width='17' height='17'/%3E%3Crect x='27.5' y='75.5' width='17' height='17'/%3E%3Crect x='51.5' y='75.5' width='17' height='17'/%3E%3Crect x='75.5' y='75.5' width='17' height='17'/%3E%3C/g%3E%3Cg stroke-opacity='.32' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M31 12l3 3 6-6'/%3E%3Cpath d='M79 36l3 3 6-6'/%3E%3Cpath d='M7 60l3 3 6-6'/%3E%3Cpath d='M55 84l3 3 6-6'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  background-position: center;
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 40%, rgb(0 0 0 / 35%) 100%);
+}
+
+.pass-intro__row {
+  position: absolute;
+  inset-inline: clamp(1rem, 2.917vw, 3.5rem);
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: rgb(255 255 255 / 82%);
+  font-family: var(--font-display);
+  font-size: clamp(0.8rem, 1.1vw, 1.05rem);
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.pass-intro__row--top {
+  top: clamp(1.25rem, 4vh, 2.5rem);
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid rgb(255 255 255 / 22%);
+}
+
+.pass-intro__row--bottom {
+  bottom: clamp(1.25rem, 4vh, 2.5rem);
+  padding-top: 0.9rem;
+  border-top: 1px solid rgb(255 255 255 / 22%);
+}
+
+/* 标题两行分别落在撕线上下 */
+.pass-intro__title {
+  --t: min(13.11vw, 21dvh);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(0.16 * var(--t));
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--t);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.pass-intro__title > span {
+  display: block;
+  transform: scaleX(0.7);
+}
+
+/* CLEARED 印章骑在撕线上，撕开时一分为二 */
+.pass-intro__stamp {
+  position: absolute;
+  top: 50%;
+  left: 88%;
+  padding: 0.35em 0.7em;
+  border: 3px solid currentcolor;
+  border-radius: 10px;
+  outline: 2px solid currentcolor;
+  outline-offset: 4px;
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 2.2vw, 1.9rem);
+  letter-spacing: 0.08em;
+  line-height: 1;
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(-8deg) scale(1.6);
+  animation: pass-intro-stamp 0.2s cubic-bezier(0.3, 1.4, 0.6, 1) 0.12s forwards;
+}
+
+@keyframes pass-intro-stamp {
+  to {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) rotate(-8deg) scale(1);
+  }
+}
+
+/* ---------- 撕线虚线与剪刀 ---------- */
+.pass-intro__perf {
+  position: absolute;
+  top: calc(50% - 7px);
+  left: 0;
+  width: 100%;
+  height: 14px;
+  overflow: visible;
+  pointer-events: none;
+  animation: pass-intro-fade 0.08s linear var(--intro-tear-delay) forwards;
+}
+
+.pass-intro--lite .pass-intro__perf {
+  top: calc(50% - 5px);
+  height: 10px;
+}
+
+.pass-intro__perf polyline {
+  fill: none;
+  stroke: rgb(255 255 255 / 75%);
+  stroke-dasharray: 0.6 0.5;
+  stroke-width: 1.5px;
+  clip-path: inset(0 100% 0 0);
+  animation: pass-intro-draw 0.36s cubic-bezier(0.4, 0, 0.2, 1) 0.04s forwards;
+}
+
+.pass-intro--lite .pass-intro__perf polyline {
+  animation-duration: 0.2s;
+  animation-delay: 0s;
+}
+
+@keyframes pass-intro-draw {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.pass-intro__scissors {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  color: #ffffff;
+  font-size: 26px;
+  line-height: 1;
+  transform: translate(-120%, -55%);
+  animation:
+    pass-intro-cut 0.36s cubic-bezier(0.4, 0, 0.2, 1) 0.04s forwards,
+    pass-intro-fade 0.08s linear var(--intro-tear-delay) forwards;
+}
+
+@keyframes pass-intro-cut {
+  to {
+    transform: translate(calc(100vw + 20%), -55%);
+  }
+}
+
+@keyframes pass-intro-fade {
+  to {
+    opacity: 0;
+  }
+}
+
+.pass-intro__hint {
+  position: absolute;
+  bottom: clamp(4.5rem, 12vh, 7rem);
+  left: 50%;
+  color: rgb(255 255 255 / 55%);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  transform: translateX(-50%);
+  animation: pass-intro-fade 0.08s linear var(--intro-tear-delay) forwards;
+}
+
+/* ---------- 点击跳过：整体快速淡出 ---------- */
+.pass-intro.is-skipped {
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.16s linear;
+}
+
+/* ---------- 窄屏：票面精简 ---------- */
+.pass-intro--lite .pass-intro__row--top span:last-child,
+.pass-intro--lite .pass-intro__row--bottom span:first-child {
+  display: none;
+}
+
+.pass-intro--lite .pass-intro__row {
+  justify-content: center;
+}
+
+.pass-intro--lite .pass-intro__stamp,
+.pass-intro--lite .pass-intro__hint {
+  display: none;
+}
+
+.pass-intro--lite .pass-intro__title {
+  --t: 19vw;
+  gap: 2.25rem;
+}
+
+/* 万一在播放中打开了减弱动效：直接隐藏 */
+@media (prefers-reduced-motion: reduce) {
+  .pass-intro {
+    display: none;
+  }
+}
