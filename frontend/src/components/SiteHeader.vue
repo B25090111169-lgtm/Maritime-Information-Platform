@@ -54,12 +54,113 @@ watch(
   { flush: "post" },
 );
 
+// ---------- 窄屏收纳：桌面导航放不下时，把次要入口收进「更多」 ----------
+// 1024–1440 宽、外文标签较长时，导航整条放不下会压到字标和右侧按钮。
+// 按优先级从低到高（关于 → 搜索 → 服务商 → 航运信息 → 港口 → 需求发现 → 官方动态）逐个收起，
+// 直到导航放得下；收起的项按原顺序出现在「更多」下拉里。手机端导航本来就单行横滑，不收纳。
+type CollapsibleKey = "updates" | "zhihu" | "ports" | "shipping" | "providers" | "search" | "about";
+const COLLAPSE_ORDER: CollapsibleKey[] = [
+  "about",
+  "search",
+  "providers",
+  "shipping",
+  "ports",
+  "zhihu",
+  "updates",
+];
+const NAV_ORDER: CollapsibleKey[] = [
+  "updates",
+  "zhihu",
+  "ports",
+  "shipping",
+  "providers",
+  "search",
+  "about",
+];
+const COLLAPSIBLE_TARGET: Record<CollapsibleKey, { to?: string; href?: string }> = {
+  updates: { to: "/updates/" },
+  zhihu: { to: "/zhihu/" },
+  ports: { href: EXTERNAL.ports },
+  shipping: { href: EXTERNAL.shipping },
+  providers: { to: "/providers/" },
+  search: { to: "/search/" },
+  about: { to: "/about/" },
+};
+
+const collapsedCount = ref(0);
+const collapsed = computed(() => new Set(COLLAPSE_ORDER.slice(0, collapsedCount.value)));
+const isCollapsed = (key: CollapsibleKey) => collapsed.value.has(key);
+const moreActive = computed(() =>
+  [...collapsed.value].some((key) => {
+    const to = COLLAPSIBLE_TARGET[key].to;
+    return to !== undefined && route.path.startsWith(to);
+  }),
+);
+
+const DESKTOP_QUERY = "(min-width: 64rem)";
+// 导航与字标、右侧按钮组之间至少留出的空隙（px）
+const FIT_SLACK = 8;
+
+function navFits(): boolean {
+  const nav = mainNav.value;
+  const top = nav?.parentElement;
+  if (!nav || !top) return true;
+  const brand = top.querySelector<HTMLElement>(".site-header__brand");
+  const actions = top.querySelector<HTMLElement>(".site-header__actions");
+  const style = getComputedStyle(top);
+  const gap = parseFloat(style.columnGap) || 0;
+  const available =
+    top.clientWidth -
+    (parseFloat(style.paddingLeft) || 0) -
+    (parseFloat(style.paddingRight) || 0) -
+    (brand?.scrollWidth ?? 0) -
+    (actions?.getBoundingClientRect().width ?? 0) -
+    gap * 2 -
+    FIT_SLACK;
+  let used = 0;
+  for (const child of Array.from(nav.children) as HTMLElement[]) {
+    used += child.getBoundingClientRect().width;
+  }
+  used += (parseFloat(getComputedStyle(nav).columnGap) || 0) * Math.max(0, nav.children.length - 1);
+  return used <= available;
+}
+
+let fitting = false;
+async function fitNav() {
+  if (fitting) return;
+  fitting = true;
+  try {
+    const desktop =
+      typeof window.matchMedia === "function" && window.matchMedia(DESKTOP_QUERY).matches;
+    collapsedCount.value = 0;
+    await nextTick();
+    if (!desktop) return;
+    while (!navFits() && collapsedCount.value < COLLAPSE_ORDER.length) {
+      collapsedCount.value += 1;
+      await nextTick();
+    }
+  } finally {
+    fitting = false;
+  }
+}
+
+let resizeObserver: ResizeObserver | undefined;
+let fitFrame = 0;
+function scheduleFit() {
+  window.cancelAnimationFrame(fitFrame);
+  fitFrame = window.requestAnimationFrame(() => void fitNav());
+}
+
+watch(locale, scheduleFit, { flush: "post" });
+
+
 // ---------- 下拉菜单 ----------
-type MenuKey = "country" | "check" | "path";
+type MenuKey = "country" | "check" | "path" | "more";
 interface MenuItem {
   label: string;
   hint?: string;
-  to: string | { path: string; query: Record<string, string> };
+  to?: string | { path: string; query: Record<string, string> };
+  href?: string;
   flag?: string;
 }
 interface Menu {
@@ -72,6 +173,7 @@ const MENU_LABELS = computed<Record<MenuKey, string>>(() => ({
   country: t("header.nav.country"),
   check: t("header.nav.check"),
   path: t("header.nav.path"),
+  more: t("header.nav.more"),
 }));
 
 const menus = computed<Record<MenuKey, Menu>>(() => ({
@@ -104,11 +206,24 @@ const menus = computed<Record<MenuKey, Menu>>(() => ({
     items: (catalog.value?.paths ?? []).map((p) => ({ label: p.title, to: `/p/${p.slug}/` })),
     all: { label: t("header.menu.pathAll"), to: "/p/" },
   },
+  more: {
+    title: t("header.menu.moreTitle"),
+    items: NAV_ORDER.filter((key) => collapsed.value.has(key)).map((key) => ({
+      label: t(`header.nav.${key}`),
+      hint: COLLAPSIBLE_TARGET[key].href ? t("header.menu.externalHint") : undefined,
+      ...COLLAPSIBLE_TARGET[key],
+    })),
+  },
 }));
 
 const openMenu = ref<MenuKey | null>(null);
 const header = ref<HTMLElement | null>(null);
 let closeTimer: number | undefined;
+
+// 放宽窗口后「更多」里没有项了，收起它的菜单
+watch(collapsedCount, (n) => {
+  if (n === 0 && openMenu.value === "more") openMenu.value = null;
+});
 
 function canHover(): boolean {
   return (
@@ -127,6 +242,7 @@ function onNavHover(event: MouseEvent) {
   const key = (event.target as Element).closest<HTMLElement>("[data-menu]")?.dataset.menu as
     | MenuKey
     | undefined;
+  if (key && openMenu.value !== key) hoverOpened = key;
   openMenu.value = key ?? null;
 }
 
@@ -138,8 +254,16 @@ function scheduleClose() {
   }, 180);
 }
 
+// 鼠标移上去菜单已经展开，紧接着的那一下点击不应把它又收起来
+let hoverOpened: MenuKey | null = null;
+
 function toggleMenu(key: MenuKey) {
   cancelClose();
+  if (openMenu.value === key && hoverOpened === key) {
+    hoverOpened = null;
+    return;
+  }
+  hoverOpened = null;
   openMenu.value = openMenu.value === key ? null : key;
 }
 
@@ -168,11 +292,21 @@ onBeforeUnmount(() => {
   document.removeEventListener("click", onDocClick);
   document.removeEventListener("keydown", onKeydown);
   cancelClose();
+  resizeObserver?.disconnect();
+  window.cancelAnimationFrame(fitFrame);
 });
 
 onMounted(async () => {
   document.addEventListener("click", onDocClick);
   document.addEventListener("keydown", onKeydown);
+  const top = mainNav.value?.parentElement;
+  if (top && typeof ResizeObserver === "function") {
+    resizeObserver = new ResizeObserver(scheduleFit);
+    resizeObserver.observe(top);
+  }
+  scheduleFit();
+  // 网页字体加载完后标签宽度会变，再量一次
+  void document.fonts?.ready.then(scheduleFit);
   try {
     catalog.value = await api.catalog();
   } catch {
@@ -284,12 +418,14 @@ onMounted(async () => {
         <RouterLink
           to="/updates/"
           data-nav-updates
+          :class="{ 'is-collapsed': isCollapsed('updates') }"
         >
           {{ t("header.nav.updates") }}
         </RouterLink>
         <RouterLink
           to="/zhihu/"
           data-nav-zhihu
+          :class="{ 'is-collapsed': isCollapsed('zhihu') }"
         >
           {{ t("header.nav.zhihu") }}
         </RouterLink>
@@ -298,6 +434,7 @@ onMounted(async () => {
           target="_blank"
           rel="noopener noreferrer"
           data-external-nav="ports"
+          :class="{ 'is-collapsed': isCollapsed('ports') }"
         >
           {{ t("header.nav.ports") }}
           <AppIcon
@@ -311,6 +448,7 @@ onMounted(async () => {
           target="_blank"
           rel="noopener noreferrer"
           data-external-nav="shipping"
+          :class="{ 'is-collapsed': isCollapsed('shipping') }"
         >
           {{ t("header.nav.shipping") }}
           <AppIcon
@@ -345,15 +483,46 @@ onMounted(async () => {
             <span class="visually-hidden">{{ t("header.expandMenu", { name: MENU_LABELS.path }) }}</span>
           </button>
         </span>
-        <RouterLink to="/providers/">
+        <RouterLink
+          to="/providers/"
+          :class="{ 'is-collapsed': isCollapsed('providers') }"
+        >
           {{ t("header.nav.providers") }}
         </RouterLink>
-        <RouterLink to="/search/">
+        <RouterLink
+          to="/search/"
+          :class="{ 'is-collapsed': isCollapsed('search') }"
+        >
           {{ t("header.nav.search") }}
         </RouterLink>
-        <RouterLink to="/about/">
+        <RouterLink
+          to="/about/"
+          :class="{ 'is-collapsed': isCollapsed('about') }"
+        >
           {{ t("header.nav.about") }}
         </RouterLink>
+        <span
+          v-show="collapsedCount > 0"
+          class="nav-item nav-item--more"
+          data-menu="more"
+          data-nav-more
+          :class="{ 'is-open': openMenu === 'more', 'is-section-active': moreActive }"
+        >
+          <button
+            type="button"
+            class="nav-more"
+            :aria-expanded="openMenu === 'more'"
+            aria-controls="site-nav-menu"
+            data-menu-toggle="more"
+            @click="toggleMenu('more')"
+          >
+            {{ t("header.nav.more") }}
+            <AppIcon
+              name="chevron-down"
+              :size="16"
+            />
+          </button>
+        </span>
         <RouterLink
           v-if="MEMBERSHIP_ENABLED"
           class="header-account"
@@ -385,7 +554,28 @@ onMounted(async () => {
             v-for="item in menus[openMenu].items"
             :key="item.label"
           >
-            <RouterLink :to="item.to">
+            <a
+              v-if="item.href"
+              :href="item.href"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="nav-menu__text">
+                <span class="nav-menu__label">{{ item.label }}</span>
+                <span
+                  v-if="item.hint"
+                  class="nav-menu__hint"
+                >{{ item.hint }}</span>
+              </span>
+              <AppIcon
+                name="external-link"
+                :size="16"
+              />
+            </a>
+            <RouterLink
+              v-else
+              :to="item.to!"
+            >
               <FlagIcon
                 v-if="item.flag"
                 :code="item.flag"
