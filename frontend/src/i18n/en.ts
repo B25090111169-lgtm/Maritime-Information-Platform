@@ -39,6 +39,7 @@ const en: typeof zh = {
       providers: "Providers",
       search: "Search",
       about: "About",
+      more: "More",
     },
     expandMenu: "Open the {name} menu",
     menu: {
@@ -57,6 +58,8 @@ const en: typeof zh = {
       zhihuHint: "What people actually ask on Zhihu trending and community threads (unofficial)",
       pathTitle: "Browse by procedure order",
       pathAll: "All procedures",
+      moreTitle: "More pages",
+      externalHint: "Opens an external site in a new window",
     },
     subbarAria: "Country and procedure shortcuts",
     subbarCountry: "Countries",

@@ -37,6 +37,7 @@ const zh = {
       providers: "服务商",
       search: "搜索",
       about: "关于",
+      more: "更多",
     },
     expandMenu: "展开{name}菜单",
     menu: {
@@ -55,6 +56,8 @@ const zh = {
       zhihuHint: "从知乎热榜与社区讨论看真实在问什么（非官方来源）",
       pathTitle: "按办理顺序浏览",
       pathAll: "全部办理路径",
+      moreTitle: "其余入口",
+      externalHint: "在新窗口打开外部站点",
     },
     subbarAria: "国别与路径快捷入口",
     subbarCountry: "国别",

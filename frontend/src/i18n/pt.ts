@@ -39,6 +39,7 @@ const pt: typeof zh = {
       providers: "Serviços",
       search: "Pesquisa",
       about: "Sobre",
+      more: "Mais",
     },
     expandMenu: "Abrir o menu {name}",
     menu: {
@@ -57,6 +58,8 @@ const pt: typeof zh = {
       zhihuHint: "O que as pessoas realmente perguntam no Zhihu (fonte não oficial)",
       pathTitle: "Navegar pela ordem dos procedimentos",
       pathAll: "Todos os procedimentos",
+      moreTitle: "Outras páginas",
+      externalHint: "Abre um site externo numa nova janela",
     },
     subbarAria: "Atalhos de países e procedimentos",
     subbarCountry: "Países",

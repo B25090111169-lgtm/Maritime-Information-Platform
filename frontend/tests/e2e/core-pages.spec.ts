@@ -295,3 +295,29 @@ test("首页底部国家跑马灯：英文名 + 国旗，减少动态效果时�
   expect(await p2.locator(".country-marquee__track").evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
   await reduced.close();
 });
+
+test("1280 宽页头：导航不压字标和右侧按钮，放不下的入口收进「更多」", async ({ browser }) => {
+  for (const lang of ["zh", "en", "pt"]) {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    const page = await ctx.newPage();
+    await page.goto(`/about/?lang=${lang}`);
+    const more = page.locator("[data-nav-more]");
+    await expect(more).toBeVisible();
+    const box = await page.evaluate(() => {
+      const nav = document.querySelector(".site-header__nav")!;
+      const brand = document.querySelector<HTMLElement>(".site-header__brand")!;
+      const visible = Array.from(nav.children).map((el) => el.getBoundingClientRect()).filter((r) => r.width > 0);
+      return {
+        brandRight: brand.getBoundingClientRect().left + brand.scrollWidth,
+        actionsLeft: document.querySelector(".site-header__actions")!.getBoundingClientRect().left,
+        navLeft: visible[0].left,
+        navRight: visible[visible.length - 1].right,
+      };
+    });
+    expect(box.navLeft).toBeGreaterThan(box.brandRight);
+    expect(box.navRight).toBeLessThan(box.actionsLeft);
+    await page.locator('[data-menu-toggle="more"]').click();
+    await expect(page.locator('[data-nav-menu="more"] .nav-menu__list a[href$="/about/"]')).toBeVisible();
+    await ctx.close();
+  }
+});
