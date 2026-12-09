@@ -118,24 +118,115 @@
   color: #5a3d00;
 }
 
-/* ---------- 外文界面的桌面导航 ----------
-   英文 / 葡语标签比中文长：字号略小、间距收紧；空间仍不够时导航条横滑，不压到字标和右侧按钮 */
+/* ---------- 桌面页头三栏：字标 | 导航 | 按钮组 ----------
+   字标和按钮组按自身宽度占位、不被压缩；导航在两者之间居中，放不下时由 SiteHeader.vue 把次要入口收进「更多」，
+   三种语言都不会压到字标或右侧按钮（以前 1024–1360 宽时中文导航会盖住字标、外文导航要横滑才看到“关于”）。 */
 @media (min-width: 64rem) {
+  .site-header__top,
   html:not([lang="zh-CN"]) .site-header__top {
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-columns: max-content minmax(0, 1fr) max-content;
   }
 
-  html:not([lang="zh-CN"]) .site-header__top > .site-header__nav {
+  .site-header__top > .site-header__nav {
     justify-self: center;
     max-width: 100%;
-    overflow-x: auto;
-    scrollbar-width: none;
   }
 
-  html:not([lang="zh-CN"]) .site-header__top > .site-header__nav::-webkit-scrollbar {
+  .site-header__nav .is-collapsed {
     display: none;
   }
+}
 
+/* 「更多」按钮：外观与导航链接一致，激活下划线白色 3px */
+.nav-more {
+  position: relative;
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: rgb(255 255 255 / 78%);
+  font: inherit;
+  font-size: 14px;
+  line-height: 24px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.nav-more::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  bottom: 0;
+  left: 12px;
+  height: 3px;
+  background: #ffffff;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.25s var(--ease-editorial);
+}
+
+.nav-more .icon {
+  color: rgb(255 255 255 / 60%);
+  transition: transform 0.2s var(--ease-editorial);
+}
+
+.nav-more:hover,
+.nav-item--more.is-open .nav-more,
+.nav-item--more.is-section-active .nav-more {
+  color: #ffffff;
+}
+
+.nav-more:hover::after,
+.nav-item--more.is-open .nav-more::after,
+.nav-item--more.is-section-active .nav-more::after {
+  transform: scaleX(1);
+}
+
+.nav-item--more.is-section-active .nav-more {
+  font-weight: 600;
+}
+
+.nav-item--more.is-open .nav-more .icon {
+  transform: rotate(180deg);
+}
+
+.site-header--overlay .nav-more {
+  color: rgb(255 255 255 / 85%);
+}
+
+.site-header--overlay .nav-more::after {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .nav-more {
+    min-height: 72px;
+  }
+
+  html:not([lang="zh-CN"]) .nav-more {
+    padding-inline: 9px;
+  }
+
+  html:not([lang="zh-CN"]) .nav-more::after {
+    right: 9px;
+    left: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-more::after,
+  .nav-more .icon {
+    transition: none;
+  }
+}
+
+/* ---------- 外文界面的桌面导航 ----------
+   英文 / 葡语标签比中文长：字号略小、间距收紧 */
+@media (min-width: 64rem) {
   html:not([lang="zh-CN"]) .site-header__nav a {
     padding-inline: 9px;
     font-size: 14px;
