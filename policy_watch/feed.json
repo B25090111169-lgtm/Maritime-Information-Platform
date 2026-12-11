@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-10T13:55:12+08:00",
+ "generatedAt": "2026-12-11T15:46:44+08:00",
  "baselineAt": "2026-12-06",
  "note": "自动抓取，未经人工核实。只记录官方页面上出现的通知和页面变化，不代表条目内容已更新。",
  "sources": [
@@ -14,8 +14,8 @@
    "status": "ok",
    "httpStatus": 200,
    "error": "",
-   "lastAttemptAt": "2026-12-10T13:55:12+08:00",
-   "lastSuccessAt": "2026-12-10T13:55:12+08:00",
+   "lastAttemptAt": "2026-12-11T15:46:44+08:00",
+   "lastSuccessAt": "2026-12-11T15:46:44+08:00",
    "itemCount": 10
   },
   {
@@ -29,7 +29,7 @@
    "status": "failed",
    "httpStatus": null,
    "error": "证书校验失败（证书与域名不符，站点配置问题）",
-   "lastAttemptAt": "2026-12-10T13:55:12+08:00",
+   "lastAttemptAt": "2026-12-11T15:46:44+08:00",
    "lastSuccessAt": null,
    "itemCount": 0
   },
@@ -44,8 +44,8 @@
    "status": "ok",
    "httpStatus": 200,
    "error": "",
-   "lastAttemptAt": "2026-12-10T13:55:12+08:00",
-   "lastSuccessAt": "2026-12-10T13:55:12+08:00",
+   "lastAttemptAt": "2026-12-11T15:46:44+08:00",
+   "lastSuccessAt": "2026-12-11T15:46:44+08:00",
    "itemCount": 2
   },
   {
@@ -59,7 +59,7 @@
    "status": "failed",
    "httpStatus": 403,
    "error": "HTTP 403",
-   "lastAttemptAt": "2026-12-10T13:55:12+08:00",
+   "lastAttemptAt": "2026-12-11T15:46:44+08:00",
    "lastSuccessAt": null,
    "itemCount": 0
   },
@@ -74,8 +74,8 @@
    "status": "ok",
    "httpStatus": 200,
    "error": "",
-   "lastAttemptAt": "2026-12-10T13:55:12+08:00",
-   "lastSuccessAt": "2026-12-10T13:55:12+08:00",
+   "lastAttemptAt": "2026-12-11T15:46:44+08:00",
+   "lastSuccessAt": "2026-12-11T15:46:44+08:00",
    "itemCount": 10
   },
   {
@@ -89,8 +89,8 @@
    "status": "ok",
    "httpStatus": 200,
    "error": "",
-   "lastAttemptAt": "2026-12-10T13:55:12+08:00",
-   "lastSuccessAt": "2026-12-10T13:55:12+08:00",
+   "lastAttemptAt": "2026-12-11T15:46:44+08:00",
+   "lastSuccessAt": "2026-12-11T15:46:44+08:00",
    "itemCount": 2
   },
   {
@@ -104,7 +104,7 @@
    "status": "failed",
    "httpStatus": 200,
    "error": "页面能打开，但没有找到通知链接（可能是拦截页或改版）",
-   "lastAttemptAt": "2026-12-10T13:55:12+08:00",
+   "lastAttemptAt": "2026-12-11T15:46:44+08:00",
    "lastSuccessAt": "2026-12-08T12:35:29+08:00",
    "itemCount": 3
   },
@@ -119,7 +119,7 @@
    "status": "failed",
    "httpStatus": 200,
    "error": "页面能打开，但没有找到通知链接（可能是拦截页或改版）",
-   "lastAttemptAt": "2026-12-10T13:55:12+08:00",
+   "lastAttemptAt": "2026-12-11T15:46:44+08:00",
    "lastSuccessAt": null,
    "itemCount": 0
   },
@@ -134,7 +134,7 @@
    "status": "failed",
    "httpStatus": 200,
    "error": "页面能打开，但没有找到通知链接（可能是拦截页或改版）",
-   "lastAttemptAt": "2026-12-10T13:55:12+08:00",
+   "lastAttemptAt": "2026-12-11T15:46:44+08:00",
    "lastSuccessAt": null,
    "itemCount": 0
   },
@@ -149,7 +149,7 @@
    "status": "failed",
    "httpStatus": 200,
    "error": "页面能打开，但没有找到通知链接（可能是拦截页或改版）",
-   "lastAttemptAt": "2026-12-10T13:55:12+08:00",
+   "lastAttemptAt": "2026-12-11T15:46:44+08:00",
    "lastSuccessAt": null,
    "itemCount": 0
   },
@@ -164,7 +164,7 @@
    "status": "failed",
    "httpStatus": null,
    "error": "证书校验失败",
-   "lastAttemptAt": "2026-12-10T13:55:12+08:00",
+   "lastAttemptAt": "2026-12-11T15:46:44+08:00",
    "lastSuccessAt": null,
    "itemCount": 0
   },
@@ -179,8 +179,8 @@
    "status": "ok",
    "httpStatus": 200,
    "error": "",
-   "lastAttemptAt": "2026-12-10T13:55:12+08:00",
-   "lastSuccessAt": "2026-12-10T13:55:12+08:00",
+   "lastAttemptAt": "2026-12-11T15:46:44+08:00",
+   "lastSuccessAt": "2026-12-11T15:46:44+08:00",
    "itemCount": 15
   },
   {
@@ -191,10 +191,10 @@
    "url": "https://www.governo.cv/feed/",
    "homepage": "https://www.governo.cv/",
    "kind": "rss",
-   "status": "ok",
-   "httpStatus": 200,
-   "error": "",
-   "lastAttemptAt": "2026-12-10T13:55:12+08:00",
+   "status": "failed",
+   "httpStatus": null,
+   "error": "[Errno -3] Temporary failure in name resolution",
+   "lastAttemptAt": "2026-12-11T15:46:44+08:00",
    "lastSuccessAt": "2026-12-10T13:55:12+08:00",
    "itemCount": 11
   },
@@ -206,10 +206,10 @@
    "url": "https://alfandegas.mef.gw/feed/",
    "homepage": "https://alfandegas.mef.gw/noticias/",
    "kind": "rss",
-   "status": "ok",
-   "httpStatus": 200,
-   "error": "",
-   "lastAttemptAt": "2026-12-10T13:55:12+08:00",
+   "status": "failed",
+   "httpStatus": 500,
+   "error": "HTTP 500",
+   "lastAttemptAt": "2026-12-11T15:46:44+08:00",
    "lastSuccessAt": "2026-12-10T13:55:12+08:00",
    "itemCount": 6
   },
@@ -224,8 +224,8 @@
    "status": "ok",
    "httpStatus": 200,
    "error": "",
-   "lastAttemptAt": "2026-12-10T13:55:12+08:00",
-   "lastSuccessAt": "2026-12-10T13:55:12+08:00",
+   "lastAttemptAt": "2026-12-11T15:46:44+08:00",
+   "lastSuccessAt": "2026-12-11T15:46:44+08:00",
    "itemCount": 11
   },
   {
@@ -239,8 +239,8 @@
    "status": "ok",
    "httpStatus": 200,
    "error": "",
-   "lastAttemptAt": "2026-12-10T13:55:12+08:00",
-   "lastSuccessAt": "2026-12-10T13:55:12+08:00",
+   "lastAttemptAt": "2026-12-11T15:46:44+08:00",
+   "lastSuccessAt": "2026-12-11T15:46:44+08:00",
    "itemCount": 8
   }
  ],
@@ -254,7 +254,7 @@
    "url": "https://portaldogoverno.gov.mz/pr-identifica-cinco-areas-prioritarias-para-atrair-investimentos/",
    "publishedAt": "2026-12-10",
    "firstSeen": "2026-12-10",
-   "lastSeen": "2026-12-10",
+   "lastSeen": "2026-12-11",
    "baseline": false,
    "relevant": false
   },
@@ -267,7 +267,7 @@
    "url": "https://portaldogoverno.gov.mz/mocambique-e-etiopia-agendam-comissao-mista-para-materializar-compromissos/",
    "publishedAt": "2026-12-09",
    "firstSeen": "2026-12-10",
-   "lastSeen": "2026-12-10",
+   "lastSeen": "2026-12-11",
    "baseline": false,
    "relevant": false
   },
@@ -319,7 +319,7 @@
    "url": "https://portaldogoverno.gov.mz/pr-orienta-central-de-aquisicoes-do-estado-a-abrir-oportunidades-as-pms/",
    "publishedAt": "2026-12-08",
    "firstSeen": "2026-12-09",
-   "lastSeen": "2026-12-10",
+   "lastSeen": "2026-12-11",
    "baseline": false,
    "relevant": false
   },
@@ -332,7 +332,7 @@
    "url": "https://portaldogoverno.gov.mz/governo-insta-jovens-a-adoptarem-cultura-de-seguranca-digital/",
    "publishedAt": "2026-12-08",
    "firstSeen": "2026-12-09",
-   "lastSeen": "2026-12-10",
+   "lastSeen": "2026-12-11",
    "baseline": false,
    "relevant": false
   },
@@ -345,7 +345,7 @@
    "url": "https://portaldogoverno.gov.mz/mocambique-defende-industrializacao-da-energia-na-cimeira-eua-africa/",
    "publishedAt": "2026-12-08",
    "firstSeen": "2026-12-09",
-   "lastSeen": "2026-12-10",
+   "lastSeen": "2026-12-11",
    "baseline": false,
    "relevant": false
   },
@@ -441,6 +441,45 @@
    "relevant": false
   },
   {
+   "id": "f6c9d7d9c563",
+   "sourceId": "gov-mozambique",
+   "country": "MZ",
+   "agency": "莫桑比克政府门户",
+   "title": "PM DEFENDE QUE INTERCÂMBIO ACADÉMICO DEVE APROXIMAR MOÇAMBIQUE E BRASIL",
+   "url": "https://portaldogoverno.gov.mz/pm-defende-que-intercambio-academico-deve-aproximar-mocambique-e-brasil/",
+   "publishedAt": "2026-12-04",
+   "firstSeen": "2026-12-06",
+   "lastSeen": "2026-12-11",
+   "baseline": true,
+   "relevant": false
+  },
+  {
+   "id": "c33817d673fc",
+   "sourceId": "alfandegas-gw",
+   "country": "GW",
+   "agency": "几内亚比绍海关总局 DGA",
+   "title": "NOVO DIRETOR-GERAL DAS ALFÂNDEGAS PRESIDE À PRIMEIRA REUNIÃO DO CONSELHO DE ADMINISTRAÇÃO ADUANEIRA",
+   "url": "https://alfandegas.mef.gw/novo-diretor-geral-das-alfandegas-preside-a-primeira-reuniao-do-conselho-de-administracao-aduaneira/",
+   "publishedAt": "2026-12-04",
+   "firstSeen": "2026-12-06",
+   "lastSeen": "2026-12-08",
+   "baseline": true,
+   "relevant": true
+  },
+  {
+   "id": "1df8c84b30cc",
+   "sourceId": "alfandegas-gw",
+   "country": "GW",
+   "agency": "几内亚比绍海关总局 DGA",
+   "title": "DGA TEM NOVO DIRETOR-GERAL: DR. EVANILDO ALELUIA LOPES ASSUME A LIDERANÇA DA INSTITUIÇÃO",
+   "url": "https://alfandegas.mef.gw/dga-tem-novo-diretor-geral-dr-evanildo-aleluia-lopes-assume-a-lideranca-da-instituicao/",
+   "publishedAt": "2026-12-04",
+   "firstSeen": "2026-12-06",
+   "lastSeen": "2026-12-08",
+   "baseline": true,
+   "relevant": false
+  },
+  {
    "id": "05e68c0a1429",
    "sourceId": "gov-caboverde",
    "country": "CV",
@@ -480,45 +519,6 @@
    "relevant": false
   },
   {
-   "id": "f6c9d7d9c563",
-   "sourceId": "gov-mozambique",
-   "country": "MZ",
-   "agency": "莫桑比克政府门户",
-   "title": "PM DEFENDE QUE INTERCÂMBIO ACADÉMICO DEVE APROXIMAR MOÇAMBIQUE E BRASIL",
-   "url": "https://portaldogoverno.gov.mz/pm-defende-que-intercambio-academico-deve-aproximar-mocambique-e-brasil/",
-   "publishedAt": "2026-12-04",
-   "firstSeen": "2026-12-06",
-   "lastSeen": "2026-12-10",
-   "baseline": true,
-   "relevant": false
-  },
-  {
-   "id": "c33817d673fc",
-   "sourceId": "alfandegas-gw",
-   "country": "GW",
-   "agency": "几内亚比绍海关总局 DGA",
-   "title": "NOVO DIRETOR-GERAL DAS ALFÂNDEGAS PRESIDE À PRIMEIRA REUNIÃO DO CONSELHO DE ADMINISTRAÇÃO ADUANEIRA",
-   "url": "https://alfandegas.mef.gw/novo-diretor-geral-das-alfandegas-preside-a-primeira-reuniao-do-conselho-de-administracao-aduaneira/",
-   "publishedAt": "2026-12-04",
-   "firstSeen": "2026-12-06",
-   "lastSeen": "2026-12-08",
-   "baseline": true,
-   "relevant": true
-  },
-  {
-   "id": "1df8c84b30cc",
-   "sourceId": "alfandegas-gw",
-   "country": "GW",
-   "agency": "几内亚比绍海关总局 DGA",
-   "title": "DGA TEM NOVO DIRETOR-GERAL: DR. EVANILDO ALELUIA LOPES ASSUME A LIDERANÇA DA INSTITUIÇÃO",
-   "url": "https://alfandegas.mef.gw/dga-tem-novo-diretor-geral-dr-evanildo-aleluia-lopes-assume-a-lideranca-da-instituicao/",
-   "publishedAt": "2026-12-04",
-   "firstSeen": "2026-12-06",
-   "lastSeen": "2026-12-08",
-   "baseline": true,
-   "relevant": false
-  },
-  {
    "id": "6ef06755cf2c",
    "sourceId": "gov-mozambique",
    "country": "MZ",
@@ -527,7 +527,7 @@
    "url": "https://portaldogoverno.gov.mz/pr-e-director-executivo-do-unops-perspectivam-novos-investimentos-em-infra-estruturas-e-energia/",
    "publishedAt": "2026-12-03",
    "firstSeen": "2026-12-06",
-   "lastSeen": "2026-12-10",
+   "lastSeen": "2026-12-11",
    "baseline": true,
    "relevant": false
   },
@@ -540,7 +540,7 @@
    "url": "https://portaldogoverno.gov.mz/novas-autoridades-reguladoras-chamadas-a-proteger-os-interesses-economicos-nacionais/",
    "publishedAt": "2026-12-03",
    "firstSeen": "2026-12-06",
-   "lastSeen": "2026-12-10",
+   "lastSeen": "2026-12-11",
    "baseline": true,
    "relevant": false
   },
@@ -553,7 +553,7 @@
    "url": "https://portaldogoverno.gov.mz/governo-reforca-aposta-na-transformacao-digital/",
    "publishedAt": "2026-12-03",
    "firstSeen": "2026-12-06",
-   "lastSeen": "2026-12-10",
+   "lastSeen": "2026-12-11",
    "baseline": true,
    "relevant": false
   },
@@ -566,33 +566,7 @@
    "url": "https://portaldogoverno.gov.mz/governo-aprova-alteracoes-aos-regimes-de-tributacao-e-beneficios-fiscais-do-petroleo-e-gas/",
    "publishedAt": "2026-12-02",
    "firstSeen": "2026-12-06",
-   "lastSeen": "2026-12-10",
-   "baseline": true,
-   "relevant": false
-  },
-  {
-   "id": "d9a366df37f7",
-   "sourceId": "gov-caboverde",
-   "country": "CV",
-   "agency": "佛得角政府",
-   "title": "Governo no Sal: habitação, saúde e proteção das crianças entre as prioridades da agenda",
-   "url": "https://www.governo.cv/governo-no-sal-habitacao-saude-e-protecao-das-criancas-entre-as-prioridades-da-agenda/",
-   "publishedAt": "2026-12-01",
-   "firstSeen": "2026-12-06",
-   "lastSeen": "2026-12-10",
-   "baseline": true,
-   "relevant": false
-  },
-  {
-   "id": "0c8405835eb0",
-   "sourceId": "gov-caboverde",
-   "country": "CV",
-   "agency": "佛得角政府",
-   "title": "COMUNICADO: Esclarecimento público sobre a deliberação do Conselho Superior do Ministério Público de 27 de novembro de 2026",
-   "url": "https://www.governo.cv/42961-2/",
-   "publishedAt": "2026-12-01",
-   "firstSeen": "2026-12-06",
-   "lastSeen": "2026-12-10",
+   "lastSeen": "2026-12-11",
    "baseline": true,
    "relevant": false
   },
@@ -623,6 +597,32 @@
    "relevant": false
   },
   {
+   "id": "d9a366df37f7",
+   "sourceId": "gov-caboverde",
+   "country": "CV",
+   "agency": "佛得角政府",
+   "title": "Governo no Sal: habitação, saúde e proteção das crianças entre as prioridades da agenda",
+   "url": "https://www.governo.cv/governo-no-sal-habitacao-saude-e-protecao-das-criancas-entre-as-prioridades-da-agenda/",
+   "publishedAt": "2026-12-01",
+   "firstSeen": "2026-12-06",
+   "lastSeen": "2026-12-10",
+   "baseline": true,
+   "relevant": false
+  },
+  {
+   "id": "0c8405835eb0",
+   "sourceId": "gov-caboverde",
+   "country": "CV",
+   "agency": "佛得角政府",
+   "title": "COMUNICADO: Esclarecimento público sobre a deliberação do Conselho Superior do Ministério Público de 27 de novembro de 2026",
+   "url": "https://www.governo.cv/42961-2/",
+   "publishedAt": "2026-12-01",
+   "firstSeen": "2026-12-06",
+   "lastSeen": "2026-12-10",
+   "baseline": true,
+   "relevant": false
+  },
+  {
    "id": "2570902e8544",
    "sourceId": "gov-caboverde",
    "country": "CV",
@@ -632,19 +632,6 @@
    "publishedAt": "2026-11-28",
    "firstSeen": "2026-12-06",
    "lastSeen": "2026-12-10",
-   "baseline": true,
-   "relevant": false
-  },
-  {
-   "id": "8e4ac03e8e40",
-   "sourceId": "gov-caboverde",
-   "country": "CV",
-   "agency": "佛得角政府",
-   "title": "Governo vai contratar médicos e enfermeiros em 2027 e retomar especialização de médicos cabo-verdianos no estrangeiro",
-   "url": "https://www.governo.cv/governo-vai-contratar-medicos-e-enfermeiros-em-2027-e-retomar-especializacao-de-medicos-cabo-verdianos-no-estrangeiro/",
-   "publishedAt": "2026-11-27",
-   "firstSeen": "2026-12-06",
-   "lastSeen": "2026-12-08",
    "baseline": true,
    "relevant": false
   },
@@ -675,6 +662,19 @@
    "relevant": false
   },
   {
+   "id": "8e4ac03e8e40",
+   "sourceId": "gov-caboverde",
+   "country": "CV",
+   "agency": "佛得角政府",
+   "title": "Governo vai contratar médicos e enfermeiros em 2027 e retomar especialização de médicos cabo-verdianos no estrangeiro",
+   "url": "https://www.governo.cv/governo-vai-contratar-medicos-e-enfermeiros-em-2027-e-retomar-especializacao-de-medicos-cabo-verdianos-no-estrangeiro/",
+   "publishedAt": "2026-11-27",
+   "firstSeen": "2026-12-06",
+   "lastSeen": "2026-12-08",
+   "baseline": true,
+   "relevant": false
+  },
+  {
    "id": "b9cf35d7abd7",
    "sourceId": "son-news",
    "country": "NG",
@@ -683,7 +683,7 @@
    "url": "https://son.gov.ng/2026/11/26/notification-on-the-commencement-of-14th-national-arso-essay-competition-2026-2027-edition/",
    "publishedAt": "2026-11-26",
    "firstSeen": "2026-12-06",
-   "lastSeen": "2026-12-10",
+   "lastSeen": "2026-12-11",
    "baseline": true,
    "relevant": false
   },
@@ -722,7 +722,7 @@
    "url": "https://gsa.gov.gh/2026/11/senior-iso-official-engages-gsa-stakeholders-on-conformity-assessment-matters/",
    "publishedAt": "2026-11-19",
    "firstSeen": "2026-12-06",
-   "lastSeen": "2026-12-10",
+   "lastSeen": "2026-12-11",
    "baseline": true,
    "relevant": true
   },
@@ -735,7 +735,7 @@
    "url": "https://gsa.gov.gh/2026/11/gsa-iec-national-committee-plan-2nd-iec-africa-quality-infrastructure-in-electrotechnology-week/",
    "publishedAt": "2026-11-19",
    "firstSeen": "2026-12-06",
-   "lastSeen": "2026-12-10",
+   "lastSeen": "2026-12-11",
    "baseline": true,
    "relevant": false
   },
@@ -748,7 +748,7 @@
    "url": "https://gsa.gov.gh/2026/11/i-am-interested-in-this-position-because-it-will-allow-me-to-apply-my-electrical-engineering-technology-knowledge-and-develop-practical-skills-in-industrial-maintenance-i-am-motivated-to-learn-new-te/",
    "publishedAt": "2026-11-19",
    "firstSeen": "2026-12-06",
-   "lastSeen": "2026-12-10",
+   "lastSeen": "2026-12-11",
    "baseline": true,
    "relevant": true
   },
@@ -761,7 +761,7 @@
    "url": "https://son.gov.ng/2026/11/11/africa-makes-historic-entry-into-global-traditional-medicine-standardisation-as-arso-tc82-presents-sub-committee-proposal-at-iso-shanghai-china-on-the-26th-27th-october-2026/",
    "publishedAt": "2026-11-11",
    "firstSeen": "2026-12-06",
-   "lastSeen": "2026-12-10",
+   "lastSeen": "2026-12-11",
    "baseline": true,
    "relevant": false
   },
@@ -774,7 +774,7 @@
    "url": "https://gsa.gov.gh/2026/10/gsa-commissions-new-concrete-and-ceramics-testing-laboratory-in-takoradi/",
    "publishedAt": "2026-10-28",
    "firstSeen": "2026-12-06",
-   "lastSeen": "2026-12-10",
+   "lastSeen": "2026-12-11",
    "baseline": true,
    "relevant": true
   },
@@ -787,7 +787,7 @@
    "url": "https://gsa.gov.gh/2026/10/gsa-urges-integrating-standards-into-national-development/",
    "publishedAt": "2026-10-28",
    "firstSeen": "2026-12-06",
-   "lastSeen": "2026-12-10",
+   "lastSeen": "2026-12-11",
    "baseline": true,
    "relevant": false
   },
@@ -800,7 +800,7 @@
    "url": "https://gsa.gov.gh/2026/10/gsa-undp-strengthen-understanding-application-of-plastic-standards/",
    "publishedAt": "2026-10-28",
    "firstSeen": "2026-12-06",
-   "lastSeen": "2026-12-10",
+   "lastSeen": "2026-12-11",
    "baseline": true,
    "relevant": false
   },
@@ -813,7 +813,7 @@
    "url": "https://gsa.gov.gh/2026/10/gsa-team-calls-on-umat-vice-chancellor-ttu-pro-vc-ahead-of-wsd-celebration/",
    "publishedAt": "2026-10-27",
    "firstSeen": "2026-12-06",
-   "lastSeen": "2026-12-10",
+   "lastSeen": "2026-12-11",
    "baseline": true,
    "relevant": false
   },
@@ -826,7 +826,7 @@
    "url": "https://gsa.gov.gh/2026/10/gsa-delegation-tours-keda-ghana-ceramic-company/",
    "publishedAt": "2026-10-27",
    "firstSeen": "2026-12-06",
-   "lastSeen": "2026-12-10",
+   "lastSeen": "2026-12-11",
    "baseline": true,
    "relevant": true
   },
@@ -839,7 +839,7 @@
    "url": "https://gsa.gov.gh/2026/10/work-in-harmony-be-responsible-in-carrying-out-your-duties-prof-agyei-urges-management-members/",
    "publishedAt": "2026-10-08",
    "firstSeen": "2026-12-06",
-   "lastSeen": "2026-12-10",
+   "lastSeen": "2026-12-11",
    "baseline": true,
    "relevant": false
   },
@@ -852,7 +852,7 @@
    "url": "https://gsa.gov.gh/2026/10/gsa-sensitizes-accra-central-traders-on-mattress-standards/",
    "publishedAt": "2026-10-08",
    "firstSeen": "2026-12-06",
-   "lastSeen": "2026-12-10",
+   "lastSeen": "2026-12-11",
    "baseline": true,
    "relevant": false
   },
@@ -865,7 +865,7 @@
    "url": "https://son.gov.ng/2026/09/26/employment-information/",
    "publishedAt": "2026-09-26",
    "firstSeen": "2026-12-06",
-   "lastSeen": "2026-12-10",
+   "lastSeen": "2026-12-11",
    "baseline": true,
    "relevant": false
   },
@@ -878,7 +878,7 @@
    "url": "https://son.gov.ng/2026/08/05/bureau-veritas-vuluntary-withdrawal-from-soncap-scheme/",
    "publishedAt": "2026-08-05",
    "firstSeen": "2026-12-06",
-   "lastSeen": "2026-12-10",
+   "lastSeen": "2026-12-11",
    "baseline": true,
    "relevant": true
   },
@@ -891,7 +891,7 @@
    "url": "https://son.gov.ng/2026/03/31/mandatory-migration-of-soncap-and-import-permit-processes-to-the-national-single-window-nsw-platform/",
    "publishedAt": "2026-03-31",
    "firstSeen": "2026-12-06",
-   "lastSeen": "2026-12-10",
+   "lastSeen": "2026-12-11",
    "baseline": true,
    "relevant": true
   },
@@ -904,7 +904,7 @@
    "url": "https://son.gov.ng/2026/03/04/notification-on-the-extention-of-13th-arso-continental-essay-competition-2025-2026-edition/",
    "publishedAt": "2026-03-04",
    "firstSeen": "2026-12-06",
-   "lastSeen": "2026-12-10",
+   "lastSeen": "2026-12-11",
    "baseline": true,
    "relevant": false
   },
@@ -917,7 +917,7 @@
    "url": "https://son.gov.ng/2026/02/24/son-enugu-state-conducts-phase-two-certification-inspection-of-ifad-vcdp-rice-and-cassava-processing-centres-in-udenu-and-enugu-east-lgas/",
    "publishedAt": "2026-02-24",
    "firstSeen": "2026-12-06",
-   "lastSeen": "2026-12-10",
+   "lastSeen": "2026-12-11",
    "baseline": true,
    "relevant": true
   },
@@ -930,7 +930,7 @@
    "url": "https://son.gov.ng/2026/02/24/son-ibile-oil-forge-strategic-alliance-to-strengthen-safety-and-standards-in-nigerias-energy-sector/",
    "publishedAt": "2026-02-24",
    "firstSeen": "2026-12-06",
-   "lastSeen": "2026-12-10",
+   "lastSeen": "2026-12-11",
    "baseline": true,
    "relevant": false
   },
@@ -943,7 +943,7 @@
    "url": "https://son.gov.ng/2025/07/24/standards-organisation-of-nigerias-electric-mobility-system-eco-system-for-safety-reliability-and-interoperability/",
    "publishedAt": "2025-07-24",
    "firstSeen": "2026-12-06",
-   "lastSeen": "2026-12-10",
+   "lastSeen": "2026-12-11",
    "baseline": true,
    "relevant": false
   },
@@ -956,7 +956,7 @@
    "url": "https://son.gov.ng/2025/07/21/the-standards-organisation-of-nigeria-son-congratulates-hon-yahuza-ado-inuwa-on-his-appointment-as-chairman-standards-council-son-by-president-bola-ahmed-tinubu-gcfr/",
    "publishedAt": "2025-07-21",
    "firstSeen": "2026-12-06",
-   "lastSeen": "2026-12-10",
+   "lastSeen": "2026-12-11",
    "baseline": true,
    "relevant": false
   },
@@ -969,7 +969,7 @@
    "url": "https://www.tbs.go.tz/announcements/training-course-announcement-on-performance-evaluation-and-improvement-based-on-iso-9001",
    "publishedAt": null,
    "firstSeen": "2026-12-06",
-   "lastSeen": "2026-12-10",
+   "lastSeen": "2026-12-11",
    "baseline": true,
    "relevant": false
   },
@@ -982,7 +982,7 @@
    "url": "https://www.tbs.go.tz/announcements/national-quality-awards-competition-2026",
    "publishedAt": null,
    "firstSeen": "2026-12-06",
-   "lastSeen": "2026-12-10",
+   "lastSeen": "2026-12-11",
    "baseline": true,
    "relevant": false
   },
@@ -995,7 +995,7 @@
    "url": "https://www.nrcs.org.za/26a-levy-form/",
    "publishedAt": null,
    "firstSeen": "2026-12-06",
-   "lastSeen": "2026-12-10",
+   "lastSeen": "2026-12-11",
    "baseline": true,
    "relevant": true
   },
@@ -1008,7 +1008,7 @@
    "url": "https://www.nrcs.org.za/the-nrcs-is-pleased-to-announce-the-appointment-of-ms-sarah-choane-as-the-acting-chief-executive-officer/",
    "publishedAt": null,
    "firstSeen": "2026-12-06",
-   "lastSeen": "2026-12-10",
+   "lastSeen": "2026-12-11",
    "baseline": true,
    "relevant": false
   },
@@ -1021,7 +1021,7 @@
    "url": "https://www.mef.gw/noticias/o-banco-oeste-africano-para-o-desenvolvimento-boad-reforca-o-seu-compromisso-com-a-republica-da-guine-bissau",
    "publishedAt": null,
    "firstSeen": "2026-12-06",
-   "lastSeen": "2026-12-10",
+   "lastSeen": "2026-12-11",
    "baseline": true,
    "relevant": true
   },
@@ -1034,7 +1034,7 @@
    "url": "https://www.mef.gw/noticias/note-sur-la-situation-economique-financiere-et-monetaire-au-titre-du-premier-trimestre-2025",
    "publishedAt": null,
    "firstSeen": "2026-12-06",
-   "lastSeen": "2026-12-10",
+   "lastSeen": "2026-12-11",
    "baseline": true,
    "relevant": false
   },
@@ -1047,7 +1047,7 @@
    "url": "https://www.mef.gw/noticias/secretario-de-estado-do-tesouro-presidiu-a-abertura-da-sessao-de-formacao-co-organizada-pelo-fagace-e-pela-badea",
    "publishedAt": null,
    "firstSeen": "2026-12-06",
-   "lastSeen": "2026-12-10",
+   "lastSeen": "2026-12-11",
    "baseline": true,
    "relevant": false
   },
@@ -1060,7 +1060,7 @@
    "url": "https://www.mef.gw/noticias/fmi-da-nota-positiva-a-gestao-das-financas-publicas-da-guine-bissau",
    "publishedAt": null,
    "firstSeen": "2026-12-06",
-   "lastSeen": "2026-12-10",
+   "lastSeen": "2026-12-11",
    "baseline": true,
    "relevant": false
   },
@@ -1073,7 +1073,7 @@
    "url": "https://www.mef.gw/noticias/conselho-de-administracao-do-fmi-conclui-a-consulta-de-2025-ao-abrigo-do-artigo-iv-e-da-oitava-avaliacao-do-acordo-com-a-guine-bissau-no-ambito-da-facilidade-de-credito-alargado",
    "publishedAt": null,
    "firstSeen": "2026-12-06",
-   "lastSeen": "2026-12-10",
+   "lastSeen": "2026-12-11",
    "baseline": true,
    "relevant": false
   },
@@ -1086,7 +1086,7 @@
    "url": "https://www.mef.gw/noticias/fmi-aprova-revisao-do-programa-na-guine-bissau-e-da-mais-6-5-milhoes-de-dolares",
    "publishedAt": null,
    "firstSeen": "2026-12-06",
-   "lastSeen": "2026-12-10",
+   "lastSeen": "2026-12-11",
    "baseline": true,
    "relevant": false
   },
@@ -1099,7 +1099,7 @@
    "url": "https://www.mef.gw/noticias/licitacao-publica",
    "publishedAt": null,
    "firstSeen": "2026-12-06",
-   "lastSeen": "2026-12-10",
+   "lastSeen": "2026-12-11",
    "baseline": true,
    "relevant": false
   },
@@ -1112,7 +1112,7 @@
    "url": "https://www.mef.gw/noticias/partes-da-entrevista-a-tgb",
    "publishedAt": null,
    "firstSeen": "2026-12-06",
-   "lastSeen": "2026-12-10",
+   "lastSeen": "2026-12-11",
    "baseline": true,
    "relevant": false
   },
@@ -1125,7 +1125,7 @@
    "url": "https://www.mef.gw/noticias/visita-as-obras-no-estado-maior-das-forcas-armadas",
    "publishedAt": null,
    "firstSeen": "2026-12-06",
-   "lastSeen": "2026-12-10",
+   "lastSeen": "2026-12-11",
    "baseline": true,
    "relevant": false
   },
@@ -1138,7 +1138,7 @@
    "url": "https://www.mef.gw/noticias/banco-mundial-desembolsa-10-milhoes-de-dolares-para-reforcar-a-governacao-fiscal-na-guine-bissau",
    "publishedAt": null,
    "firstSeen": "2026-12-06",
-   "lastSeen": "2026-12-10",
+   "lastSeen": "2026-12-11",
    "baseline": true,
    "relevant": true
   },
@@ -1151,7 +1151,7 @@
    "url": "https://www.mef.gw/noticias/reunioes-de-primavera-do-fmi-grupo-bm-washington-2025",
    "publishedAt": null,
    "firstSeen": "2026-12-06",
-   "lastSeen": "2026-12-10",
+   "lastSeen": "2026-12-11",
    "baseline": true,
    "relevant": false
   },
@@ -1164,7 +1164,7 @@
    "url": "https://gov.st/news/Policia-Nacional-determina-procedimento-unico-para-cobranca-de-coimas-de-transito",
    "publishedAt": null,
    "firstSeen": "2026-12-06",
-   "lastSeen": "2026-12-10",
+   "lastSeen": "2026-12-11",
    "baseline": true,
    "relevant": false
   },
@@ -1177,7 +1177,7 @@
    "url": "https://gov.st/news/TABELA-DE-PRECOS-CORREIOS-DE-SAO-TOME-E-PRINCIPE",
    "publishedAt": null,
    "firstSeen": "2026-12-06",
-   "lastSeen": "2026-12-10",
+   "lastSeen": "2026-12-11",
    "baseline": true,
    "relevant": false
   },
@@ -1190,7 +1190,7 @@
    "url": "https://gov.st/news/Primeiras-Jornadas-Universitarias-da-USTP-Chamada-de-Trabalhos",
    "publishedAt": null,
    "firstSeen": "2026-12-06",
-   "lastSeen": "2026-12-10",
+   "lastSeen": "2026-12-11",
    "baseline": true,
    "relevant": false
   },
@@ -1203,7 +1203,7 @@
    "url": "https://gov.st/news/Aberto-para-500-familias-do-programa-Familia-Vulneravel-Apoioa-Criacao-de-Proprio-Emprego",
    "publishedAt": null,
    "firstSeen": "2026-12-06",
-   "lastSeen": "2026-12-10",
+   "lastSeen": "2026-12-11",
    "baseline": true,
    "relevant": false
   },
@@ -1216,7 +1216,7 @@
    "url": "https://gov.st/news/A-reitoria-da-USTP-informa",
    "publishedAt": null,
    "firstSeen": "2026-12-06",
-   "lastSeen": "2026-12-10",
+   "lastSeen": "2026-12-11",
    "baseline": true,
    "relevant": false
   },
@@ -1229,7 +1229,7 @@
    "url": "https://gov.st/news/EntregadoComprovativodeMatriculaparaoProgramaFamiliaVulneraveis",
    "publishedAt": null,
    "firstSeen": "2026-12-06",
-   "lastSeen": "2026-12-10",
+   "lastSeen": "2026-12-11",
    "baseline": true,
    "relevant": false
   },
@@ -1242,7 +1242,7 @@
    "url": "https://gov.st/news/AvisodaUniversidadePublica1",
    "publishedAt": null,
    "firstSeen": "2026-12-06",
-   "lastSeen": "2026-12-10",
+   "lastSeen": "2026-12-11",
    "baseline": true,
    "relevant": false
   },
@@ -1255,7 +1255,7 @@
    "url": "https://gov.st/news/Aviso-de-Matriculas-Ano-Letivo-2026-2027",
    "publishedAt": null,
    "firstSeen": "2026-12-06",
-   "lastSeen": "2026-12-10",
+   "lastSeen": "2026-12-11",
    "baseline": true,
    "relevant": false
   }
@@ -1276,8 +1276,8 @@
    "error": "",
    "kind": "pdf",
    "hash": "ff50055ea3058e263d9eebb7df6a9bc9685ae5cc2f03274b68481206352456ad",
-   "lastAttemptAt": "2026-12-10T13:55:12+08:00",
-   "lastSuccessAt": "2026-12-10T13:55:12+08:00",
+   "lastAttemptAt": "2026-12-11T15:46:44+08:00",
+   "lastSuccessAt": "2026-12-11T15:46:44+08:00",
    "firstCheckedAt": "2026-12-07",
    "lastChangedAt": "2026-12-10"
   },
@@ -1296,8 +1296,8 @@
    "error": "",
    "kind": "html",
    "hash": "06393d16b8cd7bc52a8b363895d102fe5918ac177ba34285419629ab4a7798ff",
-   "lastAttemptAt": "2026-12-10T13:55:12+08:00",
-   "lastSuccessAt": "2026-12-10T13:55:12+08:00",
+   "lastAttemptAt": "2026-12-11T15:46:44+08:00",
+   "lastSuccessAt": "2026-12-11T15:46:44+08:00",
    "firstCheckedAt": "2026-12-06",
    "lastChangedAt": "2026-12-10"
   },
@@ -1316,8 +1316,8 @@
    "error": "",
    "kind": "html",
    "hash": "0e9c83bb106dccf75b158489c22f129c6504ab807927366174d5855ea5290e7a",
-   "lastAttemptAt": "2026-12-10T13:55:12+08:00",
-   "lastSuccessAt": "2026-12-10T13:55:12+08:00",
+   "lastAttemptAt": "2026-12-11T15:46:44+08:00",
+   "lastSuccessAt": "2026-12-11T15:46:44+08:00",
    "firstCheckedAt": "2026-12-06",
    "lastChangedAt": "2026-12-10"
   },
@@ -1336,8 +1336,8 @@
    "error": "",
    "kind": "html",
    "hash": "1ddf13d572f3d4ae06a2fe88569aea097ebbbca3f559266f4fc7f771e1987a47",
-   "lastAttemptAt": "2026-12-10T13:55:12+08:00",
-   "lastSuccessAt": "2026-12-10T13:55:12+08:00",
+   "lastAttemptAt": "2026-12-11T15:46:44+08:00",
+   "lastSuccessAt": "2026-12-11T15:46:44+08:00",
    "firstCheckedAt": "2026-12-06",
    "lastChangedAt": null
   },
@@ -1356,8 +1356,8 @@
    "error": "",
    "kind": "html",
    "hash": "54b102bb632f4f6a7fc86bd5b497e39c9749eb8c4b66ad6e3866701d459d672b",
-   "lastAttemptAt": "2026-12-10T13:55:12+08:00",
-   "lastSuccessAt": "2026-12-10T13:55:12+08:00",
+   "lastAttemptAt": "2026-12-11T15:46:44+08:00",
+   "lastSuccessAt": "2026-12-11T15:46:44+08:00",
    "firstCheckedAt": "2026-12-06",
    "lastChangedAt": null
   },
@@ -1376,8 +1376,8 @@
    "error": "",
    "kind": "html",
    "hash": "6c67ca8901d13c2f08bbd8ec15272228d84a2f9229d960da22785293f54a44b4",
-   "lastAttemptAt": "2026-12-10T13:55:12+08:00",
-   "lastSuccessAt": "2026-12-10T13:55:12+08:00",
+   "lastAttemptAt": "2026-12-11T15:46:44+08:00",
+   "lastSuccessAt": "2026-12-11T15:46:44+08:00",
    "firstCheckedAt": "2026-12-06",
    "lastChangedAt": null
   },
@@ -1396,7 +1396,7 @@
    "error": "HTTP 403",
    "kind": null,
    "hash": null,
-   "lastAttemptAt": "2026-12-10T13:55:12+08:00",
+   "lastAttemptAt": "2026-12-11T15:46:44+08:00",
    "lastSuccessAt": null,
    "firstCheckedAt": null,
    "lastChangedAt": null
@@ -1416,8 +1416,8 @@
    "error": "",
    "kind": "pdf",
    "hash": "9f3da7b9cd785fc77ffa5c09d2681a552766445d2cfaa0a7a4b542a494683558",
-   "lastAttemptAt": "2026-12-10T13:55:12+08:00",
-   "lastSuccessAt": "2026-12-10T13:55:12+08:00",
+   "lastAttemptAt": "2026-12-11T15:46:44+08:00",
+   "lastSuccessAt": "2026-12-11T15:46:44+08:00",
    "firstCheckedAt": "2026-12-06",
    "lastChangedAt": null
   },
@@ -1436,7 +1436,7 @@
    "error": "Compressed file ended before the end-of-stream marker was reached",
    "kind": null,
    "hash": null,
-   "lastAttemptAt": "2026-12-10T13:55:12+08:00",
+   "lastAttemptAt": "2026-12-11T15:46:44+08:00",
    "lastSuccessAt": null,
    "firstCheckedAt": null,
    "lastChangedAt": null
@@ -1456,7 +1456,7 @@
    "error": "证书校验失败（证书与域名不符，站点配置问题）",
    "kind": null,
    "hash": null,
-   "lastAttemptAt": "2026-12-10T13:55:12+08:00",
+   "lastAttemptAt": "2026-12-11T15:46:44+08:00",
    "lastSuccessAt": null,
    "firstCheckedAt": null,
    "lastChangedAt": null
@@ -1477,8 +1477,8 @@
    "error": "",
    "kind": "html",
    "hash": "1d0b9badaea541fce38e9a1fd34fe74d21dd5d1fbf6cc882e9b77ef80921587a",
-   "lastAttemptAt": "2026-12-10T13:55:12+08:00",
-   "lastSuccessAt": "2026-12-10T13:55:12+08:00",
+   "lastAttemptAt": "2026-12-11T15:46:44+08:00",
+   "lastSuccessAt": "2026-12-11T15:46:44+08:00",
    "firstCheckedAt": "2026-12-06",
    "lastChangedAt": null
   },
@@ -1497,8 +1497,8 @@
    "error": "",
    "kind": "pdf",
    "hash": "a16fb2b3d1433ac85764ca4919fb02b04c2a8fd868f2090ca6074e4edd582ad7",
-   "lastAttemptAt": "2026-12-10T13:55:12+08:00",
-   "lastSuccessAt": "2026-12-10T13:55:12+08:00",
+   "lastAttemptAt": "2026-12-11T15:46:44+08:00",
+   "lastSuccessAt": "2026-12-11T15:46:44+08:00",
    "firstCheckedAt": "2026-12-06",
    "lastChangedAt": null
   },
@@ -1517,8 +1517,8 @@
    "error": "",
    "kind": "pdf",
    "hash": "d3627ff6f82e12cceed5b14c2364feb4b0313dba69e69769a1262bc551047266",
-   "lastAttemptAt": "2026-12-10T13:55:12+08:00",
-   "lastSuccessAt": "2026-12-10T13:55:12+08:00",
+   "lastAttemptAt": "2026-12-11T15:46:44+08:00",
+   "lastSuccessAt": "2026-12-11T15:46:44+08:00",
    "firstCheckedAt": "2026-12-06",
    "lastChangedAt": null
   },
@@ -1537,7 +1537,7 @@
    "error": "HTTP 403",
    "kind": null,
    "hash": null,
-   "lastAttemptAt": "2026-12-10T13:55:12+08:00",
+   "lastAttemptAt": "2026-12-11T15:46:44+08:00",
    "lastSuccessAt": null,
    "firstCheckedAt": null,
    "lastChangedAt": null
@@ -1555,8 +1555,8 @@
    "error": "",
    "kind": "html",
    "hash": "fe4080cf912c81a77bb4fd3188e6c769c07a332b1b7741b7f4907a6e51ba4f58",
-   "lastAttemptAt": "2026-12-10T13:55:12+08:00",
-   "lastSuccessAt": "2026-12-10T13:55:12+08:00",
+   "lastAttemptAt": "2026-12-11T15:46:44+08:00",
+   "lastSuccessAt": "2026-12-11T15:46:44+08:00",
    "firstCheckedAt": "2026-12-06",
    "lastChangedAt": "2026-12-10"
   },
@@ -1573,8 +1573,8 @@
    "error": "",
    "kind": "html",
    "hash": "4d0a81fc8f3803839a66b92e17ca37770f538bf4743ac073c9e93c6bfb0c0b72",
-   "lastAttemptAt": "2026-12-10T13:55:12+08:00",
-   "lastSuccessAt": "2026-12-10T13:55:12+08:00",
+   "lastAttemptAt": "2026-12-11T15:46:44+08:00",
+   "lastSuccessAt": "2026-12-11T15:46:44+08:00",
    "firstCheckedAt": "2026-12-06",
    "lastChangedAt": "2026-12-10"
   },
@@ -1591,8 +1591,8 @@
    "error": "",
    "kind": "html",
    "hash": "609a40ae6e66da958c1e19476c810e421eea6058de00dedaad1de377ddd82392",
-   "lastAttemptAt": "2026-12-10T13:55:12+08:00",
-   "lastSuccessAt": "2026-12-10T13:55:12+08:00",
+   "lastAttemptAt": "2026-12-11T15:46:44+08:00",
+   "lastSuccessAt": "2026-12-11T15:46:44+08:00",
    "firstCheckedAt": "2026-12-06",
    "lastChangedAt": "2026-12-10"
   }
