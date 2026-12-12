@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import PaidSection from "@/components/PaidSection.vue";
 // 条目详情：标题与标签 → 一句话结论 → 适用范围与正文 → 办理流程 → 费用与周期
 // → 官方来源 → 常见坑 → 关联条目 → 纠错入口。
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
@@ -278,6 +279,8 @@ function jumpTo(id: string) {
           </h2>
           <RegisterTable :entries="data.related_entries" />
         </section>
+
+        <PaidSection :slug="data.slug" />
 
         <footer class="entry-correction">
           <RouterLink

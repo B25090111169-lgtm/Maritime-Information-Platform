@@ -306,3 +306,8 @@ cd frontend && npm run test:e2e
 - 只“发现并提醒”，不改写条目，也不改核验日期。抓不到的站点如实显示失败原因。
 
 第一次成功抓到某个站点时，页面上已有的通知只作为基线，不算新发现。增减监测站点只需改 `sources.json`。也可以在 Actions 页面手动运行 “Policy watch”。
+
+
+## 会员版（带后端）
+
+`worker/` 是会员后端（Cloudflare Worker + D1）：邮箱验证码登录、会员校验、会员内容只从服务器返回、`/admin/` 管理员后台、爱发电订单自动开通。部署和本地开发见 [worker/README.md](worker/README.md)，设计见 `docs/superpowers/specs/2026-12-05-paid-membership-design.md`。

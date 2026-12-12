@@ -22,6 +22,9 @@ const pt: typeof zh = {
   header: {
     brandAria: "INTERCONTINENTAL PASS página inicial",
     cta: "Verificar",
+    login: "Entrar",
+    myMembership: "Assinatura",
+    myAccount: "Conta",
     navAria: "Navegação principal",
     nav: {
       home: "Início",
