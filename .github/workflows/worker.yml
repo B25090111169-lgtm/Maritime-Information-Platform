@@ -1,0 +1,89 @@
+# 会员版网站（带后端）部署到 Cloudflare Workers：整站静态资源 + /api/*，同一个域名。
+# 仓库里设置好下面这些才会真正部署，否则只跑测试并在日志里说明跳过：
+#   Settings → Secrets → Actions：CLOUDFLARE_API_TOKEN、CLOUDFLARE_ACCOUNT_ID
+#   Settings → Variables → Actions：D1_DATABASE_ID（必填）、AFDIAN_URL（可选，爱发电会员页地址）
+# 管理员密钥、发信与爱发电密钥不放 GitHub，直接在 Cloudflare 后台设置（见 worker/README.md）。
+name: Deploy membership site to Cloudflare
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths: ["worker/**", ".github/workflows/worker.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-worker
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      APP_TIMEZONE: Asia/Shanghai
+      HAS_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: |
+            frontend/package-lock.json
+            worker/package-lock.json
+
+      - name: Worker tests
+        working-directory: worker
+        run: |
+          npm ci
+          npx tsc --noEmit
+          npm test
+
+      - name: Skip deploy notice
+        if: env.HAS_TOKEN != 'true' || github.event_name == 'pull_request'
+        run: echo "未设置 CLOUDFLARE_API_TOKEN（或这是 PR），只跑测试，不部署。"
+
+      - uses: actions/setup-python@v5
+        if: env.HAS_TOKEN == 'true' && github.event_name != 'pull_request'
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements-dev.lock
+
+      - name: Export static data
+        if: env.HAS_TOKEN == 'true' && github.event_name != 'pull_request'
+        working-directory: backend
+        run: |
+          python -m pip install -r requirements-dev.lock
+          python -m pip install --no-deps -e '.[dev]'
+          python -m app.export_static --source ../content_seed --out ../frontend/public/data
+
+      - name: Build frontend (membership enabled)
+        if: env.HAS_TOKEN == 'true' && github.event_name != 'pull_request'
+        working-directory: frontend
+        env:
+          VITE_BASE: /
+          VITE_MEMBERSHIP: "1"
+          VITE_AFDIAN_URL: ${{ vars.AFDIAN_URL }}
+          VITE_GITHUB_REPO: ${{ github.repository }}
+          VITE_ASSISTANT_API_BASE: ${{ vars.ASSISTANT_API_BASE }}
+        run: |
+          npm ci
+          npm run build
+
+      - name: Migrate D1 and deploy
+        if: env.HAS_TOKEN == 'true' && github.event_name != 'pull_request'
+        working-directory: worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          D1_DATABASE_ID: ${{ vars.D1_DATABASE_ID }}
+        run: |
+          if [ -z "$D1_DATABASE_ID" ]; then echo "缺少仓库变量 D1_DATABASE_ID"; exit 1; fi
+          sed -i "s/00000000-0000-0000-0000-000000000000/${D1_DATABASE_ID}/" wrangler.toml
+          npx wrangler d1 migrations apply DB --remote
+          npx wrangler deploy

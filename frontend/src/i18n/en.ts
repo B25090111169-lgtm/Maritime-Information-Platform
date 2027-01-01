@@ -22,6 +22,9 @@ const en: typeof zh = {
   header: {
     brandAria: "INTERCONTINENTAL PASS home",
     cta: "Start check",
+    login: "Log in",
+    myMembership: "Membership",
+    myAccount: "Account",
     navAria: "Main navigation",
     nav: {
       home: "Home",

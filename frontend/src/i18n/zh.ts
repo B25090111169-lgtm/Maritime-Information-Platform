@@ -20,6 +20,9 @@ const zh = {
   header: {
     brandAria: "INTERCONTINENTAL PASS 洲际通 首页",
     cta: "开始核查",
+    login: "登录",
+    myMembership: "我的会员",
+    myAccount: "我的账号",
     navAria: "主导航",
     nav: {
       home: "首页",

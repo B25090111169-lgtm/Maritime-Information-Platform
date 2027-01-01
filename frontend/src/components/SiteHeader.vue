@@ -12,6 +12,10 @@ import { EXAMPLE_QUERY } from "@/check/engine";
 import { countryEnglish, countryName } from "@/data/countries";
 import LanguageSwitch from "@/components/LanguageSwitch.vue";
 import { locale, t } from "@/i18n";
+import { MEMBERSHIP_ENABLED } from "@/api/member";
+import { useSession } from "@/composables/session";
+
+const session = useSession();
 
 const catalog = ref<CatalogData | null>(null);
 const route = useRoute();
@@ -519,6 +523,18 @@ onMounted(async () => {
             />
           </button>
         </span>
+        <RouterLink
+          v-if="MEMBERSHIP_ENABLED"
+          class="header-account"
+          :to="session.user.value ? '/account/' : '/login/'"
+          data-header-account
+        >
+          {{
+            session.user.value
+              ? t(session.user.value.membership.active ? "header.myMembership" : "header.myAccount")
+              : t("header.login")
+          }}
+        </RouterLink>
       </nav>
     </div>
     <div

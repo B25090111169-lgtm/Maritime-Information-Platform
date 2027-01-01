@@ -1,0 +1,7 @@
+# 复制为 .dev.vars 用于本地开发（.dev.vars 已在 .gitignore，不要提交）
+ENVIRONMENT=development
+ADMIN_KEY=local-admin-key-please-change-0123456789
+# RESEND_API_KEY=
+# MAIL_FROM=出海指南 <noreply@example.com>
+# AFDIAN_USER_ID=
+# AFDIAN_TOKEN=
